@@ -4,7 +4,6 @@ import * as React from "react";
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import KineticGrid from "@/components/ui/kinetic-grid";
-import { OrbitalGallery } from "@/components/ui/orbital-gallery";
 
 export function HeroSection() {
   return (
@@ -12,11 +11,6 @@ export function HeroSection() {
       {/* Interactive architectural grid — warps toward the pointer, ripples on click */}
       <KineticGrid className="min-h-[calc(100dvh-5rem)]">
         <div className="relative flex min-h-[calc(100dvh-5rem)] flex-col justify-center px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-          {/* Slow orbital gallery riding above the grid, under the copy. Hidden
-              below lg, where the copy spans the full width and photos would
-              cross it. */}
-          <OrbitalGallery className="hidden lg:block" />
-
           <div className="relative z-10 mx-auto w-full max-w-[1360px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
               {/* Left Column: Headline, Copy, Action Buttons */}
