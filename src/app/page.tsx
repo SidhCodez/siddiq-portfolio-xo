@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/hero-section";
+import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
@@ -35,29 +36,42 @@ export default function Home() {
 
   return (
     <div className="relative flex flex-col w-full overflow-hidden">
-      {/* 01: Hero Section */}
+      {/* 01: Hero Section (retains its own animated KineticGrid) */}
       <HeroSection />
 
-      {/* 02: About & Philosophy Section */}
-      <AboutSection />
+      {/* Sections 02 through 08 with Vignette Grid Background */}
+      <div className="relative isolate w-full">
+        <GridVignetteBackground
+          className="absolute inset-0 z-0 pointer-events-none opacity-60"
+          size={52}
+          x={50}
+          y={50}
+          horizontalVignetteSize={100}
+          verticalVignetteSize={100}
+          intensity={0}
+        />
 
-      {/* 03: Projects Portfolio (SkillBridge, ColdCase, ResumeMind, Brain Dot) */}
-      <ProjectsSection />
+        {/* 02: About & Philosophy Section */}
+        <AboutSection />
 
-      {/* 04: Skills & Architecture Matrix */}
-      <SkillsSection />
+        {/* 03: Projects Portfolio (SkillBridge, ColdCase, ResumeMind, Brain Dot) */}
+        <ProjectsSection />
 
-      {/* 05: Experience Timeline */}
-      <ExperienceSection />
+        {/* 04: Skills & Architecture Matrix */}
+        <SkillsSection />
 
-      {/* 06: Talk/Resources */}
-      <TalkResourcesSection posts={posts} />
+        {/* 05: Experience Timeline */}
+        <ExperienceSection />
 
-      {/* 07: Testimonials */}
-      <TestimonialsSection />
+        {/* 06: Talk/Resources */}
+        <TalkResourcesSection posts={posts} />
 
-      {/* 08: Contact & Inquiries */}
-      <ContactSection />
+        {/* 07: Testimonials */}
+        <TestimonialsSection />
+
+        {/* 08: Contact & Inquiries */}
+        <ContactSection />
+      </div>
     </div>
   );
 }

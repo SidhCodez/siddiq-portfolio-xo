@@ -13,6 +13,7 @@
   --border-subtle: rgba(245, 237, 233, 0.07);
   --border-surface: #261D20;
   --border-strong: rgba(194, 67, 75, 0.4);
+  --muted-foreground: rgba(245, 237, 233, 0.08);
 
   --selection-bg: #C2434B;
   --selection-text: #0F0C0D;
@@ -30,6 +31,7 @@
   --border-subtle: rgba(29, 17, 20, 0.08);
   --border-surface: #E2D1CC;
   --border-strong: rgba(122, 30, 38, 0.4);
+  --muted-foreground: rgba(29, 17, 20, 0.08);
 
   --selection-bg: #7A1E26;
   --selection-text: #FBF5F3;
