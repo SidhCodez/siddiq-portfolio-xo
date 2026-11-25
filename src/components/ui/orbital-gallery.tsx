@@ -7,20 +7,14 @@ import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /**
- * Placeholder photography, deliberately interchangeable: swap these for project
- * shots when the real assets land. Any URL allowed by `next.config.ts` works.
+ * Production project photography in .avif format for high-resolution visual showcase.
  */
 export const ORBITAL_IMAGES = [
-  "https://picsum.photos/seed/siddiq-orbit-01/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-02/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-03/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-04/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-05/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-06/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-07/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-08/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-09/480/270?grayscale",
-  "https://picsum.photos/seed/siddiq-orbit-10/480/270?grayscale",
+  "/orbital-images-replacement/RESUMIND%20SS.avif",
+  "/orbital-images-replacement/alechemydocs.vercel.app_(HIGH_RES).avif",
+  "/orbital-images-replacement/coldcase-dot.antideploy.com_(HIGH_RES).avif",
+  "/orbital-images-replacement/genius-idiot.vercel.app_welcome(HIGH_RES).avif",
+  "/orbital-images-replacement/skillbridge-fawn-six.vercel.app_student_documentation(HIGH_RES).avif",
 ] as const;
 
 export interface OrbitalGalleryProps {
@@ -63,7 +57,7 @@ export function OrbitalGallery({
   radiusX = 0.70,
   radiusY = 0.44,
   opacity = 0.58,
-  monochrome = true,
+  monochrome = false,
   className,
 }: OrbitalGalleryProps) {
   const ref = React.useRef<HTMLDivElement>(null);

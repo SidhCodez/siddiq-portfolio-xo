@@ -11,20 +11,20 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { getAllPostMeta } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: { absolute: "Siddiq — Frontend Engineer & UI Architect" },
+  title: { absolute: "Siddiq — Developer & UI Architect" },
   description:
-    "Portfolio of Siddiq, a frontend engineer and UI architect building high-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
+    "Portfolio of Siddiq, a developer and UI architect building high-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
-    title: "Siddiq — Frontend Engineer & UI Architect",
+    title: "Siddiq — Developer & UI Architect",
     description:
       "High-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Siddiq — Frontend Engineer & UI Architect",
+    title: "Siddiq — Developer & UI Architect",
     description:
       "High-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
     images: ["/opengraph-image"],

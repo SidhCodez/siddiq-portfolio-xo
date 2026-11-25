@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               WRITTEN BY SIDDIQ
             </div>
             <div className="font-fraunces text-xl text-ink font-semibold">
-              Frontend Engineer & UI Architect
+              Developer & UI Architect
             </div>
             <p className="font-inter text-xs text-muted max-w-[44ch] leading-relaxed">
               Writing on software restraint, high-assurance web3 clients, and modern frontend systems.

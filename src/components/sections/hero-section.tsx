@@ -53,7 +53,7 @@ export function HeroSection() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="font-inter text-base sm:text-lg text-muted max-w-[48ch] leading-relaxed [text-shadow:0_1px_20px_rgba(15,12,13,0.85)]"
                 >
-                  Frontend engineer designing deliberate digital systems where architectural restraint meets modern engineering speed.
+                  Developer designing deliberate digital systems where architectural restraint meets modern engineering speed.
                 </motion.p>
 
                 {/* Primary & Secondary Buttons strictly adhering to Design System specs */}

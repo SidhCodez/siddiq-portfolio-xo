@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "Siddiq",
-    "Frontend Engineer",
+    "Developer",
     "UI/UX Designer",
     "Next.js Portfolio",
     "React Developer",

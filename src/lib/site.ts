@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = "siddiq080806@gmail.com";
 
 export const AUTHOR = {
   name: "Siddiq",
-  jobTitle: "Frontend Engineer & UI Architect",
+  jobTitle: "Developer & UI Architect",
   email: CONTACT_EMAIL,
   url: SITE_URL,
   github: "https://github.com/SidhCodez",

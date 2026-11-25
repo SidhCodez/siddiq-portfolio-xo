@@ -23,7 +23,7 @@ export interface PhotoStripProps {
  * prefers reduced motion.
  */
 export function PhotoStrip({
-  images = ORBITAL_IMAGES.slice(0, 8),
+  images = ORBITAL_IMAGES,
   duration = 38,
   className,
 }: PhotoStripProps) {

@@ -7,61 +7,48 @@ interface ExperienceItem {
   period: string;
   role: string;
   organization: string;
-  location: string;
+  location?: string;
   description: string;
   deliverables: string[];
 }
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    period: "2024 — PRESENT",
-    role: "Lead Frontend Architect",
-    organization: "Independent Practice / Client Commissions",
-    location: "Global Remote",
+    period: "JULY 2026 — AUGUST 2026",
+    role: "Web Development Intern",
+    organization: "3SKILL",
+    location: "Internship",
     description:
-      "Engineering bespoke web experiences, strict design token systems, and high-performance Next.js architectures for tech founders and international startups.",
+      "Contributed to live web development tasks and collaborative engineering workflows.",
     deliverables: [
-      "Architected sub-second web applications achieving 98+ Lighthouse scores.",
-      "Established multi-theme token workflows with Tailwind CSS and Next.js App Router.",
-      "Designed full UI systems for web3 security, AI intelligence, and cultural preservation.",
+      "Built and tested responsive web features alongside the development team.",
+      "Measured project requirements against strict code standards to ensure quality delivery.",
     ],
   },
   {
-    period: "2023 — 2024",
-    role: "Frontend Engineering Fellow",
-    organization: "Systems & Open Web Collective",
-    location: "Remote",
+    period: "SEPTEMBER 2025",
+    role: "Freelance Web Designer, Developer & Hosting Manager",
+    organization: "Royal Communications (Client Project)",
+    location: "Bangalore, India",
     description:
-      "Specialized in core accessibility benchmarks (WCAG 2.1 AA) and fluid physics micro-animations for enterprise React applications.",
+      "Established the primary digital presence for a leading Bangalore advertising agency with 25+ years of industry experience.",
     deliverables: [
-      "Standardized keyboard navigation and screen-reader accessibility across 40+ primitives.",
-      "Refactored complex UI re-renders using optimized Motion values instead of React state.",
-      "Co-authored design system documentation used across distributed engineering squads.",
+      "Handled full-cycle requirement collection, UI/UX design, and hosted the final product on Hostinger.",
+      "Built a zero-dependency, pure HTML/CSS/JS production website featuring GSAP-powered animations.",
+      "Engineered a scalable architecture to support and showcase 9 distinct advertising verticals.",
     ],
   },
   {
-    period: "2022 — 2023",
-    role: "UI/UX Design Engineer",
-    organization: "Digital Product Studio",
-    location: "Hybrid",
+    period: "JANUARY 2026",
+    role: "Freelance Web Designer, Developer & Hosting Manager",
+    organization: "SA Chicken (Client Project)",
+    location: "Client Project",
     description:
-      "Collaborated closely with product designers to bridge high-fidelity Figma prototypes into robust, testable frontend codebases.",
+      "Delivered a responsive, production-ready website for a food-service brand, handling the design, development, and deployment from start to finish.",
     deliverables: [
-      "Created tokenized design systems synchronizing design variables directly with CSS.",
-      "Built interactive data visualization components handling dense real-time feeds.",
-      "Cut component delivery cycle time by 45% through reusable headless primitives.",
-    ],
-  },
-  {
-    period: "2021 — 2022",
-    role: "Technical Community & Open Source Lead",
-    organization: "Developer Ecosystem",
-    location: "India",
-    description:
-      "Organized frontend workshops, mentored student developers in React and web standards, and led community hackathons.",
-    deliverables: [
-      "Mentored 200+ aspiring engineers through hands-on frontend build cohorts.",
-      "Maintained curated open-source boilerplates with strict linting and test coverage.",
+      "Handled end-to-end requirement collection and UI/UX design to build a mobile-first, responsive layout tailored to the client.",
+      "Integrated Google Sheets to enable real-time, client-managed live pricing updates on the menu.",
+      "Implemented WhatsApp-based ordering functionality to streamline direct customer conversions and deployed the site end-to-end.",
     ],
   },
 ];
@@ -89,16 +76,18 @@ export function ExperienceSection() {
         {/* Editorial Timeline with Clean Hairline Dividers and Staggered Scroll Reveal */}
         <div className="border-t border-border-surface divide-y divide-border-surface">
           {EXPERIENCES.map((exp, idx) => (
-            <ScrollReveal key={exp.period} delay={0.08 * idx} yOffset={18}>
+            <ScrollReveal key={`${exp.organization}-${idx}`} delay={0.08 * idx} yOffset={18}>
               <div className="py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start group transition-colors duration-200 hover:bg-surface/40 px-2 sm:px-4 rounded-[2px]">
                 {/* Period & Meta */}
                 <div className="lg:col-span-3 space-y-1">
                   <span className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
                     {exp.period}
                   </span>
-                  <div className="font-inter text-xs text-muted">
-                    {exp.location}
-                  </div>
+                  {exp.location && (
+                    <div className="font-inter text-xs text-muted">
+                      {exp.location}
+                    </div>
+                  )}
                 </div>
 
                 {/* Role & Organization */}
