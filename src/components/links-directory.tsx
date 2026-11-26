@@ -56,7 +56,7 @@ export function LinksDirectory() {
     <div className="relative min-h-screen px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <div className="absolute inset-0 editorial-grid-lines opacity-30 pointer-events-none" />
 
-      <div className="relative max-w-[1120px] mx-auto space-y-14">
+      <div className="relative w-full space-y-14">
         <ScrollReveal yOffset={10}>
           <Link
             href="/"
@@ -109,7 +109,7 @@ export function LinksDirectory() {
           </button>
         </ScrollReveal>
 
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-wider text-muted">
             <span>
               {String(collections.length).padStart(2, "0")} collections ·{" "}
@@ -118,91 +118,81 @@ export function LinksDirectory() {
             <span className="hidden sm:block">Newest first</span>
           </div>
 
-          {collections.map((collection, collectionIndex) => (
-            <ScrollReveal
-              key={collection.id}
-              delay={0.05 + collectionIndex * 0.05}
-              yOffset={18}
-            >
-              <details
-                open={collectionIndex === 0}
-                className="group overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors hover:border-accent/60"
+          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {collections.map((collection, collectionIndex) => (
+              <ScrollReveal
+                key={collection.id}
+                className="min-w-0"
+                delay={0.05 + collectionIndex * 0.05}
+                yOffset={18}
               >
-                <summary className="grid cursor-pointer list-none grid-cols-1 gap-5 p-6 sm:p-8 md:grid-cols-12 md:gap-6 [&::-webkit-details-marker]:hidden">
-                  <div className="flex items-start md:col-span-2">
-                    <span className="font-fraunces text-4xl leading-none text-accent/45 tabular-nums">
-                      {String(collectionIndex + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                <details
+                  open
+                  className="group overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors hover:border-accent/60"
+                >
+                  <summary className="cursor-pointer list-none p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="font-fraunces text-3xl leading-none text-accent/45 tabular-nums">
+                        {String(collectionIndex + 1).padStart(2, "0")}
+                      </span>
 
-                  <div className="space-y-2 md:col-span-8">
-                    <div className="flex flex-wrap items-center gap-3 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
-                      <span className="flex items-center gap-1.5 text-accent">
-                        <LinkSimple size={12} weight="bold" aria-hidden="true" />
-                        Collection
-                      </span>
-                      <span>
-                        {String(collection.links.length).padStart(2, "0")} links
-                      </span>
+                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+                        <span>
+                          {String(collection.links.length).padStart(2, "0")}{" "}
+                          links
+                        </span>
+                        <CaretDown
+                          size={14}
+                          weight="bold"
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-open:rotate-180"
+                        />
+                      </div>
                     </div>
 
-                    <h2 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold leading-tight">
+                    <h2 className="mt-4 font-fraunces text-2xl text-ink font-semibold leading-tight">
                       {collection.title}
                     </h2>
-                    <p className="font-inter text-sm text-muted leading-relaxed max-w-[58ch]">
+                    <p className="mt-2 font-inter text-sm text-muted leading-relaxed">
                       {collection.description}
                     </p>
-                  </div>
+                  </summary>
 
-                  <div className="flex items-start justify-between md:col-span-2 md:justify-end">
-                    <CaretDown
-                      size={18}
-                      weight="bold"
-                      aria-hidden="true"
-                      className="text-muted transition-transform duration-300 group-open:rotate-180"
-                    />
-                  </div>
-                </summary>
+                  <ul className="divide-y divide-border-surface border-t border-border-surface">
+                    {collection.links.map((link) => (
+                      <li key={link.id}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link flex items-start gap-3 px-5 py-4 transition-colors hover:bg-bg/50 sm:px-6"
+                        >
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <h3 className="font-inter text-sm font-semibold text-ink transition-colors group-hover/link:text-accent">
+                              {link.title}
+                            </h3>
+                            <p className="font-inter text-xs text-muted leading-relaxed">
+                              {link.description}
+                            </p>
+                            <span className="mt-1 inline-block rounded-[2px] border border-border-surface bg-bg px-2 py-0.5 font-mono text-[10px] text-muted">
+                              #{link.keyword}
+                            </span>
+                          </div>
 
-                <ul className="divide-y divide-border-surface border-t border-border-surface">
-                  {collection.links.map((link) => (
-                    <li key={link.id}>
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link grid grid-cols-1 gap-3 px-6 py-5 transition-colors hover:bg-bg/50 sm:px-8 sm:grid-cols-12 sm:items-center sm:gap-6"
-                      >
-                        <div className="space-y-1 sm:col-span-8">
-                          <h3 className="font-inter text-sm font-semibold text-ink transition-colors group-hover/link:text-accent">
-                            {link.title}
-                          </h3>
-                          <p className="font-inter text-xs text-muted leading-relaxed">
-                            {link.description}
-                          </p>
-                        </div>
-
-                        <div className="sm:col-span-3">
-                          <span className="inline-block rounded-[2px] border border-border-surface bg-bg px-2 py-0.5 font-mono text-[10px] text-muted">
-                            #{link.keyword}
-                          </span>
-                        </div>
-
-                        <div className="hidden sm:col-span-1 sm:flex sm:justify-end">
                           <ArrowUpRight
                             size={16}
                             weight="bold"
                             aria-hidden="true"
-                            className="text-muted transition-all duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-accent"
+                            className="mt-1 shrink-0 text-muted transition-all duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-accent"
                           />
-                        </div>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </ScrollReveal>
-          ))}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
 
