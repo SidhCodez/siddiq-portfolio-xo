@@ -200,5 +200,45 @@
       "₹0 lifetime cost, verifiable line by line — MIT-licensed Expo, React Native, SQLite, Drizzle, NativeWind and react-native-svg, plus free Android Studio, local Gradle builds, and free private GitHub hosting: no subscriptions, no API keys, no server.",
       "User sovereignty is a shipped feature, not a policy — complete database export/import as Zod-validated, schema-versioned JSON with atomic transactional restore, on a database that never leaves the device (no auth, no cloud, no AI)."
     ]
+  },
+  {
+    "slug": "genius-idiot-study-tracker",
+    "title": "Genius Idiot: The Anti-Anxiety Study & Work Tracker",
+    "subtitle": "A missed day never becomes an overdue debt",
+    "category": "DATA & ARCHIVES",
+    "year": "2026",
+    "role": "Self-made",
+    "clientOrOrg": "Personal Project (Open Source)",
+    "displayOrder": 7,
+    "description": "A study and work tracker built on a single promise: a missed day never becomes overdue debt. When you miss a day, the queue slides forward, keeping the daily workload flat.",
+    "longDescription": "Most productivity apps operate on a \"debt\" model—missing a day results in overdue badges and double the work to catch up, causing user burnout. Genius Idiot flips this by using a strict \"sliding queue\" architecture. Users commit to one task per day. If they miss a day, the entire pending queue shifts forward by 24 hours. The daily load never grows; only the finish date adjusts.\n\nBuilt as a fully serverless application, it features multi-day task pacing (e.g., spreading a 15-hour course over 15 days), 1-click pre-built roadmaps (DSA, Web Dev), a public read-only progress sharing feature, and robust JSON import/export for community roadmap sharing. The UI features a calm, dark-mode aesthetic with focus timers and an intuitive onboarding tour designed to eliminate user anxiety.",
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Row Level Security (RLS)",
+      "Recharts",
+      "date-fns",
+      "Vercel"
+    ],
+    "metrics": "Achieved 100% signup conversion by removing email friction, reduced onboarding time to under 60 seconds via 1-click templates, and maintained a frozen 3-table schema with zero stored derived data.",
+    "githubUrl": "https://github.com/SidhCodez/Genius-idiot",
+    "liveUrl": "https://genius-idiot.vercel.app",
+    "featured": false,
+    "architectureNotes": [
+      "Serverless / BaaS Backend: Uses Supabase for Auth, Postgres, and Row Level Security (RLS). There is no custom backend server. The frontend uses the Supabase anon key, and strict RLS policies ensure data isolation.",
+      "· Pure Function Engine: All business logic (queue projection, date shifting, streak calculation) lives in isolated, pure functions within src/lib/. This means there is no cron job, no nightly batch, and no complex state synchronization.",
+      "· Frozen Schema: The database consists of only three tables (goals, tasks, rest_days). The planned_date is a frozen snapshot; derived data like heatmaps, streaks, and progress are computed client-side on every load rather than being stored, preventing data inconsistency.",
+      "· Repository Pattern: src/lib/repository.js is the sole file that communicates with Supabase, keeping React components completely decoupled from the database.",
+      "· Optimistic UI: The frontend applies state changes (like completing a task) optimistically and rolls back instantly if the Supabase network request fails."
+    ],
+    "keyOutcomes": [
+      "· Zero-Friction Onboarding: By disabling mandatory email confirmation (bypassing free-tier SMTP limits) and implementing 1-click pre-built templates, the \"time-to-first-task\" is reduced to under 60 seconds.",
+      "· Derived Data Reliability: Successfully eliminated \"overdue\" states by making dates a projection rather than a strict rule, resulting in an architecture that will never require a \"mark overdue\" cron job.",
+      "· Data Portability: Implemented a custom JSON parser and generator, allowing users to share complex 90-day roadmaps via text files, bypassing the need for a complex template marketplace.",
+      "· Built-in Virality: The Public Roadmap feature (a read-only, unauthenticated route) allows users to share their progress, serving as a passive, scalable marketing engine for the open-source project."
+    ]
   }
 ]
