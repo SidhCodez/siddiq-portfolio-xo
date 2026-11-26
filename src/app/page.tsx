@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/hero-section";
-import { PhotoStrip } from "@/components/ui/photo-strip";
+import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
@@ -11,20 +11,20 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { getAllPostMeta } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: { absolute: "Siddiq — Frontend Engineer & UI Architect" },
+  title: { absolute: "Siddiq — Developer & UI Architect" },
   description:
-    "Portfolio of Siddiq, a frontend engineer and UI architect building high-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
+    "Portfolio of Siddiq, a developer and UI architect building high-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
-    title: "Siddiq — Frontend Engineer & UI Architect",
+    title: "Siddiq — Developer & UI Architect",
     description:
       "High-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Siddiq — Frontend Engineer & UI Architect",
+    title: "Siddiq — Developer & UI Architect",
     description:
       "High-performance Next.js applications, disciplined design systems, and quiet digital interfaces.",
     images: ["/opengraph-image"],
@@ -36,32 +36,42 @@ export default function Home() {
 
   return (
     <div className="relative flex flex-col w-full overflow-hidden">
-      {/* 01: Hero Section */}
+      {/* 01: Hero Section (retains its own animated KineticGrid) */}
       <HeroSection />
 
-      {/* Small screens get the photography as a strip instead of the orbital ring */}
-      <PhotoStrip className="lg:hidden" />
+      {/* Sections 02 through 08 with Vignette Grid Background */}
+      <div className="relative isolate w-full">
+        <GridVignetteBackground
+          className="absolute inset-0 z-0 pointer-events-none opacity-60"
+          size={52}
+          x={50}
+          y={50}
+          horizontalVignetteSize={100}
+          verticalVignetteSize={100}
+          intensity={0}
+        />
 
-      {/* 02: About & Philosophy Section */}
-      <AboutSection />
+        {/* 02: About & Philosophy Section */}
+        <AboutSection />
 
-      {/* 03: Projects Portfolio (SkillBridge, ColdCase, ResumeMind, Brain Dot) */}
-      <ProjectsSection />
+        {/* 03: Projects Portfolio (SkillBridge, ColdCase, ResumeMind, Brain Dot) */}
+        <ProjectsSection />
 
-      {/* 04: Skills & Architecture Matrix */}
-      <SkillsSection />
+        {/* 04: Skills & Architecture Matrix */}
+        <SkillsSection />
 
-      {/* 05: Experience Timeline */}
-      <ExperienceSection />
+        {/* 05: Experience Timeline */}
+        <ExperienceSection />
 
-      {/* 06: Talk/Resources */}
-      <TalkResourcesSection posts={posts} />
+        {/* 06: Talk/Resources */}
+        <TalkResourcesSection posts={posts} />
 
-      {/* 07: Testimonials */}
-      <TestimonialsSection />
+        {/* 07: Testimonials */}
+        <TestimonialsSection />
 
-      {/* 08: Contact & Inquiries */}
-      <ContactSection />
+        {/* 08: Contact & Inquiries */}
+        <ContactSection />
+      </div>
     </div>
   );
 }

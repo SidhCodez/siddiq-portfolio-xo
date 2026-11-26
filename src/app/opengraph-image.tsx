@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/site";
 
-export const alt = "Siddiq — Frontend Engineer & UI Architect";
+export const alt = "Siddiq — Developer & UI Architect";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -145,9 +145,18 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
 
         {/* Blog Post List */}
         <div className="space-y-6">
+          {filteredBlogs.length === 0 ? (
+            <p className="rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+              No articles match this search yet.
+            </p>
+          ) : null}
           {filteredBlogs.map((post, idx) => (
             <ScrollReveal key={post.slug} delay={0.06 * idx} yOffset={18}>
               <article className="group rounded-[3px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 p-7 sm:p-9 space-y-6">
+                {post.coverImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- optional CMS image URLs are validated as http(s)
+                  <img src={post.coverImage} alt={post.title} loading="lazy" className="max-h-72 w-full rounded-[2px] border border-border-surface object-cover" />
+                ) : null}
                 {/* Meta Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-surface pb-4">
                   <div className="flex items-center gap-4 text-xs font-mono text-muted">

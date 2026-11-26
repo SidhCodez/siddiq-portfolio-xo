@@ -1,0 +1,43 @@
+[
+  {
+    "id": "3skill-intern",
+    "period": "JULY 2026 — AUGUST 2026",
+    "role": "Web Development Intern",
+    "organization": "3SKILL",
+    "location": "Internship",
+    "description": "Contributed to live web development tasks and collaborative engineering workflows.",
+    "deliverables": [
+      "Built and tested responsive web features alongside the development team.",
+      "Measured project requirements against strict code standards to ensure quality delivery."
+    ],
+    "order": 1
+  },
+  {
+    "id": "royal-communications",
+    "period": "SEPTEMBER 2025",
+    "role": "Freelance Web Designer, Developer & Hosting Manager",
+    "organization": "Royal Communications (Client Project)",
+    "location": "Bangalore, India",
+    "description": "Established the primary digital presence for a leading Bangalore advertising agency with 25+ years of industry experience.",
+    "deliverables": [
+      "Handled full-cycle requirement collection, UI/UX design, and hosted the final product on Hostinger.",
+      "Built a zero-dependency, pure HTML/CSS/JS production website featuring GSAP-powered animations.",
+      "Engineered a scalable architecture to support and showcase 9 distinct advertising verticals."
+    ],
+    "order": 2
+  },
+  {
+    "id": "sa-chicken",
+    "period": "JANUARY 2026",
+    "role": "Freelance Web Designer, Developer & Hosting Manager",
+    "organization": "SA Chicken (Client Project)",
+    "location": "Client Project",
+    "description": "Delivered a responsive, production-ready website for a food-service brand, handling the design, development, and deployment from start to finish.",
+    "deliverables": [
+      "Handled end-to-end requirement collection and UI/UX design to build a mobile-first, responsive layout tailored to the client.",
+      "Integrated Google Sheets to enable real-time, client-managed live pricing updates on the menu.",
+      "Implemented WhatsApp-based ordering functionality to streamline direct customer conversions and deployed the site end-to-end."
+    ],
+    "order": 3
+  }
+]

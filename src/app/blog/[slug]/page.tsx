@@ -141,6 +141,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           <BlogShareBar postTitle={post.title} postSlug={post.slug} />
         </header>
 
+        {post.coverImage ? (
+          // eslint-disable-next-line @next/next/no-img-element -- CMS cover URLs are validated as http(s)
+          <img src={post.coverImage} alt={post.title} className="max-h-[480px] w-full rounded-[3px] border border-border-surface object-cover" />
+        ) : null}
+
         {/* Article Body */}
         <div className="pt-4 border-t border-border-surface">
           <MDXRemote
@@ -174,7 +179,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               WRITTEN BY SIDDIQ
             </div>
             <div className="font-fraunces text-xl text-ink font-semibold">
-              Frontend Engineer & UI Architect
+              Developer & UI Architect
             </div>
             <p className="font-inter text-xs text-muted max-w-[44ch] leading-relaxed">
               Writing on software restraint, high-assurance web3 clients, and modern frontend systems.

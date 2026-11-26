@@ -44,7 +44,7 @@ export function AboutSection() {
           <div className="lg:col-span-7 space-y-6">
             <ScrollReveal delay={0.1} yOffset={16}>
               <p className="font-inter text-lg sm:text-xl text-ink leading-relaxed font-normal">
-                I am Siddiq, a frontend engineer and UI architect crafting high-assurance web products,
+                I am Siddiq, a Developer and UI architect crafting high-assurance web products,
                 strict design token systems, and quiet digital interfaces.
               </p>
             </ScrollReveal>

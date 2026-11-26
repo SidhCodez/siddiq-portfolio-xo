@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // The hidden admin page reads blog files at runtime, so ship them with the
+  // serverless function that renders it.
+  outputFileTracingIncludes: {
+    "/[adminPath]": ["./content/**/*"],
+  },
   images: {
     remotePatterns: [
       {

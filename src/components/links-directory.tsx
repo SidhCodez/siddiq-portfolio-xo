@@ -4,11 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import { Command } from "cmdk";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { LinkIcon } from "@/components/link-icon";
 import {
   ArrowLeft,
   ArrowUpRight,
   CaretDown,
-  LinkSimple,
   MagnifyingGlass,
 } from "@phosphor-icons/react";
 import {
@@ -26,7 +26,9 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 export function LinksDirectory() {
-  const collections = React.useMemo(() => getSortedCollections(), []);
+  // Read the current module data on render. An empty-dependency memo kept
+  // stale collections after an admin publish during the dev HMR refresh.
+  const collections = getSortedCollections();
   const totalLinks = getLinkCount(collections);
 
   const [open, setOpen] = React.useState(false);
@@ -118,6 +120,11 @@ export function LinksDirectory() {
             <span className="hidden sm:block">Newest first</span>
           </div>
 
+          {collections.length === 0 ? (
+            <p className="rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+              No link collections have been published yet.
+            </p>
+          ) : (
           <div className="columns-1 gap-4 md:columns-2 xl:columns-3 2xl:columns-4">
             {collections.map((collection, collectionIndex) => (
               <ScrollReveal
@@ -167,6 +174,13 @@ export function LinksDirectory() {
                           rel="noopener noreferrer"
                           className="group/link flex items-start gap-3 px-5 py-4 transition-colors hover:bg-bg/50 sm:px-6"
                         >
+                          <LinkIcon
+                            url={link.url}
+                            iconUrl={link.iconUrl}
+                            title={link.title}
+                            className="mt-0.5"
+                          />
+
                           <div className="min-w-0 flex-1 space-y-1">
                             <h3 className="font-inter text-sm font-semibold text-ink transition-colors group-hover/link:text-accent">
                               {link.title}
@@ -193,6 +207,7 @@ export function LinksDirectory() {
               </ScrollReveal>
             ))}
           </div>
+          )}
         </div>
       </div>
 
@@ -237,10 +252,11 @@ export function LinksDirectory() {
               }
               className="cmdk-item"
             >
-              <LinkSimple
-                size={16}
-                className="cmdk-item-icon shrink-0"
-                aria-hidden="true"
+              <LinkIcon
+                url={link.url}
+                iconUrl={link.iconUrl}
+                title={link.title}
+                className="cmdk-item-icon"
               />
               <div className="min-w-0">
                 <span className="block truncate font-inter text-sm text-ink">

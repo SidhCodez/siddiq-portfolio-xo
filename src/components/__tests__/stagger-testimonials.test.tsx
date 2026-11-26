@@ -7,15 +7,15 @@ describe("StaggerTestimonials direction", () => {
     render(<StaggerTestimonials />);
 
     expect(
-      screen.getByText(/searching for an engineer like Siddiq/)
+      screen.getByText(/If I could give 11 stars/)
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText("Next testimonial"));
-    expect(screen.getByText(/so simple and intuitive/)).toBeInTheDocument();
+    expect(screen.getByText(/SO SO SO HAPPY WE FOUND HIM/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText("Previous testimonial"));
     expect(
-      screen.getByText(/searching for an engineer like Siddiq/)
+      screen.getByText(/If I could give 11 stars/)
     ).toBeInTheDocument();
   });
 

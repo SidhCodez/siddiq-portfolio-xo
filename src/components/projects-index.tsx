@@ -102,9 +102,18 @@ export function ProjectsIndex() {
 
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.length === 0 ? (
+            <p className="col-span-full rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+              No projects match this search yet.
+            </p>
+          ) : null}
           {filteredProjects.map((project, idx) => (
             <ScrollReveal key={project.slug} delay={0.06 * idx} yOffset={20}>
               <div className="group h-full rounded-[3px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 flex flex-col justify-between p-7 sm:p-8 space-y-6">
+                {project.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- optional CMS image URLs are validated as http(s)
+                  <img src={project.image} alt={project.title} loading="lazy" className="h-44 w-full rounded-[2px] border border-border-surface object-cover" />
+                ) : null}
                 <div className="space-y-4">
                   {/* Top Meta */}
                   <div className="flex items-center justify-between border-b border-border-surface pb-3">
