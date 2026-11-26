@@ -9,3 +9,5 @@ improvments/
 
 # TypeScript incremental build info
 *.tsbuildinfo
+.vercel
+.env*
