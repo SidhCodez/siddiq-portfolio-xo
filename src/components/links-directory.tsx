@@ -118,11 +118,11 @@ export function LinksDirectory() {
             <span className="hidden sm:block">Newest first</span>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="columns-1 gap-4 md:columns-2 xl:columns-3 2xl:columns-4">
             {collections.map((collection, collectionIndex) => (
               <ScrollReveal
                 key={collection.id}
-                className="min-w-0"
+                className="mb-4 break-inside-avoid"
                 delay={0.05 + collectionIndex * 0.05}
                 yOffset={18}
               >
