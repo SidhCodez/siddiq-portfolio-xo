@@ -18,6 +18,10 @@ const frontmatterSchema = z.object({
   category: z.string().min(1, "category is required"),
   excerpt: z.string().min(1, "excerpt is required"),
   tags: z.array(z.string()).default([]),
+  coverImage: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.url().refine((value) => /^https?:\/\//i.test(value), "coverImage must be http(s)").optional()
+  ),
 });
 
 export interface BlogPostMeta {
@@ -32,6 +36,7 @@ export interface BlogPostMeta {
   category: string;
   excerpt: string;
   tags: string[];
+  coverImage?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -91,7 +96,7 @@ export function getAllPosts(): BlogPost[] {
 
 export function getAllPostMeta(): BlogPostMeta[] {
   return getAllPosts().map(
-    ({ slug, title, subtitle, publishedAt, displayDate, readTime, category, excerpt, tags }) => ({
+    ({ slug, title, subtitle, publishedAt, displayDate, readTime, category, excerpt, tags, coverImage }) => ({
       slug,
       title,
       subtitle,
@@ -101,6 +106,7 @@ export function getAllPostMeta(): BlogPostMeta[] {
       category,
       excerpt,
       tags,
+      coverImage,
     })
   );
 }

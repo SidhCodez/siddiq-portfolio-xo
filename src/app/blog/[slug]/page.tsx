@@ -141,6 +141,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           <BlogShareBar postTitle={post.title} postSlug={post.slug} />
         </header>
 
+        {post.coverImage ? (
+          // eslint-disable-next-line @next/next/no-img-element -- CMS cover URLs are validated as http(s)
+          <img src={post.coverImage} alt={post.title} className="max-h-[480px] w-full rounded-[3px] border border-border-surface object-cover" />
+        ) : null}
+
         {/* Article Body */}
         <div className="pt-4 border-t border-border-surface">
           <MDXRemote
