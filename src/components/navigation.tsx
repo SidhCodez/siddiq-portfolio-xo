@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "ABOUT", href: "/#about" },
   { label: "SKILLS", href: "/#skills" },
   { label: "TALK/RESOURCES", href: "/blog" },
+  { label: "LINKS", href: "/links" },
   { label: "CONTACT", href: "/#contact" },
 ];
 
@@ -129,7 +130,7 @@ export function Navigation() {
             </div>
 
             {/* Center: Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-6">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
