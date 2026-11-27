@@ -223,7 +223,7 @@
       "date-fns",
       "Vercel"
     ],
-    "metrics": "Achieved 100% signup conversion by removing email friction, reduced onboarding time to under 60 seconds via 1-click templates, and maintained a frozen 3-table schema with zero stored derived data.",
+    "metrics": "Achieved 100% signup conversion by removing email friction, reduced on-boarding time to under 60 seconds",
     "githubUrl": "https://github.com/SidhCodez/Genius-idiot",
     "liveUrl": "https://genius-idiot.vercel.app",
     "featured": true,
