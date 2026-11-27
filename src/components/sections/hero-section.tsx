@@ -1,131 +1,106 @@
 "use client";
 
-import * as React from "react";
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
-import KineticGrid from "@/components/ui/kinetic-grid";
+import ChromeArcs from "@/components/ui/chrome-arcs";
 
 export function HeroSection() {
   return (
-    <section id="hero" className="relative isolate overflow-hidden">
-      {/* Interactive architectural grid — warps toward the pointer, ripples on click */}
-      <KineticGrid className="min-h-[calc(100dvh-5rem)]">
-        <div className="relative flex min-h-[calc(100dvh-5rem)] flex-col justify-center px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-          <div className="relative z-10 mx-auto w-full max-w-[1360px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              {/* Left Column: Headline, Copy, Action Buttons */}
-              <div className="lg:col-span-7 space-y-8">
-                {/* Eyebrow Label */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-flex items-center gap-2 text-[11px] font-inter font-bold tracking-eyebrow uppercase text-accent"
-                >
-                  <span>EDITION 01</span>
-                  <span className="text-muted">/</span>
-                  <span>DEVELOPER & DESIGNER</span>
-                </motion.div>
+    <section id="hero" className="relative isolate -mt-20 overflow-hidden md:-mt-24">
+      <ChromeArcs
+        className="min-h-[100svh]"
+        rings={0.82}
+        speed={0.35}
+        intensity={0.9}
+      >
+        <div className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-6 pt-28 sm:px-6 sm:pb-8 md:pt-32 lg:px-8">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between border-b border-border-surface pb-4 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted sm:text-xs">
+            <span className="inline-flex items-center gap-3">
+              <span className="h-2.5 w-2.5 rotate-45 bg-accent" aria-hidden="true" />
+              Siddiq <span className="text-accent">/</span> Edition 01
+            </span>
+            <span className="hidden sm:block">Developer &amp; designer · India</span>
+            <span className="sm:hidden">Available worldwide</span>
+          </div>
 
-                {/* Display Headline: Fraunces 500 italic scale (84–96px on desktop) */}
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="space-y-1"
-                >
-                  <h1 className="font-fraunces font-medium italic text-5xl sm:text-6xl md:text-7xl lg:text-[88px] text-ink leading-[1.08] tracking-display pb-2 [text-shadow:0_2px_30px_rgba(15,12,13,0.72)]">
-                    Quiet luxury, <br />
-                    <span className="text-accent not-italic font-normal">crafted code.</span>
-                  </h1>
-                </motion.div>
+          <div className="relative z-10 mx-auto grid w-full max-w-[1360px] flex-1 items-center gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-16 lg:py-6">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="mb-6 font-inter text-[11px] font-bold uppercase tracking-[0.24em] text-accent sm:text-xs">
+                Independent digital craft
+              </p>
 
-                {/* Body Copy: Inter 400 under 20 words */}
-                <motion.p
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="font-inter text-base sm:text-lg text-muted max-w-[48ch] leading-relaxed [text-shadow:0_1px_20px_rgba(15,12,13,0.85)]"
-                >
-                  Developer designing deliberate digital systems where architectural restraint meets modern engineering speed.
-                </motion.p>
+              <h1 className="max-w-[12ch] font-fraunces text-[clamp(2.75rem,8.8vw,8.5rem)] font-medium leading-[0.8] tracking-[-0.085em] text-ink">
+                <span className="block whitespace-nowrap">Quiet <span className="font-normal italic text-accent">luxury,</span></span>
+                <span className="mt-3 block whitespace-nowrap">crafted code<span className="text-accent">.</span></span>
+              </h1>
 
-                {/* Primary & Secondary Buttons strictly adhering to Design System specs */}
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex flex-wrap items-center gap-4 pt-2"
-                >
-                  <a href="#projects" className="btn-primary">
-                    <span>EXPLORE WORK</span>
-                    <ArrowDown size={14} weight="bold" />
-                  </a>
+              <p className="mt-8 max-w-[45ch] font-inter text-base leading-relaxed text-muted sm:mt-10 sm:text-lg">
+                Developer designing deliberate digital systems where architectural restraint meets modern engineering speed.
+              </p>
 
-                  <a href="#contact" className="btn-secondary">
-                    <span>GET IN TOUCH</span>
-                    <ArrowUpRight size={14} weight="bold" />
-                  </a>
-                </motion.div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <a href="#projects" className="btn-primary w-full sm:w-auto">
+                  <span>Explore work</span>
+                  <ArrowDown size={14} weight="bold" aria-hidden="true" />
+                </a>
+                <a href="#contact" className="btn-secondary w-full sm:w-auto">
+                  <span>Get in touch</span>
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                </a>
               </div>
+            </motion.div>
 
-              {/* Right Column: Editorial Architecture Panel */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="lg:col-span-5"
+            <motion.aside
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="relative hidden min-h-[390px] flex-col justify-end overflow-hidden border-l border-border-surface pl-7 lg:flex"
+              aria-label="Design principles"
+            >
+              <span
+                className="absolute -right-5 -top-10 select-none font-fraunces text-[20rem] font-semibold leading-none tracking-[-0.12em] text-transparent"
+                style={{ WebkitTextStroke: "1px var(--border-strong)" }}
+                aria-hidden="true"
               >
-                <div className="relative p-6 sm:p-8 rounded-[3px] border border-border-surface bg-surface shadow-sm space-y-6">
-                  {/* Top Meta Bar */}
-                  <div className="flex items-center justify-between border-b border-border-surface pb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-[1px] bg-accent" />
-                      <span className="font-inter text-[11px] font-bold tracking-eyebrow uppercase text-muted">
-                        SPECIFICATION
-                      </span>
-                    </div>
-                    <span className="font-inter text-[11px] text-muted tracking-wider">
-                      2026 ARCHITECTURE
-                    </span>
-                  </div>
+                01
+              </span>
 
-                  {/* Manifesto Content */}
-                  <div className="space-y-4">
-                    <h3 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold leading-snug">
-                      Detail is the difference.
-                    </h3>
-                    <p className="font-inter text-sm text-muted leading-relaxed">
-                      Considered detail, generous space, and calm confidence in every layout we make.
-                      Restraint in every touchpoint.
-                    </p>
-                  </div>
+              <div className="relative z-10 border-t border-accent pt-5">
+                <p className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent">
+                  The principle
+                </p>
+                <h2 className="mt-4 max-w-[9ch] font-fraunces text-3xl font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+                  Detail is the difference.
+                </h2>
+                <p className="mt-4 max-w-[30ch] font-inter text-sm leading-relaxed text-muted">
+                  Considered detail, generous space, and calm confidence in every layout.
+                </p>
 
-                  {/* Contrast & Metric Badges */}
-                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border-surface">
-                    <div className="p-3.5 rounded-[2px] bg-bg/50 border border-border-surface">
-                      <span className="block font-fraunces text-2xl text-accent font-medium">
-                        17:1
-                      </span>
-                      <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
-                        CONTRAST RATIO
-                      </span>
-                    </div>
-                    <div className="p-3.5 rounded-[2px] bg-bg/50 border border-border-surface">
-                      <span className="block font-fraunces text-2xl text-accent font-medium">
-                        100%
-                      </span>
-                      <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
-                        FLUID TYPESYSTEM
-                      </span>
-                    </div>
+                <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border-surface pt-4">
+                  <div>
+                    <span className="block font-fraunces text-2xl font-medium text-ink">17:1</span>
+                    <span className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Contrast ratio</span>
+                  </div>
+                  <div>
+                    <span className="block font-fraunces text-2xl font-medium text-ink">100%</span>
+                    <span className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Fluid typesystem</span>
                   </div>
                 </div>
-              </motion.div>
-            </div>
+              </div>
+            </motion.aside>
+          </div>
+
+          <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between border-t border-border-surface pt-4 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+            <span>Digital systems · Interface design</span>
+            <span className="hidden sm:block">Scroll to explore <span className="ml-2 text-accent">↓</span></span>
+            <span>01 — 08</span>
           </div>
         </div>
-      </KineticGrid>
+      </ChromeArcs>
     </section>
   );
 }

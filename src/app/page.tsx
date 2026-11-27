@@ -35,7 +35,7 @@ export default function Home() {
   const posts = getAllPostMeta();
 
   return (
-    <div className="relative flex flex-col w-full overflow-hidden">
+    <div className="relative flex flex-col w-full overflow-visible">
       {/* 01: Hero Section (retains its own animated KineticGrid) */}
       <HeroSection />
 

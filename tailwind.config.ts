@@ -31,8 +31,8 @@ const config: Config = {
         "border-strong": "var(--border-strong)",
       },
       fontFamily: {
-        fraunces: ["var(--font-fraunces)", "serif"],
-        inter: ["var(--font-inter)", "sans-serif"],
+        fraunces: ["var(--font-cabinet)", "sans-serif"],
+        inter: ["var(--font-cabinet)", "sans-serif"],
       },
       letterSpacing: {
         eyebrow: "0.18em",
