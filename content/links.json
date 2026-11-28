@@ -1,46 +1,5 @@
 [
   {
-    "id": "ideas-systems",
-    "title": "Ideas & systems",
-    "description": "Lectures that reframe how you think about tools, interfaces and the work itself.",
-    "order": 2,
-    "createdAt": "2026-11-12",
-    "links": [
-      {
-        "id": "inventing-on-principle",
-        "url": "https://www.youtube.com/watch?v=PUv66718DII",
-        "title": "Inventing on Principle",
-        "description": "Why creators need immediate, visible feedback — and what tools should do about it.",
-        "keyword": "bret victor",
-        "order": 1
-      },
-      {
-        "id": "how-to-speak",
-        "url": "https://www.youtube.com/watch?v=Unzc731iCUY",
-        "title": "How to Speak",
-        "description": "The classic MIT lecture on presenting ideas so people actually remember them.",
-        "keyword": "presenting",
-        "order": 2
-      },
-      {
-        "id": "stop-writing-dead-programs",
-        "url": "https://www.youtube.com/watch?v=8Ab3ArE8W3s",
-        "title": "Stop Writing Dead Programs",
-        "description": "A case for live, inspectable programming environments.",
-        "keyword": "live coding",
-        "order": 3
-      },
-      {
-        "id": "the-mess-were-in",
-        "url": "https://www.youtube.com/watch?v=lKXe3HUG2l4",
-        "title": "The Mess We're In",
-        "description": "A candid history of how our computing stack got so complicated.",
-        "keyword": "joe armstrong",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "docs",
     "title": "Docs & references",
     "description": "The documentation I keep returning to — the files that stay pinned in the browser.",
