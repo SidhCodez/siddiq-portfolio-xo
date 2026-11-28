@@ -1,46 +1,5 @@
 [
   {
-    "id": "archives",
-    "title": "Archives & inspiration",
-    "description": "Catalogues and indexes to browse when the work needs a wider frame of reference.",
-    "order": 6,
-    "createdAt": "2026-10-11",
-    "links": [
-      {
-        "id": "sansser",
-        "url": "https://sansser.com/link",
-        "title": "Sansser Catalogue",
-        "description": "The reference for this page: free AI tools tested and grouped into collections.",
-        "keyword": "sansser",
-        "order": 1
-      },
-      {
-        "id": "godly",
-        "url": "https://godly.website",
-        "title": "Godly",
-        "description": "A curated feed of astronomically good web design.",
-        "keyword": "web design",
-        "order": 2
-      },
-      {
-        "id": "minimal-gallery",
-        "url": "https://minimal.gallery",
-        "title": "Minimal Gallery",
-        "description": "A quiet archive of minimal, typography-led websites.",
-        "keyword": "minimal",
-        "order": 3
-      },
-      {
-        "id": "httpster",
-        "url": "https://httpster.net",
-        "title": "HTTPster",
-        "description": "A long-running showcase of distinctive, well-built sites.",
-        "keyword": "showcase",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "collection-1795864173910",
     "title": "Cloud & DevOps",
     "description": "All the curated links to the cloud based services and much more towards cloud community including DevOps",
