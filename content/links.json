@@ -236,5 +236,22 @@
         "order": 4
       }
     ]
+  },
+  {
+    "id": "collection-1795864173910",
+    "title": "Cloud & DevOps",
+    "description": "All the curated links to the cloud based services and much more towards cloud community including DevOps",
+    "order": 7,
+    "createdAt": "2026-11-28",
+    "links": [
+      {
+        "id": "link-1795864173910-688",
+        "url": "https://drive.google.com/file/d/11G0OZKnPlYFkUhj_Np-BnTvGVL1H_etX/view",
+        "title": "Oracle Free Server Setup Guide",
+        "description": "A server that runs 24/7, even when your laptop is off, with no time limit.\nVerified against Oracle's docs, 26 Nov 2026.",
+        "keyword": "Server",
+        "order": 1
+      }
+    ]
   }
 ]
