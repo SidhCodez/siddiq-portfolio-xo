@@ -1,46 +1,5 @@
 [
   {
-    "id": "craft",
-    "title": "Craft & code by siddiq",
-    "description": "Talks about software as a creative medium — the part that has nothing to do with frameworks.",
-    "order": 1,
-    "createdAt": "2026-11-20",
-    "links": [
-      {
-        "id": "art-of-code",
-        "url": "https://www.youtube.com/watch?v=6avJHaC3C2U",
-        "title": "The Art of Code",
-        "description": "A tour of code as an expressive craft, from esolangs to Conway's Game of Life.",
-        "keyword": "dylan beattie",
-        "order": 1
-      },
-      {
-        "id": "rethinking-reactivity",
-        "url": "https://www.youtube.com/watch?v=AdNJ3fydeao",
-        "title": "Rethinking Reactivity",
-        "description": "Why granular reactivity changes the mental model of a UI framework.",
-        "keyword": "rich harris",
-        "order": 2
-      },
-      {
-        "id": "in-the-loop",
-        "url": "https://www.youtube.com/watch?v=cCOL7MC4Pl0",
-        "title": "In the Loop",
-        "description": "The event loop, task queues and rendering, explained with live demos.",
-        "keyword": "event loop",
-        "order": 3
-      },
-      {
-        "id": "cost-of-javascript",
-        "url": "https://www.youtube.com/watch?v=63I-mEuSvGA",
-        "title": "The Cost of JavaScript",
-        "description": "What bytes actually cost once parse, compile and execution are counted.",
-        "keyword": "performance",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "ideas-systems",
     "title": "Ideas & systems",
     "description": "Lectures that reframe how you think about tools, interfaces and the work itself.",
