@@ -15,5 +15,38 @@
         "order": 1
       }
     ]
+  },
+  {
+    "id": "security",
+    "title": "Security & web3",
+    "description": "Reading material for interfaces that have to be trustworthy, not just pretty.",
+    "order": 5,
+    "createdAt": "2026-10-19",
+    "links": [
+      {
+        "id": "owasp",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "title": "OWASP Top Ten",
+        "description": "The baseline risk model for anything that touches user data.",
+        "keyword": "owasp",
+        "order": 1
+      },
+      {
+        "id": "viem",
+        "url": "https://viem.sh",
+        "title": "Viem",
+        "description": "Type-safe Ethereum primitives — clients, contracts and simulation.",
+        "keyword": "ethereum",
+        "order": 2
+      },
+      {
+        "id": "ethereum-docs",
+        "url": "https://ethereum.org/en/developers/docs/",
+        "title": "Ethereum Developer Docs",
+        "description": "EVM, accounts, transactions and smart contract fundamentals.",
+        "keyword": "web3",
+        "order": 3
+      }
+    ]
   }
 ]
