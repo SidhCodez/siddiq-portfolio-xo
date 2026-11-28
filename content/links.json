@@ -1,46 +1,5 @@
 [
   {
-    "id": "motion-tools",
-    "title": "Motion & interface tools",
-    "description": "Libraries and primitives for interfaces that move without dropping frames.",
-    "order": 4,
-    "createdAt": "2026-10-27",
-    "links": [
-      {
-        "id": "motion",
-        "url": "https://motion.dev",
-        "title": "Motion",
-        "description": "The animation library formerly known as Framer Motion.",
-        "keyword": "animation",
-        "order": 1
-      },
-      {
-        "id": "phosphor-icons",
-        "url": "https://phosphoricons.com",
-        "title": "Phosphor Icons",
-        "description": "The icon family used across this site, in six weights.",
-        "keyword": "icons",
-        "order": 2
-      },
-      {
-        "id": "tailwind",
-        "url": "https://tailwindcss.com/docs",
-        "title": "Tailwind CSS",
-        "description": "Utility-first CSS reference — spacing, typography and variants.",
-        "keyword": "tailwind",
-        "order": 3
-      },
-      {
-        "id": "view-transitions",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API",
-        "title": "View Transitions API",
-        "description": "Native cross-document and same-document transition primitives.",
-        "keyword": "transitions",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "security",
     "title": "Security & web3",
     "description": "Reading material for interfaces that have to be trustworthy, not just pretty.",
