@@ -1,46 +1,5 @@
 [
   {
-    "id": "docs",
-    "title": "Docs & references",
-    "description": "The documentation I keep returning to — the files that stay pinned in the browser.",
-    "order": 3,
-    "createdAt": "2026-11-04",
-    "links": [
-      {
-        "id": "nextjs-docs",
-        "url": "https://nextjs.org/docs",
-        "title": "Next.js Documentation",
-        "description": "App Router, server components, caching and deployment reference.",
-        "keyword": "nextjs",
-        "order": 1
-      },
-      {
-        "id": "react-reference",
-        "url": "https://react.dev/reference/react",
-        "title": "React Reference",
-        "description": "Canonical API docs, hooks and the rules of React.",
-        "keyword": "react",
-        "order": 2
-      },
-      {
-        "id": "mdn",
-        "url": "https://developer.mozilla.org",
-        "title": "MDN Web Docs",
-        "description": "The baseline for HTML, CSS, JavaScript and platform APIs.",
-        "keyword": "web platform",
-        "order": 3
-      },
-      {
-        "id": "web-vitals",
-        "url": "https://web.dev/vitals/",
-        "title": "Web Vitals",
-        "description": "How LCP, INP and CLS are measured, and what counts as good.",
-        "keyword": "core web vitals",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "motion-tools",
     "title": "Motion & interface tools",
     "description": "Libraries and primitives for interfaces that move without dropping frames.",
