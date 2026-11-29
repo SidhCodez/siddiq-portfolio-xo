@@ -3,7 +3,7 @@
     "id": "collection-1795864173910",
     "title": "Cloud & DevOps",
     "description": "All the curated links to the cloud based services and much more towards cloud community including DevOps",
-    "order": 7,
+    "order": 1,
     "createdAt": "2026-11-28",
     "links": [
       {
@@ -21,6 +21,47 @@
         "description": "Documentation on how to build a server for the Model Context Protocol.",
         "keyword": "documentation",
         "order": 2
+      }
+    ]
+  },
+  {
+    "id": "collection-1795975955967",
+    "title": "30 Best Claude plugins on git-hub",
+    "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
+    "order": 2,
+    "createdAt": "2026-11-29",
+    "links": [
+      {
+        "id": "link-1795975955967-534",
+        "url": "https://github.com/obra/superpowers",
+        "title": "Superpowers",
+        "description": "A GitHub repository for the Superpowers project.",
+        "keyword": "repository",
+        "order": 1
+      },
+      {
+        "id": "link-1795976038687-902",
+        "url": "https://github.com/mattpocock/skills",
+        "title": "skills",
+        "description": "GitHub repository containing a list or matrix of skills.",
+        "keyword": "repository",
+        "order": 2
+      },
+      {
+        "id": "link-1795976169248-543",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "title": "ponytail",
+        "description": "GitHub repository for the ponytail project by DietrichGebert.",
+        "keyword": "repository",
+        "order": 3
+      },
+      {
+        "id": "link-1795976226640-218",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "title": "agent-skills",
+        "description": "GitHub repository for the agent-skills project by addyosmani.",
+        "keyword": "code",
+        "order": 4
       }
     ]
   }
