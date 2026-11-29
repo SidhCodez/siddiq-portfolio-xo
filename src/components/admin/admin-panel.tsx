@@ -237,37 +237,77 @@ function FieldGrid<T extends object>({
   );
 }
 
-function SectionHeader({
+function EntryWorkspace({
   title,
   description,
-  count,
+  entries,
+  selectedIndex,
+  onSelect,
   onAdd,
   addLabel,
+  children,
 }: {
   title: string;
   description: string;
-  count: number;
+  entries: { title: string; meta: string }[];
+  selectedIndex: number;
+  onSelect: (index: number) => void;
   onAdd: () => void;
   addLabel: string;
+  children: React.ReactNode;
 }) {
+  const [query, setQuery] = React.useState("");
+  const matches = entries
+    .map((entry, index) => ({ ...entry, index }))
+    .filter((entry) => `${entry.title} ${entry.meta}`.toLowerCase().includes(query.toLowerCase()));
+
   return (
-    <div className="flex flex-col gap-4 border-b border-border-surface pb-5 sm:flex-row sm:items-end sm:justify-between">
-      <div className="space-y-1">
-        <h2 className="font-fraunces text-2xl font-semibold text-ink">
-          {title}{" "}
-          <span className="font-mono text-xs text-muted">({count})</span>
-        </h2>
-        <p className="font-inter text-xs text-muted">{description}</p>
+    <section className="space-y-3">
+      <div className="flex items-center justify-between gap-4 px-1">
+        <div className="min-w-0">
+          <h2 className="font-fraunces text-xl font-semibold text-ink">
+            {title} <span className="font-mono text-xs text-muted">({entries.length})</span>
+          </h2>
+          <p className="mt-0.5 truncate font-inter text-[11px] text-muted">{description}</p>
+        </div>
+        <button type="button" onClick={onAdd} className="btn-primary shrink-0 text-[10px]">
+          <Plus size={12} weight="bold" />
+          <span>{addLabel}</span>
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={onAdd}
-        className="btn-secondary shrink-0 text-[11px]"
-      >
-        <Plus size={12} weight="bold" />
-        <span>{addLabel}</span>
-      </button>
-    </div>
+
+      <div className="grid min-h-[460px] overflow-hidden rounded-lg border border-border-surface bg-surface lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside className="flex min-w-0 flex-col border-b border-border-surface bg-bg/45 lg:border-b-0 lg:border-r">
+          <div className="border-b border-border-surface p-3">
+            <label className="sr-only" htmlFor={`workspace-search-${title.toLowerCase()}`}>Filter {title}</label>
+            <input
+              id={`workspace-search-${title.toLowerCase()}`}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={`Find ${title.toLowerCase()}…`}
+              className="w-full rounded-md border border-border-surface bg-surface px-3 py-2 font-inter text-xs text-ink outline-none placeholder:text-muted focus:border-accent"
+            />
+          </div>
+          <div className="max-h-[300px] space-y-1 overflow-y-auto p-2 lg:max-h-[620px]">
+            {matches.map((entry) => (
+              <button
+                type="button"
+                key={entry.index}
+                onClick={() => onSelect(entry.index)}
+                aria-current={selectedIndex === entry.index ? "true" : undefined}
+                className={`w-full rounded-md border px-3 py-2.5 text-left transition-colors ${selectedIndex === entry.index ? "border-accent/50 bg-accent/10" : "border-transparent hover:border-border-surface hover:bg-surface"}`}
+              >
+                <span className="block truncate font-inter text-xs font-semibold text-ink">{entry.title}</span>
+                <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-wider text-muted">{entry.meta}</span>
+              </button>
+            ))}
+            {matches.length === 0 && <p className="px-3 py-5 font-inter text-xs text-muted">{entries.length ? "No matches." : `No ${title.toLowerCase()} yet.`}</p>}
+          </div>
+          {entries.length > 5 && <div className="mt-auto border-t border-border-surface px-3 py-2 font-mono text-[9px] uppercase tracking-wider text-muted">{entries.length} entries · select one to edit</div>}
+        </aside>
+        <div className="min-w-0 p-3 sm:p-5">{children}</div>
+      </div>
+    </section>
   );
 }
 
@@ -275,7 +315,6 @@ function EntryCard({
   title,
   meta,
   busy,
-  initialOpen = false,
   onSave,
   onDelete,
   children,
@@ -283,36 +322,21 @@ function EntryCard({
   title: string;
   meta?: string;
   busy: boolean;
-  initialOpen?: boolean;
   onSave: () => void;
   onDelete: () => void;
   children: React.ReactNode;
 }) {
   return (
-    <details
-      open={initialOpen}
-      className="group overflow-hidden rounded-lg border border-border-surface bg-surface shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
-    >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 transition-colors hover:bg-bg/40 sm:px-5 [&::-webkit-details-marker]:hidden">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-surface pb-3">
         <div className="min-w-0">
-          <div className="truncate font-inter text-sm font-semibold text-ink">
-            {title}
-          </div>
-          {meta && (
-            <div className="truncate font-mono text-[10px] uppercase tracking-wider text-muted">
-              {meta}
-            </div>
-          )}
+          <h3 className="truncate font-inter text-sm font-semibold text-ink">{title}</h3>
+          {meta && <p className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-wider text-muted">{meta}</p>}
         </div>
-        <CaretDown
-          size={16}
-          weight="bold"
-          aria-hidden="true"
-          className="shrink-0 text-muted transition-transform duration-300 group-open:rotate-180"
-        />
-      </summary>
+        <span className="rounded-full border border-border-surface px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted">Editing</span>
+      </div>
 
-      <div className="space-y-5 border-t border-border-surface p-4 sm:p-5">
+      <div className="space-y-5">
         {children}
 
         <div className="flex flex-wrap gap-2 border-t border-border-surface pt-4">
@@ -334,7 +358,7 @@ function EntryCard({
           </button>
         </div>
       </div>
-    </details>
+    </div>
   );
 }
 
@@ -349,7 +373,9 @@ function TrajectoryTab({
   busy: boolean;
   publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
+    setSelectedIndex(items.length);
     setItems([
       ...items,
       {
@@ -368,36 +394,40 @@ function TrajectoryTab({
   const remove = async (index: number) => {
     if (!window.confirm("Delete this trajectory entry?")) return;
     const next = items.filter((_, i) => i !== index);
-    if (await publish("trajectory", next)) setItems(next);
+    if (await publish("trajectory", next)) {
+      setItems(next);
+      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
+    }
   };
 
+  const selectedItem = items[selectedIndex];
+
   return (
-    <div className="space-y-4">
-      <SectionHeader
+    <EntryWorkspace
         title="Trajectory"
         description="Experience entries shown on the homepage timeline."
-        count={items.length}
+        entries={items.map((item) => ({ title: item.role || "Untitled entry", meta: item.organization || "Not published yet" }))}
+        selectedIndex={selectedIndex}
+        onSelect={setSelectedIndex}
         onAdd={add}
         addLabel="ADD ENTRY"
-      />
-      {items.map((item, index) => (
+      >
+      {selectedItem ? (
         <EntryCard
-          key={index}
-          title={item.role || "Untitled entry"}
-          meta={item.organization || "Not published yet"}
+          title={selectedItem.role || "Untitled entry"}
+          meta={selectedItem.organization || "Not published yet"}
           busy={busy}
           onSave={() => void publish("trajectory", items)}
-          onDelete={() => remove(index)}
+          onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
-            value={item}
+            value={selectedItem}
             fields={TRAJECTORY_FIELDS}
-            onChange={(patch) => setItems(updateAt(items, index, patch))}
+            onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
           />
         </EntryCard>
-      ))}
-      {items.length === 0 ? <p className="rounded-[3px] border border-border-surface bg-surface p-6 font-inter text-sm text-muted">No trajectory entries yet.</p> : null}
-    </div>
+      ) : <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center"><p className="font-inter text-sm text-muted">No experience entries yet.</p><button type="button" onClick={add} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD ENTRY</button></div>}
+    </EntryWorkspace>
   );
 }
 
@@ -412,7 +442,9 @@ function ProjectsTab({
   busy: boolean;
   publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
+    setSelectedIndex(items.length);
     setItems([
       ...items,
       {
@@ -443,36 +475,40 @@ function ProjectsTab({
       return;
     }
     const next = items.filter((_, i) => i !== index);
-    if (await publish("projects", next)) setItems(next);
+    if (await publish("projects", next)) {
+      setItems(next);
+      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
+    }
   };
 
+  const selectedItem = items[selectedIndex];
+
   return (
-    <div className="space-y-4">
-      <SectionHeader
+    <EntryWorkspace
         title="Projects"
         description="Case studies shown on the homepage and /projects."
-        count={items.length}
+        entries={items.map((item) => ({ title: item.title || "Untitled project", meta: item.slug || "Not published yet" }))}
+        selectedIndex={selectedIndex}
+        onSelect={setSelectedIndex}
         onAdd={add}
         addLabel="ADD PROJECT"
-      />
-      {items.map((item, index) => (
+      >
+      {selectedItem ? (
         <EntryCard
-          key={index}
-          title={item.title || "Untitled project"}
-          meta={item.slug || "Not published yet"}
+          title={selectedItem.title || "Untitled project"}
+          meta={selectedItem.slug || "Not published yet"}
           busy={busy}
           onSave={() => void publish("projects", items)}
-          onDelete={() => remove(index)}
+          onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
-            value={item}
+            value={selectedItem}
             fields={PROJECT_FIELDS}
-            onChange={(patch) => setItems(updateAt(items, index, patch))}
+            onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
           />
         </EntryCard>
-      ))}
-      {items.length === 0 ? <p className="rounded-[3px] border border-border-surface bg-surface p-6 font-inter text-sm text-muted">No projects yet.</p> : null}
-    </div>
+      ) : <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center"><p className="font-inter text-sm text-muted">No projects yet.</p><button type="button" onClick={add} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD PROJECT</button></div>}
+    </EntryWorkspace>
   );
 }
 
@@ -508,6 +544,8 @@ function LinksTab({
   publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [suggesting, setSuggesting] = React.useState<string | null>(null);
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const [selectedLinkIndex, setSelectedLinkIndex] = React.useState(0);
   const [importUrls, setImportUrls] = React.useState("");
   const [importInstruction, setImportInstruction] = React.useState("");
   const [importTarget, setImportTarget] = React.useState("new");
@@ -515,6 +553,8 @@ function LinksTab({
   const [importBusy, setImportBusy] = React.useState(false);
   const [importMessage, setImportMessage] = React.useState("");
   const addCollection = () => {
+    setSelectedIndex(collections.length);
+    setSelectedLinkIndex(0);
     setCollections([
       ...collections,
       {
@@ -556,7 +596,8 @@ function LinksTab({
       )
     );
 
-  const addLink = (collectionIndex: number) =>
+  const addLink = (collectionIndex: number) => {
+    setSelectedLinkIndex(collections[collectionIndex]?.links.length ?? 0);
     setCollections(
       collections.map((collection, i) =>
         i === collectionIndex
@@ -567,6 +608,7 @@ function LinksTab({
           : collection
       )
     );
+  };
 
   const removeLink = async (collectionIndex: number, linkIndex: number) => {
     if (!window.confirm("Delete this link?")) return;
@@ -578,13 +620,20 @@ function LinksTab({
           }
         : collection
     );
-    if (await publish("links", next)) setCollections(next);
+    if (await publish("links", next)) {
+      setCollections(next);
+      setSelectedLinkIndex(Math.max(0, Math.min(linkIndex, (next[collectionIndex]?.links.length ?? 0) - 1)));
+    }
   };
 
   const removeCollection = async (collectionIndex: number) => {
     if (!window.confirm("Delete this collection and all of its links?")) return;
     const next = collections.filter((_, i) => i !== collectionIndex);
-    if (await publish("links", next)) setCollections(next);
+    if (await publish("links", next)) {
+      setCollections(next);
+      setSelectedIndex(Math.max(0, Math.min(collectionIndex, next.length - 1)));
+      setSelectedLinkIndex(0);
+    }
   };
 
   const suggestLink = async (collectionIndex: number, linkIndex: number) => {
@@ -657,6 +706,8 @@ function LinksTab({
   const addImportedLinks = () => {
     if (!importDraft) return;
     if (importTarget === "new") {
+      setSelectedIndex(collections.length);
+      setSelectedLinkIndex(0);
       const collection: LinkCollection = {
         id: `collection-${Date.now()}`,
         title: importDraft.collectionTitle,
@@ -667,6 +718,8 @@ function LinksTab({
       };
       setCollections((current) => [...current, collection]);
     } else {
+      setSelectedIndex(collections.findIndex((collection) => collection.id === importTarget));
+      setSelectedLinkIndex(collections.find((collection) => collection.id === importTarget)?.links.length ?? 0);
       setCollections((current) => current.map((collection) =>
         collection.id === importTarget
           ? { ...collection, links: [...collection.links, ...importDraft.links.map((link, index) => ({ ...link, order: collection.links.length + index + 1 }))] }
@@ -679,64 +732,42 @@ function LinksTab({
   };
 
   return (
-    <div className="space-y-4">
-      <SectionHeader
-        title="Links"
-        description="Collections and their links, shown on /links."
-        count={collections.length}
-        onAdd={addCollection}
-        addLabel="ADD COLLECTION"
-      />
-
-      <details open className="overflow-hidden rounded-xl border border-border-surface bg-surface shadow-[0_16px_40px_rgba(0,0,0,0.18)]">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 border-b border-border-surface bg-bg/35 px-4 py-4 [&::-webkit-details-marker]:hidden sm:px-5">
-          <div>
-            <h3 className="font-inter text-sm font-semibold text-ink">Batch link assistant</h3>
-            <p className="mt-1 font-inter text-xs text-muted">Paste several links and tell the assistant how to describe and group them.</p>
-          </div>
-          <CaretDown size={16} weight="bold" className="shrink-0 text-muted" />
+    <div className="space-y-3">
+      <details className="overflow-hidden rounded-lg border border-border-surface bg-surface">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <div><h3 className="font-inter text-xs font-semibold text-ink">Batch AI import</h3><p className="mt-0.5 font-inter text-[10px] text-muted">Draft several links together, with your own description instructions.</p></div>
+          <CaretDown size={14} weight="bold" className="shrink-0 text-muted" />
         </summary>
-        <div className="space-y-4 p-4 sm:p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <label htmlFor="batch-link-urls" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Links · one per line · up to 10</label>
-              <textarea id="batch-link-urls" rows={6} value={importUrls} onChange={(event) => setImportUrls(event.target.value)} placeholder={'https://example.com\nhttps://another-site.dev'} className={INPUT_CLASS} />
-            </div>
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <label htmlFor="batch-link-instruction" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Tell it what you want</label>
-                <textarea id="batch-link-instruction" rows={3} value={importInstruction} onChange={(event) => setImportInstruction(event.target.value)} placeholder="Group these as developer tools. Keep descriptions practical and explain what each tool helps with." className={INPUT_CLASS} />
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor="batch-link-target" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Add results to</label>
-                <select id="batch-link-target" value={importTarget} onChange={(event) => setImportTarget(event.target.value)} className={INPUT_CLASS}>
-                  <option value="new">Create a new collection from this request</option>
-                  {collections.map((collection) => <option key={collection.id} value={collection.id}>{collection.title || "Untitled collection"}</option>)}
-                </select>
-              </div>
-              <button type="button" onClick={() => void prepareImport()} disabled={importBusy || busy} className="btn-primary w-full justify-center text-[11px] disabled:opacity-50">
-                <span>{importBusy ? "PREPARING DRAFT…" : `PREPARE ${importUrls.split(/\r?\n/).filter((url) => url.trim()).length || "LINK"} LINK DRAFTS`}</span>
-              </button>
-            </div>
+        <div className="space-y-3 border-t border-border-surface p-3 sm:p-4">
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_200px]">
+            <div className="space-y-1"><label htmlFor="batch-link-urls" className="block font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Links · one per line · max 10</label><textarea id="batch-link-urls" rows={4} value={importUrls} onChange={(event) => setImportUrls(event.target.value)} placeholder={'https://example.com\nhttps://another-site.dev'} className={INPUT_CLASS} /></div>
+            <div className="space-y-1"><label htmlFor="batch-link-instruction" className="block font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Description instructions</label><textarea id="batch-link-instruction" rows={4} value={importInstruction} onChange={(event) => setImportInstruction(event.target.value)} placeholder="Group these as developer tools. Keep the descriptions practical and concise." className={INPUT_CLASS} /></div>
+            <div className="flex flex-col justify-between gap-2"><div className="space-y-1"><label htmlFor="batch-link-target" className="block font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Add results to</label><select id="batch-link-target" value={importTarget} onChange={(event) => setImportTarget(event.target.value)} className={INPUT_CLASS}><option value="new">New collection</option>{collections.map((collection) => <option key={collection.id} value={collection.id}>{collection.title || "Untitled collection"}</option>)}</select></div><button type="button" onClick={() => void prepareImport()} disabled={importBusy || busy} className="btn-primary w-full justify-center text-[9px] disabled:opacity-50"><span>{importBusy ? "PREPARING…" : "PREPARE LINK DRAFTS"}</span></button></div>
           </div>
-          <p className="font-inter text-[11px] leading-5 text-muted">AI drafts metadata from the URLs and your instructions; it does not verify page contents. Review the drafts before adding them, then publish from the collection card.</p>
-          {importMessage && <p role="status" className="rounded-md border border-border-surface bg-bg/60 px-3 py-2 font-inter text-xs text-ink">{importMessage}</p>}
-          {importDraft && (
-            <div className="space-y-4 rounded-lg border border-accent/30 bg-bg/40 p-4">
-              {importTarget === "new" && <div className="space-y-3"><h4 className="font-inter text-xs font-bold uppercase tracking-eyebrow text-ink">New collection details</h4><div className="grid gap-3"><div className="space-y-1.5"><label htmlFor="batch-collection-title" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Collection title</label><input id="batch-collection-title" value={importDraft.collectionTitle} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionTitle: event.target.value } : current)} className={INPUT_CLASS} /></div><div className="space-y-1.5"><label htmlFor="batch-collection-description" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Collection description</label><textarea id="batch-collection-description" rows={2} value={importDraft.collectionDescription} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionDescription: event.target.value } : current)} className={INPUT_CLASS} /></div></div></div>}
-              <div className="space-y-3">
-                <h4 className="font-inter text-xs font-bold uppercase tracking-eyebrow text-ink">Review links ({importDraft.links.length})</h4>
-                {importDraft.links.map((link, index) => <div key={link.id} className="rounded-md border border-border-surface bg-surface p-3"><p className="mb-3 font-mono text-[10px] text-muted">DRAFT {String(index + 1).padStart(2, "0")}</p><FieldGrid value={link} fields={LINK_FIELDS} onChange={(patch) => setImportDraft((current) => current ? { ...current, links: updateAt(current.links, index, patch) } : current)} /></div>)}
-              </div>
-              <button type="button" onClick={addImportedLinks} disabled={busy} className="btn-primary text-[11px] disabled:opacity-50"><Plus size={12} weight="bold" /><span>ADD DRAFTS TO {importTarget === "new" ? "NEW COLLECTION" : "SELECTED COLLECTION"}</span></button>
-            </div>
-          )}
+          <p className="font-inter text-[10px] leading-4 text-muted">AI drafts from URLs and instructions but doesn’t verify page contents. Review before publishing.</p>
+          {importMessage && <p role="status" className="rounded-md border border-border-surface bg-bg/60 px-3 py-2 font-inter text-[11px] text-ink">{importMessage}</p>}
+          {importDraft && <div className="space-y-3 rounded-md border border-accent/30 bg-bg/40 p-3">
+            {importTarget === "new" && <div className="grid gap-2 sm:grid-cols-2"><div className="space-y-1"><label htmlFor="batch-collection-title" className="block font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Collection title</label><input id="batch-collection-title" value={importDraft.collectionTitle} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionTitle: event.target.value } : current)} className={INPUT_CLASS} /></div><div className="space-y-1"><label htmlFor="batch-collection-description" className="block font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Collection description</label><textarea id="batch-collection-description" rows={2} value={importDraft.collectionDescription} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionDescription: event.target.value } : current)} className={INPUT_CLASS} /></div></div>}
+            <div className="grid gap-2 xl:grid-cols-2"><h4 className="sr-only">Review link drafts</h4>{importDraft.links.map((link, index) => <div key={link.id} className="rounded-md border border-border-surface bg-surface p-2.5"><p className="mb-2 font-mono text-[9px] uppercase tracking-wider text-muted">Draft {index + 1}</p><FieldGrid value={link} fields={LINK_FIELDS} onChange={(patch) => setImportDraft((current) => current ? { ...current, links: updateAt(current.links, index, patch) } : current)} /></div>)}</div>
+            <button type="button" onClick={addImportedLinks} disabled={busy} className="btn-primary text-[10px] disabled:opacity-50"><Plus size={11} weight="bold" /><span>ADD DRAFTS TO COLLECTION</span></button>
+          </div>}
         </div>
       </details>
 
-      {collections.map((collection, collectionIndex) => (
+      <EntryWorkspace
+        title="Links"
+        description="Collections and their links, shown on /links."
+        entries={collections.map((collection) => ({ title: collection.title || "Untitled collection", meta: `${collection.links.length} links · ${collection.createdAt}` }))}
+        selectedIndex={selectedIndex}
+        onSelect={(index) => { setSelectedIndex(index); setSelectedLinkIndex(0); }}
+        onAdd={addCollection}
+        addLabel="ADD COLLECTION"
+      >
+      {collections[selectedIndex] ? (() => {
+        const collection = collections[selectedIndex];
+        const collectionIndex = selectedIndex;
+        return (
         <EntryCard
-          key={collectionIndex}
           title={collection.title || "Untitled collection"}
           meta={`${collection.links.length} links · ${collection.createdAt}`}
           busy={busy}
@@ -751,65 +782,33 @@ function LinksTab({
 
           <div className="space-y-3 border-t border-border-surface pt-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
-                Links ({collection.links.length})
-              </h3>
-              <button
-                type="button"
-                onClick={() => addLink(collectionIndex)}
-                className="btn-secondary text-[10px]"
-              >
-                <Plus size={11} weight="bold" />
-                <span>ADD LINK</span>
-              </button>
+              <h3 className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Collection links · {collection.links.length}</h3>
+              <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Select one to edit</span>
             </div>
-
-            {collection.links.map((link, linkIndex) => (
-              <div
-                key={linkIndex}
-                className="space-y-3 rounded-[2px] border border-border-surface bg-bg/40 p-3"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-inter text-xs text-muted">Paste a URL, then generate editable metadata for this link.</p>
-                  <button
-                    type="button"
-                    onClick={() => void suggestLink(collectionIndex, linkIndex)}
-                    disabled={busy || suggesting !== null || !link.url.trim()}
-                    className="btn-secondary text-[10px] disabled:opacity-50"
-                  >
-                    <span>{suggesting === `${collectionIndex}:${linkIndex}` ? "THINKING…" : "SUGGEST WITH AI"}</span>
+            <div className="grid gap-3 lg:grid-cols-[190px_minmax(0,1fr)]">
+              <aside className="space-y-2 rounded-md border border-border-surface bg-bg/35 p-2">
+                {collection.links.map((link, linkIndex) => (
+                  <button key={link.id} type="button" onClick={() => setSelectedLinkIndex(linkIndex)} aria-pressed={selectedLinkIndex === linkIndex} className={`w-full rounded-md border px-2.5 py-2 text-left ${selectedLinkIndex === linkIndex ? "border-accent/50 bg-accent/10" : "border-transparent hover:border-border-surface hover:bg-surface"}`}>
+                    <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
+                    <span className="mt-0.5 block truncate font-mono text-[9px] text-muted">{link.url || "URL missing"}</span>
                   </button>
-                </div>
-                <FieldGrid
-                  value={link}
-                  fields={LINK_FIELDS}
-                  onChange={(patch) =>
-                    updateLink(collectionIndex, linkIndex, patch)
-                  }
-                />
-                <button
-                  type="button"
-                  onClick={() => removeLink(collectionIndex, linkIndex)}
-                  disabled={busy}
-                  className="font-inter text-[10px] font-bold uppercase tracking-wider text-accent hover:underline"
-                >
-                  DELETE LINK
-                </button>
-              </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => addLink(collectionIndex)}
-              disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-md border border-dashed border-border-surface bg-bg/30 px-4 py-3 font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted transition-colors hover:border-accent hover:text-ink disabled:opacity-50"
-            >
-              <Plus size={13} weight="bold" />
-              <span>Add another link</span>
-            </button>
+                ))}
+                <button type="button" onClick={() => addLink(collectionIndex)} disabled={busy} className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border-surface px-2 py-2 font-inter text-[9px] font-bold uppercase tracking-wider text-muted hover:border-accent hover:text-ink disabled:opacity-50"><Plus size={11} weight="bold" />ADD LINK</button>
+              </aside>
+              {collection.links[selectedLinkIndex] ? (() => {
+                const link = collection.links[selectedLinkIndex];
+                return <div className="space-y-3 rounded-md border border-border-surface bg-bg/30 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-inter text-[10px] text-muted">Edit fields here. AI suggestions remain available per link.</p><button type="button" onClick={() => void suggestLink(collectionIndex, selectedLinkIndex)} disabled={busy || suggesting !== null || !link.url.trim()} className="btn-secondary text-[9px] disabled:opacity-50"><span>{suggesting === `${collectionIndex}:${selectedLinkIndex}` ? "THINKING…" : "SUGGEST WITH AI"}</span></button></div>
+                  <FieldGrid value={link} fields={LINK_FIELDS} onChange={(patch) => updateLink(collectionIndex, selectedLinkIndex, patch)} />
+                  <button type="button" onClick={() => void removeLink(collectionIndex, selectedLinkIndex)} disabled={busy} className="font-inter text-[9px] font-bold uppercase tracking-wider text-accent hover:underline">DELETE LINK</button>
+                </div>;
+              })() : <div className="flex min-h-[180px] items-center justify-center rounded-md border border-dashed border-border-surface font-inter text-xs text-muted">No links in this collection yet.</div>}
+            </div>
           </div>
         </EntryCard>
-      ))}
-      {collections.length === 0 ? <p className="rounded-[3px] border border-border-surface bg-surface p-6 font-inter text-sm text-muted">No link collections yet.</p> : null}
+        );
+      })() : <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center"><p className="font-inter text-sm text-muted">No link collections yet.</p><button type="button" onClick={addCollection} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD COLLECTION</button></div>}
+      </EntryWorkspace>
     </div>
   );
 }
@@ -827,7 +826,9 @@ function BlogsTab({
   savePost: (post: BlogPostInput, originalSlug?: string) => Promise<boolean>;
   deletePost: (slug: string) => Promise<boolean>;
 }) {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
+    setSelectedIndex(0);
     setPosts([
       {
         slug: "",
@@ -873,59 +874,61 @@ function BlogsTab({
 
     if (await deletePost(post.slug)) {
       setPosts((current) => current.filter((_, i) => i !== index));
+      setSelectedIndex(Math.max(0, Math.min(index, posts.length - 2)));
     }
   };
 
+  const selectedPost = posts[selectedIndex];
+
   return (
-    <div className="space-y-4">
-      <SectionHeader
+    <EntryWorkspace
         title="Blogs"
         description="MDX articles rendered at /blog/[slug]."
-        count={posts.length}
+        entries={posts.map((post) => ({ title: post.title || "Untitled post", meta: post.isNew ? "New · not published" : post.slug }))}
+        selectedIndex={selectedIndex}
+        onSelect={setSelectedIndex}
         onAdd={add}
         addLabel="ADD POST"
-      />
+      >
 
-      {posts.map((post, index) => (
+      {selectedPost ? (
         <EntryCard
-          key={index}
-          title={post.title || "Untitled post"}
-          meta={post.isNew ? "NEW · NOT PUBLISHED" : post.slug}
+          title={selectedPost.title || "Untitled post"}
+          meta={selectedPost.isNew ? "NEW · NOT PUBLISHED" : selectedPost.slug}
           busy={busy}
-          onSave={() => void save(index)}
-          onDelete={() => void remove(index)}
+          onSave={() => void save(selectedIndex)}
+          onDelete={() => void remove(selectedIndex)}
         >
           <FieldGrid
-            value={post}
+            value={selectedPost}
             fields={BLOG_FIELDS.map((field) =>
-              field.key === "slug" && !post.isNew
+              field.key === "slug" && !selectedPost.isNew
                 ? { ...field, readOnly: true }
                 : field
             )}
-            onChange={(patch) => setPosts(updateAt(posts, index, patch))}
+            onChange={(patch) => setPosts(updateAt(posts, selectedIndex, patch))}
           />
 
           <div className="space-y-1.5">
             <label
-              htmlFor={`post-content-${index}`}
+              htmlFor={`post-content-${selectedIndex}`}
               className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
             >
               Body (Markdown / MDX)
             </label>
             <textarea
-              id={`post-content-${index}`}
+              id={`post-content-${selectedIndex}`}
               rows={14}
-              value={post.content}
+              value={selectedPost.content}
               onChange={(event) =>
-                setPosts(updateAt(posts, index, { content: event.target.value }))
+                setPosts(updateAt(posts, selectedIndex, { content: event.target.value }))
               }
               className={INPUT_CLASS}
             />
           </div>
         </EntryCard>
-      ))}
-      {posts.length === 0 ? <p className="rounded-[3px] border border-border-surface bg-surface p-6 font-inter text-sm text-muted">No blog posts yet.</p> : null}
-    </div>
+      ) : <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center"><p className="font-inter text-sm text-muted">No blog posts yet.</p><button type="button" onClick={add} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD POST</button></div>}
+    </EntryWorkspace>
   );
 }
 
@@ -945,8 +948,6 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
-  const [allExpanded, setAllExpanded] = React.useState(false);
-  const mainRef = React.useRef<HTMLElement>(null);
   const [busy, setBusy] = React.useState(false);
   const busyRef = React.useRef(false);
   const [notice, setNotice] = React.useState<Notice>(null);
@@ -1039,56 +1040,37 @@ export function AdminPanel({
     }
   };
 
-  const activeTab = TABS.find((item) => item.id === tab);
-
   return (
-    <div className="relative min-h-screen px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <div className="relative min-h-screen px-3 py-4 sm:px-5 sm:py-6 lg:px-8">
       <div className="absolute inset-0 editorial-grid-lines opacity-20 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-[1180px] space-y-6 sm:space-y-8">
-        <header className="flex flex-col gap-5 rounded-xl border border-border-surface bg-surface/90 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="space-y-1">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-accent">
-              Private · noindex
-            </div>
-            <h1 className="font-fraunces text-3xl font-semibold text-ink">
-              Content studio
-            </h1>
-            <p className="font-inter text-xs text-muted">
-              Your content workspace. Save each entry to update the site.
-            </p>
+      <div className="relative mx-auto max-w-[1380px] space-y-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border-surface bg-surface/90 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+            <h1 className="font-fraunces text-xl font-semibold text-ink">Content studio</h1>
+            <span className="hidden border-l border-border-surface pl-3 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline">Private · noindex</span>
           </div>
-
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/" className="btn-secondary text-[11px]">
+            <Link href="/" className="btn-secondary text-[9px]">
               <span>VIEW SITE</span>
-              <ArrowSquareOut size={12} weight="bold" />
+              <ArrowSquareOut size={11} weight="bold" />
             </Link>
             <button
               type="button"
               onClick={() => void logout()}
-              className="btn-secondary text-[11px]"
+              className="btn-secondary text-[9px]"
             >
-              <SignOut size={12} weight="bold" />
+              <SignOut size={11} weight="bold" />
               <span>LOG OUT</span>
             </button>
           </div>
         </header>
 
-        <section className="grid gap-4 rounded-xl border border-border-surface bg-bg/70 p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
-          <div className="space-y-1">
-            <p className="font-inter text-sm font-semibold text-ink">A simple publishing flow</p>
-            <p className="max-w-2xl font-inter text-xs leading-5 text-muted">
-              Choose a section, add or open an entry, make your changes, then use <strong className="text-ink">Save &amp; publish</strong>. For links, add a collection first, then add links inside it. AI suggestions fill editable fields from a URL.
-            </p>
-          </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-border-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">{activeTab?.label} · {tab === "trajectory" ? trajectory.length : tab === "blogs" ? posts.length : tab === "projects" ? projects.length : collections.length} items</span>
-        </section>
-
         {notice && (
           <div
             role={notice.kind === "error" ? "alert" : "status"}
-            className={`sticky top-3 z-20 flex items-start gap-3 rounded-lg border px-4 py-3 font-inter text-sm shadow-lg backdrop-blur-md ${
+            className={`sticky top-2 z-20 flex items-start gap-3 rounded-md border px-3 py-2 font-inter text-xs shadow-lg backdrop-blur-md ${
               notice.kind === "ok"
                 ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-50"
                 : "border-accent bg-[#35191d]/95 text-ink"
@@ -1102,7 +1084,7 @@ export function AdminPanel({
 
         <nav
           aria-label="Content sections"
-          className="sticky top-0 z-10 -mx-4 flex flex-wrap gap-2 border-y border-border-surface bg-bg/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-3"
+          className="sticky top-0 z-10 -mx-3 flex flex-wrap gap-1.5 border-y border-border-surface bg-bg/95 px-3 py-2 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-2"
         >
           {TABS.map((item) => (
             <button
@@ -1112,7 +1094,7 @@ export function AdminPanel({
                 setTab(item.id);
               }}
               aria-pressed={tab === item.id}
-              className={`px-3.5 py-2 rounded-[2px] font-inter text-[11px] font-bold uppercase tracking-eyebrow transition-colors ${
+              className={`rounded-md px-3 py-1.5 font-inter text-[9px] font-bold uppercase tracking-eyebrow transition-colors ${
                 tab === item.id
                   ? "bg-accent text-bg"
                   : "border border-border-surface bg-surface text-muted hover:text-ink"
@@ -1121,24 +1103,9 @@ export function AdminPanel({
               {item.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              const cards = Array.from(mainRef.current?.querySelectorAll("details") ?? []);
-              const next = cards.some((card) => !(card as HTMLDetailsElement).open);
-              cards.forEach((card) => {
-                (card as HTMLDetailsElement).open = next;
-              });
-              setAllExpanded(next);
-            }}
-            aria-pressed={allExpanded}
-            className="ml-auto border border-border-surface bg-surface px-3.5 py-2 rounded-[2px] font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted hover:text-ink"
-          >
-            {allExpanded ? "COLLAPSE ALL" : "EXPAND ALL"}
-          </button>
         </nav>
 
-        <main ref={mainRef}>
+        <main>
           {tab === "trajectory" && (
             <TrajectoryTab
               items={trajectory}
