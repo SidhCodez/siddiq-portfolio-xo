@@ -13,6 +13,14 @@
         "description": "A server that runs 24/7, even when your laptop is off, with no time limit.\nVerified against Oracle's docs, 26 Nov 2026.",
         "keyword": "Server",
         "order": 1
+      },
+      {
+        "id": "link-1795957694451-934",
+        "url": "https://modelcontextprotocol.io/docs/develop/build-server",
+        "title": "Model Context Protocol Documentation – Build Server",
+        "description": "Documentation on how to build a server for the Model Context Protocol.",
+        "keyword": "documentation",
+        "order": 2
       }
     ]
   }
