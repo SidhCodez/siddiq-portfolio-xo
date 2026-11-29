@@ -275,6 +275,7 @@ function EntryCard({
   title,
   meta,
   busy,
+  initialOpen = false,
   onSave,
   onDelete,
   children,
@@ -282,16 +283,17 @@ function EntryCard({
   title: string;
   meta?: string;
   busy: boolean;
+  initialOpen?: boolean;
   onSave: () => void;
   onDelete: () => void;
   children: React.ReactNode;
 }) {
   return (
     <details
-      open
-      className="group rounded-[3px] border border-border-surface bg-surface"
+      open={initialOpen}
+      className="group overflow-hidden rounded-lg border border-border-surface bg-surface shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 transition-colors hover:bg-bg/40 sm:px-5 [&::-webkit-details-marker]:hidden">
         <div className="min-w-0">
           <div className="truncate font-inter text-sm font-semibold text-ink">
             {title}
@@ -310,7 +312,7 @@ function EntryCard({
         />
       </summary>
 
-      <div className="space-y-4 border-t border-border-surface p-4">
+      <div className="space-y-5 border-t border-border-surface p-4 sm:p-5">
         {children}
 
         <div className="flex flex-wrap gap-2 border-t border-border-surface pt-4">
@@ -486,6 +488,12 @@ function newLink(order: number): CuratedLink {
   };
 }
 
+interface BatchImportDraft {
+  collectionTitle: string;
+  collectionDescription: string;
+  links: CuratedLink[];
+}
+
 function LinksTab({
   collections,
   setCollections,
@@ -500,6 +508,12 @@ function LinksTab({
   publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [suggesting, setSuggesting] = React.useState<string | null>(null);
+  const [importUrls, setImportUrls] = React.useState("");
+  const [importInstruction, setImportInstruction] = React.useState("");
+  const [importTarget, setImportTarget] = React.useState("new");
+  const [importDraft, setImportDraft] = React.useState<BatchImportDraft | null>(null);
+  const [importBusy, setImportBusy] = React.useState(false);
+  const [importMessage, setImportMessage] = React.useState("");
   const addCollection = () => {
     setCollections([
       ...collections,
@@ -600,6 +614,70 @@ function LinksTab({
     }
   };
 
+  const prepareImport = async () => {
+    const urls = importUrls.split(/\r?\n/).map((url) => url.trim()).filter(Boolean);
+    if (urls.length < 1 || urls.length > 10) {
+      setImportMessage("Paste between 1 and 10 links, one per line.");
+      return;
+    }
+    setImportBusy(true);
+    setImportDraft(null);
+    setImportMessage("");
+    try {
+      const response = await fetch("/api/admin/links/import", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-admin-csrf": csrf },
+        body: JSON.stringify({ urls, instruction: importInstruction }),
+      });
+      const data = await response.json() as {
+        error?: string;
+        collectionTitle?: string;
+        collectionDescription?: string;
+        links?: Array<{ url: string; title: string; description: string; keyword: string }>;
+      };
+      if (!response.ok || !data.links || !data.collectionTitle) {
+        throw new Error(data.error ?? "Could not prepare this import.");
+      }
+      setImportDraft({
+        collectionTitle: data.collectionTitle,
+        collectionDescription: data.collectionDescription ?? "",
+        links: data.links.map((link, index) => ({
+          ...newLink((collections.find((collection) => collection.id === importTarget)?.links.length ?? 0) + index + 1),
+          ...link,
+        })),
+      });
+      setImportMessage("Draft ready. Review the details, then add them to the collection.");
+    } catch (error) {
+      setImportMessage(error instanceof Error ? error.message : "Could not prepare this import.");
+    } finally {
+      setImportBusy(false);
+    }
+  };
+
+  const addImportedLinks = () => {
+    if (!importDraft) return;
+    if (importTarget === "new") {
+      const collection: LinkCollection = {
+        id: `collection-${Date.now()}`,
+        title: importDraft.collectionTitle,
+        description: importDraft.collectionDescription,
+        order: collections.length + 1,
+        createdAt: today(),
+        links: importDraft.links.map((link, index) => ({ ...link, order: index + 1 })),
+      };
+      setCollections((current) => [...current, collection]);
+    } else {
+      setCollections((current) => current.map((collection) =>
+        collection.id === importTarget
+          ? { ...collection, links: [...collection.links, ...importDraft.links.map((link, index) => ({ ...link, order: collection.links.length + index + 1 }))] }
+          : collection
+      ));
+    }
+    setImportMessage("Added to your draft. Open the collection and choose Save & publish when you're ready.");
+    setImportDraft(null);
+    setImportUrls("");
+  };
+
   return (
     <div className="space-y-4">
       <SectionHeader
@@ -609,6 +687,52 @@ function LinksTab({
         onAdd={addCollection}
         addLabel="ADD COLLECTION"
       />
+
+      <details open className="overflow-hidden rounded-xl border border-border-surface bg-surface shadow-[0_16px_40px_rgba(0,0,0,0.18)]">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 border-b border-border-surface bg-bg/35 px-4 py-4 [&::-webkit-details-marker]:hidden sm:px-5">
+          <div>
+            <h3 className="font-inter text-sm font-semibold text-ink">Batch link assistant</h3>
+            <p className="mt-1 font-inter text-xs text-muted">Paste several links and tell the assistant how to describe and group them.</p>
+          </div>
+          <CaretDown size={16} weight="bold" className="shrink-0 text-muted" />
+        </summary>
+        <div className="space-y-4 p-4 sm:p-5">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="batch-link-urls" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Links · one per line · up to 10</label>
+              <textarea id="batch-link-urls" rows={6} value={importUrls} onChange={(event) => setImportUrls(event.target.value)} placeholder={'https://example.com\nhttps://another-site.dev'} className={INPUT_CLASS} />
+            </div>
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="batch-link-instruction" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Tell it what you want</label>
+                <textarea id="batch-link-instruction" rows={3} value={importInstruction} onChange={(event) => setImportInstruction(event.target.value)} placeholder="Group these as developer tools. Keep descriptions practical and explain what each tool helps with." className={INPUT_CLASS} />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="batch-link-target" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Add results to</label>
+                <select id="batch-link-target" value={importTarget} onChange={(event) => setImportTarget(event.target.value)} className={INPUT_CLASS}>
+                  <option value="new">Create a new collection from this request</option>
+                  {collections.map((collection) => <option key={collection.id} value={collection.id}>{collection.title || "Untitled collection"}</option>)}
+                </select>
+              </div>
+              <button type="button" onClick={() => void prepareImport()} disabled={importBusy || busy} className="btn-primary w-full justify-center text-[11px] disabled:opacity-50">
+                <span>{importBusy ? "PREPARING DRAFT…" : `PREPARE ${importUrls.split(/\r?\n/).filter((url) => url.trim()).length || "LINK"} LINK DRAFTS`}</span>
+              </button>
+            </div>
+          </div>
+          <p className="font-inter text-[11px] leading-5 text-muted">AI drafts metadata from the URLs and your instructions; it does not verify page contents. Review the drafts before adding them, then publish from the collection card.</p>
+          {importMessage && <p role="status" className="rounded-md border border-border-surface bg-bg/60 px-3 py-2 font-inter text-xs text-ink">{importMessage}</p>}
+          {importDraft && (
+            <div className="space-y-4 rounded-lg border border-accent/30 bg-bg/40 p-4">
+              {importTarget === "new" && <div className="space-y-3"><h4 className="font-inter text-xs font-bold uppercase tracking-eyebrow text-ink">New collection details</h4><div className="grid gap-3"><div className="space-y-1.5"><label htmlFor="batch-collection-title" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Collection title</label><input id="batch-collection-title" value={importDraft.collectionTitle} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionTitle: event.target.value } : current)} className={INPUT_CLASS} /></div><div className="space-y-1.5"><label htmlFor="batch-collection-description" className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">Collection description</label><textarea id="batch-collection-description" rows={2} value={importDraft.collectionDescription} onChange={(event) => setImportDraft((current) => current ? { ...current, collectionDescription: event.target.value } : current)} className={INPUT_CLASS} /></div></div></div>}
+              <div className="space-y-3">
+                <h4 className="font-inter text-xs font-bold uppercase tracking-eyebrow text-ink">Review links ({importDraft.links.length})</h4>
+                {importDraft.links.map((link, index) => <div key={link.id} className="rounded-md border border-border-surface bg-surface p-3"><p className="mb-3 font-mono text-[10px] text-muted">DRAFT {String(index + 1).padStart(2, "0")}</p><FieldGrid value={link} fields={LINK_FIELDS} onChange={(patch) => setImportDraft((current) => current ? { ...current, links: updateAt(current.links, index, patch) } : current)} /></div>)}
+              </div>
+              <button type="button" onClick={addImportedLinks} disabled={busy} className="btn-primary text-[11px] disabled:opacity-50"><Plus size={12} weight="bold" /><span>ADD DRAFTS TO {importTarget === "new" ? "NEW COLLECTION" : "SELECTED COLLECTION"}</span></button>
+            </div>
+          )}
+        </div>
+      </details>
 
       {collections.map((collection, collectionIndex) => (
         <EntryCard
@@ -673,6 +797,15 @@ function LinksTab({
                 </button>
               </div>
             ))}
+            <button
+              type="button"
+              onClick={() => addLink(collectionIndex)}
+              disabled={busy}
+              className="flex w-full items-center justify-center gap-2 rounded-md border border-dashed border-border-surface bg-bg/30 px-4 py-3 font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted transition-colors hover:border-accent hover:text-ink disabled:opacity-50"
+            >
+              <Plus size={13} weight="bold" />
+              <span>Add another link</span>
+            </button>
           </div>
         </EntryCard>
       ))}
@@ -812,7 +945,7 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
-  const [allExpanded, setAllExpanded] = React.useState(true);
+  const [allExpanded, setAllExpanded] = React.useState(false);
   const mainRef = React.useRef<HTMLElement>(null);
   const [busy, setBusy] = React.useState(false);
   const busyRef = React.useRef(false);
@@ -906,12 +1039,14 @@ export function AdminPanel({
     }
   };
 
+  const activeTab = TABS.find((item) => item.id === tab);
+
   return (
-    <div className="relative min-h-screen px-4 py-8 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       <div className="absolute inset-0 editorial-grid-lines opacity-20 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-[1100px] space-y-8">
-        <header className="flex flex-col gap-4 border-b border-border-surface pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative mx-auto max-w-[1180px] space-y-6 sm:space-y-8">
+        <header className="flex flex-col gap-5 rounded-xl border border-border-surface bg-surface/90 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="space-y-1">
             <div className="font-mono text-[10px] uppercase tracking-wider text-accent">
               Private · noindex
@@ -920,7 +1055,7 @@ export function AdminPanel({
               Content studio
             </h1>
             <p className="font-inter text-xs text-muted">
-              Publishing writes to the repository and triggers the deploy.
+              Your content workspace. Save each entry to update the site.
             </p>
           </div>
 
@@ -940,9 +1075,34 @@ export function AdminPanel({
           </div>
         </header>
 
+        <section className="grid gap-4 rounded-xl border border-border-surface bg-bg/70 p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
+          <div className="space-y-1">
+            <p className="font-inter text-sm font-semibold text-ink">A simple publishing flow</p>
+            <p className="max-w-2xl font-inter text-xs leading-5 text-muted">
+              Choose a section, add or open an entry, make your changes, then use <strong className="text-ink">Save &amp; publish</strong>. For links, add a collection first, then add links inside it. AI suggestions fill editable fields from a URL.
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center rounded-full border border-border-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">{activeTab?.label} · {tab === "trajectory" ? trajectory.length : tab === "blogs" ? posts.length : tab === "projects" ? projects.length : collections.length} items</span>
+        </section>
+
+        {notice && (
+          <div
+            role={notice.kind === "error" ? "alert" : "status"}
+            className={`sticky top-3 z-20 flex items-start gap-3 rounded-lg border px-4 py-3 font-inter text-sm shadow-lg backdrop-blur-md ${
+              notice.kind === "ok"
+                ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-50"
+                : "border-accent bg-[#35191d]/95 text-ink"
+            }`}
+          >
+            <span className="mt-0.5 font-bold">{notice.kind === "ok" ? "✓" : "!"}</span>
+            <span>{notice.message}</span>
+            <button type="button" onClick={() => setNotice(null)} className="ml-auto text-xs opacity-70 hover:opacity-100" aria-label="Dismiss notification">✕</button>
+          </div>
+        )}
+
         <nav
           aria-label="Content sections"
-          className="flex flex-wrap gap-2"
+          className="sticky top-0 z-10 -mx-4 flex flex-wrap gap-2 border-y border-border-surface bg-bg/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-lg sm:border sm:px-3"
         >
           {TABS.map((item) => (
             <button
@@ -950,7 +1110,6 @@ export function AdminPanel({
               type="button"
               onClick={() => {
                 setTab(item.id);
-                setAllExpanded(true);
               }}
               aria-pressed={tab === item.id}
               className={`px-3.5 py-2 rounded-[2px] font-inter text-[11px] font-bold uppercase tracking-eyebrow transition-colors ${
@@ -978,19 +1137,6 @@ export function AdminPanel({
             {allExpanded ? "COLLAPSE ALL" : "EXPAND ALL"}
           </button>
         </nav>
-
-        {notice && (
-          <div
-            role={notice.kind === "error" ? "alert" : "status"}
-            className={`rounded-[2px] border px-4 py-3 font-inter text-xs ${
-              notice.kind === "ok"
-                ? "border-accent/40 bg-accent/10 text-ink"
-                : "border-accent bg-accent/15 text-ink"
-            }`}
-          >
-            {notice.message}
-          </div>
-        )}
 
         <main ref={mainRef}>
           {tab === "trajectory" && (
