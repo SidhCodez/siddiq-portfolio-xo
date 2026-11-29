@@ -55,7 +55,8 @@ ADMIN_SESSION_SECRET=<random 32+ chars>`}
             Publishing locally writes to <code>content/</code>. Production
             additionally needs <code>GITHUB_TOKEN</code>,{" "}
             <code>GITHUB_REPO</code>, and Upstash Redis REST credentials for
-            durable sessions and login throttling.
+            durable sessions and login throttling. Link AI suggestions need a
+            server-side <code>GROQ_API_KEY</code>.
           </p>
         </div>
       </div>

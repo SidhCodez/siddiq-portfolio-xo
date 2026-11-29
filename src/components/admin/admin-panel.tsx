@@ -490,13 +490,16 @@ function LinksTab({
   collections,
   setCollections,
   busy,
+  csrf,
   publish,
 }: {
   collections: LinkCollection[];
   setCollections: React.Dispatch<React.SetStateAction<LinkCollection[]>>;
   busy: boolean;
+  csrf: string;
   publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
+  const [suggesting, setSuggesting] = React.useState<string | null>(null);
   const addCollection = () => {
     setCollections([
       ...collections,
@@ -570,6 +573,33 @@ function LinksTab({
     if (await publish("links", next)) setCollections(next);
   };
 
+  const suggestLink = async (collectionIndex: number, linkIndex: number) => {
+    const url = collections[collectionIndex]?.links[linkIndex]?.url;
+    if (!url) return;
+    const key = `${collectionIndex}:${linkIndex}`;
+    setSuggesting(key);
+    try {
+      const response = await fetch("/api/admin/links/suggest", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-admin-csrf": csrf },
+        body: JSON.stringify({ url }),
+      });
+      const data = await response.json() as { error?: string; title?: string; description?: string; keyword?: string };
+      if (!response.ok || !data.title || !data.description || !data.keyword) {
+        throw new Error(data.error ?? "Could not create suggestions.");
+      }
+      updateLink(collectionIndex, linkIndex, {
+        title: data.title,
+        description: data.description,
+        keyword: data.keyword,
+      });
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Could not create suggestions.");
+    } finally {
+      setSuggesting(null);
+    }
+  };
+
   return (
     <div className="space-y-4">
       <SectionHeader
@@ -615,6 +645,17 @@ function LinksTab({
                 key={linkIndex}
                 className="space-y-3 rounded-[2px] border border-border-surface bg-bg/40 p-3"
               >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-inter text-xs text-muted">Paste a URL, then generate editable metadata for this link.</p>
+                  <button
+                    type="button"
+                    onClick={() => void suggestLink(collectionIndex, linkIndex)}
+                    disabled={busy || suggesting !== null || !link.url.trim()}
+                    className="btn-secondary text-[10px] disabled:opacity-50"
+                  >
+                    <span>{suggesting === `${collectionIndex}:${linkIndex}` ? "THINKING…" : "SUGGEST WITH AI"}</span>
+                  </button>
+                </div>
                 <FieldGrid
                   value={link}
                   fields={LINK_FIELDS}
@@ -771,6 +812,8 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
+  const [allExpanded, setAllExpanded] = React.useState(true);
+  const mainRef = React.useRef<HTMLElement>(null);
   const [busy, setBusy] = React.useState(false);
   const busyRef = React.useRef(false);
   const [notice, setNotice] = React.useState<Notice>(null);
@@ -905,7 +948,10 @@ export function AdminPanel({
             <button
               key={item.id}
               type="button"
-              onClick={() => setTab(item.id)}
+              onClick={() => {
+                setTab(item.id);
+                setAllExpanded(true);
+              }}
               aria-pressed={tab === item.id}
               className={`px-3.5 py-2 rounded-[2px] font-inter text-[11px] font-bold uppercase tracking-eyebrow transition-colors ${
                 tab === item.id
@@ -916,6 +962,21 @@ export function AdminPanel({
               {item.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              const cards = Array.from(mainRef.current?.querySelectorAll("details") ?? []);
+              const next = cards.some((card) => !(card as HTMLDetailsElement).open);
+              cards.forEach((card) => {
+                (card as HTMLDetailsElement).open = next;
+              });
+              setAllExpanded(next);
+            }}
+            aria-pressed={allExpanded}
+            className="ml-auto border border-border-surface bg-surface px-3.5 py-2 rounded-[2px] font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted hover:text-ink"
+          >
+            {allExpanded ? "COLLAPSE ALL" : "EXPAND ALL"}
+          </button>
         </nav>
 
         {notice && (
@@ -931,7 +992,7 @@ export function AdminPanel({
           </div>
         )}
 
-        <main>
+        <main ref={mainRef}>
           {tab === "trajectory" && (
             <TrajectoryTab
               items={trajectory}
@@ -962,6 +1023,7 @@ export function AdminPanel({
               collections={collections}
               setCollections={setCollections}
               busy={busy}
+              csrf={csrf}
               publish={publish}
             />
           )}
