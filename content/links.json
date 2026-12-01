@@ -144,5 +144,22 @@
         "order": 2
       }
     ]
+  },
+  {
+    "id": "collection-1796112250998",
+    "title": "Operating Systems",
+    "description": "Best Resources for OS",
+    "order": 3,
+    "createdAt": "2026-12-01",
+    "links": [
+      {
+        "id": "link-1796112250998-254",
+        "url": "https://lunariaos.com/",
+        "title": "Lunaria OS",
+        "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
+        "keyword": "operating system",
+        "order": 1
+      }
+    ]
   }
 ]
