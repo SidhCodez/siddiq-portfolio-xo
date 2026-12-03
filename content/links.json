@@ -34,7 +34,7 @@
   },
   {
     "id": "collection-1796299198046",
-    "title": "Security , Analytics & Testing",
+    "title": "Security and Analytics",
     "description": "Securtiy based audit or privacy collection for the web",
     "order": 4,
     "createdAt": "2026-12-03",
@@ -62,14 +62,6 @@
         "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
         "keyword": "SEO",
         "order": 3
-      },
-      {
-        "id": "link-1796310360581-127",
-        "url": "https://checkvibe.dev/",
-        "title": "CheckVibe",
-        "description": "The easiest security tool for vibe-coders ,founders , developers and more",
-        "keyword": "Security",
-        "order": 4
       }
     ]
   },
@@ -232,6 +224,22 @@
         "description": "A GitHub repository hosted by Egonex-AI containing the Understand Anything project.",
         "keyword": "Code base",
         "order": 17
+      },
+      {
+        "id": "link-1796312192471-938",
+        "url": "https://github.com/vercel-labs/agent-desktop.git",
+        "title": "Agent Desktop (Vercel Labs)",
+        "description": "GitHub repository for the Agent Desktop project by Vercel Labs.",
+        "keyword": "repository",
+        "order": 18
+      },
+      {
+        "id": "link-1796312378984-225",
+        "url": "https://github.com/garrytan/gstack.git",
+        "title": "gstack",
+        "description": "GitHub repository for the gstack project by user garrytan.",
+        "keyword": "startups",
+        "order": 19
       }
     ]
   },
