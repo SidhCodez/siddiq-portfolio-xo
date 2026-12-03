@@ -5,10 +5,9 @@ import Link from "next/link";
 import { Command } from "cmdk";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { LinkIcon } from "@/components/link-icon";
+import GlassFolder from "@/components/ui/glass-folder-cards";
 import {
   ArrowLeft,
-  ArrowUpRight,
-  CaretDown,
   MagnifyingGlass,
 } from "@phosphor-icons/react";
 import {
@@ -125,85 +124,28 @@ export function LinksDirectory() {
               No link collections have been published yet.
             </p>
           ) : (
-          <div className="columns-1 gap-4 md:columns-2 xl:columns-3 2xl:columns-4">
+          <div className="grid grid-cols-1 items-start gap-x-4 gap-y-7 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {collections.map((collection, collectionIndex) => (
               <ScrollReveal
                 key={collection.id}
-                className="mb-4 break-inside-avoid"
-                delay={0.05 + collectionIndex * 0.05}
-                yOffset={18}
+                className="min-w-0"
+                delay={0.04 + collectionIndex * 0.04}
+                yOffset={14}
               >
-                <details
-                  open
-                  className="group overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors hover:border-accent/60"
-                >
-                  <summary className="cursor-pointer list-none p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="font-fraunces text-3xl leading-none text-accent/45 tabular-nums">
-                        {String(collectionIndex + 1).padStart(2, "0")}
-                      </span>
-
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
-                        <span>
-                          {String(collection.links.length).padStart(2, "0")}{" "}
-                          links
-                        </span>
-                        <CaretDown
-                          size={14}
-                          weight="bold"
-                          aria-hidden="true"
-                          className="transition-transform duration-300 group-open:rotate-180"
-                        />
-                      </div>
-                    </div>
-
-                    <h2 className="mt-4 font-fraunces text-2xl text-ink font-semibold leading-tight">
-                      {collection.title}
-                    </h2>
-                    <p className="mt-2 font-inter text-sm text-muted leading-relaxed">
-                      {collection.description}
-                    </p>
-                  </summary>
-
-                  <ul className="divide-y divide-border-surface border-t border-border-surface">
-                    {collection.links.map((link) => (
-                      <li key={link.id}>
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/link flex items-start gap-3 px-5 py-4 transition-colors hover:bg-bg/50 sm:px-6"
-                        >
-                          <LinkIcon
-                            url={link.url}
-                            iconUrl={link.iconUrl}
-                            title={link.title}
-                            className="mt-0.5"
-                          />
-
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <h3 className="font-inter text-sm font-semibold text-ink transition-colors group-hover/link:text-accent">
-                              {link.title}
-                            </h3>
-                            <p className="font-inter text-xs text-muted leading-relaxed">
-                              {link.description}
-                            </p>
-                            <span className="mt-1 inline-block rounded-[2px] border border-border-surface bg-bg px-2 py-0.5 font-mono text-[10px] text-muted">
-                              #{link.keyword}
-                            </span>
-                          </div>
-
-                          <ArrowUpRight
-                            size={16}
-                            weight="bold"
-                            aria-hidden="true"
-                            className="mt-1 shrink-0 text-muted transition-all duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-accent"
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <GlassFolder
+                  label={collection.title}
+                  description={collection.description}
+                  meta={String(collection.links.length).padStart(2, "0") + " links · " + collection.createdAt}
+                  art={(["ember", "aurora", "verdant", "dusk", "glacier"] as const)[collectionIndex % 5]}
+                  seed={collection.order}
+                  files={collection.links.map((link) => ({
+                    name: link.title,
+                    meta: "#" + link.keyword,
+                    description: link.description,
+                    href: link.url,
+                    iconUrl: link.iconUrl,
+                  }))}
+                />
               </ScrollReveal>
             ))}
           </div>

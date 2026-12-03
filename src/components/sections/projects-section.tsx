@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { ALL_PROJECTS, FEATURED_PROJECTS } from "@/data/projects";
+import GitHubActivity from "@/components/ui/github-activity";
+import { AUTHOR, GITHUB_USERNAME } from "@/lib/site";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   ArrowUpRight,
@@ -241,6 +243,35 @@ export function ProjectsSection() {
               </ScrollReveal>
             );
           })}
+        </div>
+
+        <div className="border-t border-border-surface pt-10">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent">
+                Live GitHub activity · {GITHUB_USERNAME}
+              </p>
+              <p className="mt-2 font-inter text-xs text-muted">
+                Public contributions over the last 12 months · refreshes hourly
+              </p>
+            </div>
+            <a
+              href={AUTHOR.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-inter text-[10px] font-bold uppercase tracking-button text-muted transition-colors hover:text-accent"
+            >
+              View GitHub profile <ArrowUpRight size={12} weight="bold" />
+            </a>
+          </div>
+          <GitHubActivity
+            username={GITHUB_USERNAME}
+            months={12}
+            showMonths
+            variant="garnet"
+            style={{ width: "100%" }}
+            className="mx-auto max-w-[920px]"
+          />
         </div>
       </div>
     </section>

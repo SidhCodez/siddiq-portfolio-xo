@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowSquareOut,
   CaretDown,
+  FloppyDisk,
   Plus,
   SignOut,
 } from "@phosphor-icons/react";
@@ -786,7 +787,7 @@ function LinksTab({
               <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Select one to edit</span>
             </div>
             <div className="grid gap-3 lg:grid-cols-[190px_minmax(0,1fr)]">
-              <aside className="space-y-2 rounded-md border border-border-surface bg-bg/35 p-2">
+              <aside className="max-h-[65vh] space-y-2 overflow-y-auto overscroll-contain rounded-md border border-border-surface bg-bg/35 p-2">
                 {collection.links.map((link, linkIndex) => (
                   <button key={link.id} type="button" onClick={() => setSelectedLinkIndex(linkIndex)} aria-pressed={selectedLinkIndex === linkIndex} className={`w-full rounded-md border px-2.5 py-2 text-left ${selectedLinkIndex === linkIndex ? "border-accent/50 bg-accent/10" : "border-transparent hover:border-border-surface hover:bg-surface"}`}>
                     <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
@@ -1021,6 +1022,34 @@ export function AdminPanel({
     [send]
   );
 
+  const saveAll = async () => {
+    if (tab === "trajectory") return void (await publish("trajectory", trajectory));
+    if (tab === "projects") return void (await publish("projects", projects));
+    if (tab === "links") return void (await publish("links", collections));
+
+    for (let index = 0; index < posts.length; index += 1) {
+      const post = posts[index];
+      const ok = await savePost({
+        slug: post.slug,
+        title: post.title,
+        subtitle: post.subtitle,
+        publishedAt: post.publishedAt,
+        category: post.category,
+        excerpt: post.excerpt,
+        tags: post.tags,
+        content: post.content,
+        coverImage: post.coverImage,
+      }, post.isNew ? undefined : post.slug);
+      if (!ok) return;
+      setPosts((current) => current.map((item, currentIndex) =>
+        currentIndex === index ? { ...item, isNew: false } : item
+      ));
+    }
+    if (posts.length === 0) {
+      setNotice({ kind: "ok", message: "There are no blog posts to save." });
+    }
+  };
+
   const logout = async () => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -1052,6 +1081,15 @@ export function AdminPanel({
             <span className="hidden border-l border-border-surface pl-3 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline">Private · noindex</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void saveAll()}
+              disabled={busy}
+              className="btn-primary text-[11px] disabled:opacity-50"
+            >
+              <FloppyDisk size={12} weight="bold" />
+              <span>{busy ? "SAVING…" : "SAVE ALL CHANGES"}</span>
+            </button>
             <Link href="/" className="btn-secondary text-[9px]">
               <span>VIEW SITE</span>
               <ArrowSquareOut size={11} weight="bold" />

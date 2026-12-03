@@ -18,6 +18,11 @@ export const AUTHOR = {
   linkedin: "https://www.linkedin.com/in/siddiq-dev/",
 };
 
+export const GITHUB_USERNAME = new URL(AUTHOR.github).pathname
+  .split("/")
+  .filter(Boolean)
+  .at(-1)!;
+
 export const SOCIAL_LINKS = [
   { label: "GITHUB", href: AUTHOR.github },
   { label: "LINKEDIN", href: AUTHOR.linkedin },
