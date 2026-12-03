@@ -74,6 +74,23 @@
     ]
   },
   {
+    "id": "collection-1796327425507",
+    "title": "Agentic Resources",
+    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
+    "order": 6,
+    "createdAt": "2026-12-03",
+    "links": [
+      {
+        "id": "link-1796327425507-670",
+        "url": "https://agenticskills.io",
+        "title": "Agentic Skills",
+        "description": "A website focused on resources and training for developing agentic skills.",
+        "keyword": "Skills",
+        "order": 1
+      }
+    ]
+  },
+  {
     "id": "collection-1796112250998",
     "title": "Operating Systems",
     "description": "Best Resources for OS",
@@ -281,23 +298,6 @@
         "description": "A detailed roadmap for devops roles",
         "keyword": "guide",
         "order": 3
-      }
-    ]
-  },
-  {
-    "id": "collection-1796327425507",
-    "title": "Agentic Resources",
-    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
-    "order": 6,
-    "createdAt": "2026-12-03",
-    "links": [
-      {
-        "id": "link-1796327425507-670",
-        "url": "https://agenticskills.io",
-        "title": "Agentic Skills",
-        "description": "A website focused on resources and training for developing agentic skills.",
-        "keyword": "Skills",
-        "order": 1
       }
     ]
   }
