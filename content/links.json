@@ -1,7 +1,24 @@
 [
   {
+    "id": "collection-1796112250998",
+    "title": "Operating Systems",
+    "description": "Best Resources for OS",
+    "order": 3,
+    "createdAt": "2026-12-01",
+    "links": [
+      {
+        "id": "link-1796112250998-254",
+        "url": "https://lunariaos.com/",
+        "title": "Lunaria OS",
+        "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
+        "keyword": "operating system",
+        "order": 1
+      }
+    ]
+  },
+  {
     "id": "collection-1795975955967",
-    "title": "30 Best Claude plugins on git-hub",
+    "title": "Best Agent plugins on git-hub",
     "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
     "order": 2,
     "createdAt": "2026-11-29",
@@ -117,6 +134,30 @@
         "description": "Project named Impeccable.",
         "keyword": "generic",
         "order": 14
+      },
+      {
+        "id": "link-1796299081086-803",
+        "url": "https://github.com/RooCodeInc/Roo-Code",
+        "title": "Roo-Code Repository",
+        "description": "Give your agent a full senior level development team.",
+        "keyword": "repository",
+        "order": 15
+      },
+      {
+        "id": "link-1796299131694-850",
+        "url": "https://github.com/gsd-build/get-shit-done",
+        "title": "Get Shit Done",
+        "description": "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES.",
+        "keyword": "repository",
+        "order": 16
+      },
+      {
+        "id": "link-1796299162831-981",
+        "url": "https://github.com/Egonex-AI/Understand-Anything",
+        "title": "Egonex-AI/Understand-Anything",
+        "description": "A GitHub repository hosted by Egonex-AI containing the Understand Anything project.",
+        "keyword": "Code base",
+        "order": 17
       }
     ]
   },
@@ -146,19 +187,35 @@
     ]
   },
   {
-    "id": "collection-1796112250998",
-    "title": "Operating Systems",
-    "description": "Best Resources for OS",
-    "order": 3,
-    "createdAt": "2026-12-01",
+    "id": "collection-1796299198046",
+    "title": "Security and Analytics",
+    "description": "Securtiy based audit or privacy collection for the web",
+    "order": 4,
+    "createdAt": "2026-12-03",
     "links": [
       {
-        "id": "link-1796112250998-254",
-        "url": "https://lunariaos.com/",
-        "title": "Lunaria OS",
-        "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
-        "keyword": "operating system",
+        "id": "link-1796299198047-185",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "title": "Cloudflare Security Audit Skill",
+        "description": "GitHub repository containing code for a security audit skill developed by Cloudflare.",
+        "keyword": "Repository",
         "order": 1
+      },
+      {
+        "id": "link-1796299258359-446",
+        "url": "https://github.com/OpenLabs-so/openanalytics",
+        "title": "OpenAnalytics",
+        "description": "Repository for the OpenAnalytics project hosted on GitHub by OpenLabs-so.",
+        "keyword": "software",
+        "order": 2
+      },
+      {
+        "id": "link-1796299374424-172",
+        "url": "https://app.openseo.so/",
+        "title": "OpenSEO",
+        "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
+        "keyword": "SEO",
+        "order": 3
       }
     ]
   }
