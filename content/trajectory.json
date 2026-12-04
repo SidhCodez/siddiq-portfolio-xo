@@ -40,5 +40,20 @@
       "Implemented WhatsApp-based ordering functionality to streamline direct customer conversions and deployed the site end-to-end."
     ],
     "order": 3
+  },
+  {
+    "id": "entry-1796389753846",
+    "period": "Current",
+    "role": "AI Visual's Producer (Product Ads)",
+    "organization": "BetterHood",
+    "location": "Bannglore",
+    "description": "Created product ad videos end-to-end using Generative AI models from prompt design to final ad-ready output.",
+    "deliverables": [
+      "Generated product advertisement videos end-to-end using Kling AI, from prompt design to final output.",
+      "Translated product briefs and marketing goals into effective AI prompts that produce on-brand ad creative.",
+      "Iterated on generations to refine visuals, motion, and messaging for ad-ready quality.",
+      "Produced ad video variants at scale, cutting production time versus traditional video workflows."
+    ],
+    "order": 4
   }
 ]
