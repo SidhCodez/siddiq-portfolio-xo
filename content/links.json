@@ -109,6 +109,70 @@
         "description": "A design studio offering creative design solutions.",
         "keyword": "design",
         "order": 13
+      },
+      {
+        "id": "link-1796494626479-530",
+        "url": "https://21st.dev",
+        "title": "21st.dev",
+        "description": "A developer-focused site offering insights, tutorials, and tools for modern web development.",
+        "keyword": "dev",
+        "order": 14
+      },
+      {
+        "id": "link-1796494626479-299",
+        "url": "https://ui.shadcn.com",
+        "title": "shadcn UI",
+        "description": "A collection of reusable UI components built with React and Tailwind CSS.",
+        "keyword": "components",
+        "order": 15
+      },
+      {
+        "id": "link-1796494626479-971",
+        "url": "https://www.untitledui.com",
+        "title": "Untitled UI",
+        "description": "A library of pre-built UI components for rapid prototyping.",
+        "keyword": "components",
+        "order": 16
+      },
+      {
+        "id": "link-1796494626479-187",
+        "url": "https://reui.io",
+        "title": "ReUI",
+        "description": "A UI component framework focused on reusability and accessibility.",
+        "keyword": "framework",
+        "order": 17
+      },
+      {
+        "id": "link-1796494626479-973",
+        "url": "https://intentui.com",
+        "title": "Intent UI",
+        "description": "A design system that emphasizes clear intent and user flow.",
+        "keyword": "design system",
+        "order": 18
+      },
+      {
+        "id": "link-1796494626479-823",
+        "url": "https://www.kibo-ui.com",
+        "title": "Kibo UI",
+        "description": "A modular UI toolkit for building consistent interfaces.",
+        "keyword": "toolkit",
+        "order": 19
+      },
+      {
+        "id": "link-1796494626479-978",
+        "url": "https://animate-ui.com",
+        "title": "Animate UI",
+        "description": "A library of animated UI components for engaging user experiences.",
+        "keyword": "animation",
+        "order": 20
+      },
+      {
+        "id": "link-1796494626479-920",
+        "url": "https://unstill.dev/",
+        "title": "Unstill.dev",
+        "description": "A resource hub for developers exploring cutting-edge web technologies.",
+        "keyword": "resources",
+        "order": 21
       }
     ]
   },
