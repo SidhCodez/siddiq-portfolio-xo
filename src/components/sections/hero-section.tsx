@@ -2,19 +2,16 @@
 
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
-import ChromeArcs from "@/components/ui/chrome-arcs";
 import AnimatedGradientBackground from "@/components/ui/animated-gradient-background";
 
 export function HeroSection() {
   return (
-    <section id="hero" className="relative isolate -mt-20 overflow-hidden md:-mt-24">
-      <ChromeArcs
-        className="min-h-[100svh]"
-        rings={0.82}
-        speed={0.35}
-        intensity={0.9}
-      >
-        {/* Garnet-on-obsidian radial bloom, screened over the chrome arcs. */}
+    <section
+      id="hero"
+      className="relative isolate -mt-20 overflow-hidden bg-[#0F0C0D] md:-mt-24"
+    >
+      <div className="relative min-h-[100svh] overflow-hidden">
+        {/* Garnet-on-obsidian radial bloom, breathing behind the hero copy. */}
         <AnimatedGradientBackground
           Breathing
           startingGap={135}
@@ -31,7 +28,7 @@ export function HeroSection() {
             "#0F0C0D",
           ]}
           gradientStops={[0, 22, 38, 52, 66, 82, 100]}
-          containerClassName="pointer-events-none z-0 opacity-70 mix-blend-screen"
+          containerClassName="pointer-events-none z-0 opacity-90 mix-blend-screen"
         />
 
         <div className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-6 pt-28 sm:px-6 sm:pb-8 md:pt-32 lg:px-8">
@@ -121,7 +118,7 @@ export function HeroSection() {
             <span>01 — 08</span>
           </div>
         </div>
-      </ChromeArcs>
+      </div>
     </section>
   );
 }
