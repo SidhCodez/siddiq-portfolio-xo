@@ -315,6 +315,14 @@
         "description": "GitHub repository containing code for a taste-related skill by user Leonxlnx.",
         "keyword": "repository",
         "order": 1
+      },
+      {
+        "id": "link-1796453765650-491",
+        "url": "https://github.com/pbakaus/impeccable",
+        "title": "impeccable",
+        "description": "GitHub repository for the 'impeccable' project by user pbakaus.",
+        "keyword": "repository",
+        "order": 2
       }
     ]
   }
