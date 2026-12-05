@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Code, PaintBrush, Cpu } from "@phosphor-icons/react";
+import { Code, PaintBrush, Cpu, ChartLineUp } from "@phosphor-icons/react";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
 interface SkillCluster {
@@ -50,6 +50,20 @@ const SKILL_CLUSTERS: SkillCluster[] = [
       { name: "PostgreSQL & Prisma", tag: "Intermediate" },
     ],
   },
+  {
+    title: "Product Management",
+    category: "PRODUCT STRATEGY",
+    icon: ChartLineUp,
+    skills: [
+      { name: "Product Thinking & Problem Framing", tag: "Practicing" },
+      { name: "PRDs & Requirement Gathering", tag: "Practicing" },
+      { name: "MVP Scoping & Feature Prioritization", tag: "Developing" },
+      { name: "User Research & UX Principles", tag: "Developing" },
+      { name: "User Flows & Journey Mapping", tag: "Developing" },
+      { name: "Product Roadmapping", tag: "Learning" },
+      { name: "Feature Planning & Documentation", tag: "Practicing" },
+    ],
+  },
 ];
 
 export function SkillsSection() {
@@ -72,8 +86,8 @@ export function SkillsSection() {
           </div>
         </ScrollReveal>
 
-        {/* 3-Column Grid with Staggered Scroll Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 4-Column Grid with Staggered Scroll Reveal */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {SKILL_CLUSTERS.map((cluster, idx) => {
             const Icon = cluster.icon;
             return (
@@ -103,9 +117,9 @@ export function SkillsSection() {
                     {cluster.skills.map((skill) => (
                       <li
                         key={skill.name}
-                        className="flex items-center justify-between gap-4 font-inter text-xs text-ink/90 py-1"
+                        className="flex items-start justify-between gap-4 font-inter text-xs text-ink/90 py-1"
                       >
-                        <span className="truncate">{skill.name}</span>
+                        <span className="leading-snug">{skill.name}</span>
                         <span className="shrink-0 font-mono text-[10px] text-muted px-2 py-0.5 rounded-[2px] bg-bg border border-border-surface">
                           {skill.tag}
                         </span>
