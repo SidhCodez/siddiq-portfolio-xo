@@ -1,5 +1,118 @@
 [
   {
+    "id": "collection-1796453683067",
+    "title": "UI/UX-Design",
+    "description": "Collection of AI Slop Breakout for your designs",
+    "order": 7,
+    "createdAt": "2026-12-05",
+    "links": [
+      {
+        "id": "link-1796453683067-990",
+        "url": "https://github.com/Leonxlnx/taste-skill",
+        "title": "taste-skill",
+        "description": "GitHub repository containing code for a taste-related skill by user Leonxlnx.",
+        "keyword": "repository",
+        "order": 1
+      },
+      {
+        "id": "link-1796453765650-491",
+        "url": "https://github.com/pbakaus/impeccable",
+        "title": "impeccable",
+        "description": "GitHub repository for the 'impeccable' project by user pbakaus.",
+        "keyword": "repository",
+        "order": 2
+      },
+      {
+        "id": "link-1796454035105-43",
+        "url": "https://www.dembrandt.com/",
+        "title": "Dembrandt",
+        "description": "Extract Design Systems from any URL. Generate DESIGN.md in seconds.",
+        "keyword": "design",
+        "order": 3
+      },
+      {
+        "id": "link-1796454051504-245",
+        "url": "https://getdesign.md/",
+        "title": "Getdesign.md",
+        "description": "DESIGN.md gives your site a real design. Stop shipping AI slop.",
+        "keyword": "design",
+        "order": 4
+      },
+      {
+        "id": "link-1796454106217-38",
+        "url": "https://github.com/charlie947/motion-graphics-skills.git",
+        "title": "Motion Graphic Skill",
+        "description": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator.",
+        "keyword": "design",
+        "order": 5
+      },
+      {
+        "id": "link-1796454184265-849",
+        "url": "https://www.agentation.com/",
+        "title": "Agentation",
+        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
+        "keyword": "design",
+        "order": 6
+      },
+      {
+        "id": "link-1796454266913-628",
+        "url": "https://interfaces.dev/",
+        "title": "Interfaces",
+        "description": "Interfaces The Design Engineering  Magazine",
+        "keyword": "design",
+        "order": 7
+      },
+      {
+        "id": "link-1796454328939-485",
+        "url": "https://ui.oiloil.org/en/",
+        "title": "Oil-ui",
+        "description": "Make your interface move with a premium feel",
+        "keyword": "design",
+        "order": 8
+      },
+      {
+        "id": "link-1796454372858-458",
+        "url": "https://interface-design.dev/",
+        "title": "interface-design",
+        "description": "Agent forgets your design decisions between conversations. This plugin remembers them and applies them consistently.",
+        "keyword": "design",
+        "order": 9
+      },
+      {
+        "id": "link-1796454429906-905",
+        "url": "https://github.com/ryanthedev/design-for-ai.git",
+        "title": "Design for AI",
+        "description": "A Claude Code plugin that teaches visual design — typography, color, composition, proportions, and visual hierarchy Resources",
+        "keyword": "design",
+        "order": 10
+      },
+      {
+        "id": "link-1796454506658-650",
+        "url": "https://open-design.ai/",
+        "title": "Open-Design",
+        "description": "The First Collaborative Design Agent Workspace",
+        "keyword": "design",
+        "order": 11
+      },
+      {
+        "id": "link-1796454711596-422",
+        "url": "https://www.uupm.cc/",
+        "title": "UI/UX Pro Max",
+        "description": "Searchable database of UI styles, color palettes, font pairings, chart types, and UX guidelines. Build beautiful interfaces with AI-powered design recommendations.",
+        "keyword": "Design",
+        "order": 12
+      },
+      {
+        "id": "link-1796494372562-97",
+        "url": "https://craftwork.design/",
+        "title": "Craftwork Design",
+        "description": "A design studio offering creative design solutions.",
+        "keyword": "design",
+        "order": 13
+      }
+    ]
+  },
+  {
     "id": "collection-1796304474390",
     "title": "Guides /Resources",
     "description": "Some open to have guides that contain prompts , roadmap & tips.",
@@ -306,111 +419,6 @@
         "description": "A detailed roadmap for devops roles",
         "keyword": "guide",
         "order": 3
-      }
-    ]
-  },
-  {
-    "id": "collection-1796453683067",
-    "title": "UI/UX-Design",
-    "description": "Collection of AI Slop Breakout for your designs",
-    "order": 7,
-    "createdAt": "2026-12-05",
-    "links": [
-      {
-        "id": "link-1796453683067-990",
-        "url": "https://github.com/Leonxlnx/taste-skill",
-        "title": "taste-skill",
-        "description": "GitHub repository containing code for a taste-related skill by user Leonxlnx.",
-        "keyword": "repository",
-        "order": 1
-      },
-      {
-        "id": "link-1796453765650-491",
-        "url": "https://github.com/pbakaus/impeccable",
-        "title": "impeccable",
-        "description": "GitHub repository for the 'impeccable' project by user pbakaus.",
-        "keyword": "repository",
-        "order": 2
-      },
-      {
-        "id": "link-1796454035105-43",
-        "url": "https://www.dembrandt.com/",
-        "title": "Dembrandt",
-        "description": "Extract Design Systems from any URL. Generate DESIGN.md in seconds.",
-        "keyword": "design",
-        "order": 3
-      },
-      {
-        "id": "link-1796454051504-245",
-        "url": "https://getdesign.md/",
-        "title": "Getdesign.md",
-        "description": "DESIGN.md gives your site a real design. Stop shipping AI slop.",
-        "keyword": "design",
-        "order": 4
-      },
-      {
-        "id": "link-1796454106217-38",
-        "url": "https://github.com/charlie947/motion-graphics-skills.git",
-        "title": "Motion Graphic Skill",
-        "description": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator.",
-        "keyword": "design",
-        "order": 5
-      },
-      {
-        "id": "link-1796454184265-849",
-        "url": "https://www.agentation.com/",
-        "title": "Agentation",
-        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
-        "keyword": "design",
-        "order": 6
-      },
-      {
-        "id": "link-1796454266913-628",
-        "url": "https://interfaces.dev/",
-        "title": "Interfaces",
-        "description": "Interfaces The Design Engineering  Magazine",
-        "keyword": "design",
-        "order": 7
-      },
-      {
-        "id": "link-1796454328939-485",
-        "url": "https://ui.oiloil.org/en/",
-        "title": "Oil-ui",
-        "description": "Make your interface move with a premium feel",
-        "keyword": "design",
-        "order": 8
-      },
-      {
-        "id": "link-1796454372858-458",
-        "url": "https://interface-design.dev/",
-        "title": "interface-design",
-        "description": "Agent forgets your design decisions between conversations. This plugin remembers them and applies them consistently.",
-        "keyword": "design",
-        "order": 9
-      },
-      {
-        "id": "link-1796454429906-905",
-        "url": "https://github.com/ryanthedev/design-for-ai.git",
-        "title": "Design for AI",
-        "description": "A Claude Code plugin that teaches visual design — typography, color, composition, proportions, and visual hierarchy Resources",
-        "keyword": "design",
-        "order": 10
-      },
-      {
-        "id": "link-1796454506658-650",
-        "url": "https://open-design.ai/",
-        "title": "Open-Design",
-        "description": "The First Collaborative Design Agent Workspace",
-        "keyword": "design",
-        "order": 11
-      },
-      {
-        "id": "link-1796454711596-422",
-        "url": "https://www.uupm.cc/",
-        "title": "UI/UX Pro Max",
-        "description": "Searchable database of UI styles, color palettes, font pairings, chart types, and UX guidelines. Build beautiful interfaces with AI-powered design recommendations.",
-        "keyword": "Design",
-        "order": 12
       }
     ]
   }
