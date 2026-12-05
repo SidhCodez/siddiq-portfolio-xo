@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import ChromeArcs from "@/components/ui/chrome-arcs";
+import AnimatedGradientBackground from "@/components/ui/animated-gradient-background";
 
 export function HeroSection() {
   return (
@@ -13,6 +14,26 @@ export function HeroSection() {
         speed={0.35}
         intensity={0.9}
       >
+        {/* Garnet-on-obsidian radial bloom, screened over the chrome arcs. */}
+        <AnimatedGradientBackground
+          Breathing
+          startingGap={135}
+          animationSpeed={0.05}
+          breathingRange={7}
+          topOffset={-25}
+          gradientColors={[
+            "#0F0C0D",
+            "#1A1012",
+            "#2C1114",
+            "#45161B",
+            "#8E2C33",
+            "#3B1418",
+            "#0F0C0D",
+          ]}
+          gradientStops={[0, 22, 38, 52, 66, 82, 100]}
+          containerClassName="pointer-events-none z-0 opacity-70 mix-blend-screen"
+        />
+
         <div className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-6 pt-28 sm:px-6 sm:pb-8 md:pt-32 lg:px-8">
           <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between border-b border-border-surface pb-4 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted sm:text-xs">
             <span className="inline-flex items-center gap-3">
