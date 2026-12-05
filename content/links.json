@@ -17,7 +17,7 @@
       {
         "id": "link-1796304603437-393",
         "url": "https://drive.google.com/file/d/1DrJXw0X7y8SNc8tYBfyM1ZxL6txJYs-H/view?usp=drive_link",
-        "title": "some best tool for devs over the internet",
+        "title": "Some best tool for devs over the internet",
         "description": "50 best tools over the internet for the developers",
         "keyword": "tools",
         "order": 2
@@ -87,6 +87,14 @@
         "description": "A website focused on resources and training for developing agentic skills.",
         "keyword": "Skills",
         "order": 1
+      },
+      {
+        "id": "link-1796453635946-589",
+        "url": "https://nod.n8n.io/",
+        "title": "nod.n8n.io",
+        "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials. On your machine, with your approval.",
+        "keyword": "automation",
+        "order": 2
       }
     ]
   },
@@ -195,14 +203,6 @@
         "order": 10
       },
       {
-        "id": "link-1795977965167-122",
-        "url": "https://github.com/Leonxlnx/taste-skill",
-        "title": "Taste Skill",
-        "description": "Skill providing taste-related functionality.",
-        "keyword": "taste",
-        "order": 11
-      },
-      {
         "id": "link-1795977965167-502",
         "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "title": "UI/UX Pro Max Skill",
@@ -298,6 +298,23 @@
         "description": "A detailed roadmap for devops roles",
         "keyword": "guide",
         "order": 3
+      }
+    ]
+  },
+  {
+    "id": "collection-1796453683067",
+    "title": "UI/UX-Design",
+    "description": "Collection of AI Slop Breakout for your designs",
+    "order": 7,
+    "createdAt": "2026-12-05",
+    "links": [
+      {
+        "id": "link-1796453683067-990",
+        "url": "https://github.com/Leonxlnx/taste-skill",
+        "title": "taste-skill",
+        "description": "GitHub repository containing code for a taste-related skill by user Leonxlnx.",
+        "keyword": "repository",
+        "order": 1
       }
     ]
   }
