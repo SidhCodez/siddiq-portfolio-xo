@@ -103,25 +103,43 @@ const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
   const containerRef = React.useRef<HTMLDivElement | null>(null);
 
   React.useEffect(() => {
-    let animationFrame: number;
+    let animationFrame = 0;
     let width = startingGap;
     let directionWidth = 1;
+    let onScreen = true;
 
-    const animateGradient = () => {
-      if (width >= startingGap + breathingRange) directionWidth = -1;
-      if (width <= startingGap - breathingRange) directionWidth = 1;
+    const gradientStopsString = gradientStops
+      .map((stop, index) => `${gradientColors[index]} ${stop}%`)
+      .join(", ");
 
-      if (!Breathing) directionWidth = 0;
-      width += directionWidth * animationSpeed;
-
-      const gradientStopsString = gradientStops
-        .map((stop, index) => `${gradientColors[index]} ${stop}%`)
-        .join(", ");
-
-      const gradient = `radial-gradient(${width}% ${width + topOffset}% at 50% 20%, ${gradientStopsString})`;
-
+    const paint = (currentWidth: number) => {
+      const gradient = `radial-gradient(${currentWidth}% ${currentWidth + topOffset}% at 50% 20%, ${gradientStopsString})`;
       if (containerRef.current) {
         containerRef.current.style.background = gradient;
+      }
+    };
+
+    // Reduced motion: paint the resting frame once and never loop.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    paint(startingGap);
+    if (reducedMotion || !Breathing) return;
+
+    // Stop burning frames while the section is scrolled away or the tab is hidden.
+    const target = containerRef.current?.parentElement ?? containerRef.current;
+    const observer = target
+      ? new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+        })
+      : null;
+    if (target && observer) observer.observe(target);
+
+    const animateGradient = () => {
+      if (onScreen && !document.hidden) {
+        if (width >= startingGap + breathingRange) directionWidth = -1;
+        if (width <= startingGap - breathingRange) directionWidth = 1;
+
+        width += directionWidth * animationSpeed;
+        paint(width);
       }
 
       animationFrame = requestAnimationFrame(animateGradient);
@@ -129,7 +147,10 @@ const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
 
     animationFrame = requestAnimationFrame(animateGradient);
 
-    return () => cancelAnimationFrame(animationFrame); // Cleanup animation
+    return () => {
+      cancelAnimationFrame(animationFrame); // Cleanup animation
+      observer?.disconnect();
+    };
   }, [
     startingGap,
     Breathing,

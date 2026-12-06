@@ -130,7 +130,7 @@ export function Navigation() {
             </div>
 
             {/* Center: Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
@@ -144,7 +144,7 @@ export function Navigation() {
                     key={link.label}
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`font-inter text-[12px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 ${
+                    className={`font-inter text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 xl:text-[12px] ${
                       isActive ? "text-accent" : "text-muted hover:text-ink"
                     }`}
                   >
