@@ -297,6 +297,14 @@
         "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
         "keyword": "operating system",
         "order": 1
+      },
+      {
+        "id": "link-1796657839846-610",
+        "url": "https://cheipstudio-cmyk.github.io/cheip-os/index.html",
+        "title": "Cheip OS",
+        "description": "A new system for the phones and tablets their makers stopped updating: old Lumias and Android devices with an unlockable bootloader. Fast on 1 GB, private, updated over the air.",
+        "keyword": "OS",
+        "order": 2
       }
     ]
   },
