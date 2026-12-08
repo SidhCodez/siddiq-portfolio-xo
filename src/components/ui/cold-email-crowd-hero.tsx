@@ -135,6 +135,7 @@ const CSS = `
 .rch .b4{left:52%;top:52%;width:26%;height:36%;background:var(--rch-blob-4);animation:rch-d2 20s ease-in-out infinite alternate-reverse}
 .rch .dome{position:absolute;left:-28%;right:-28%;top:-52%;height:112%;border-radius:50%;background:var(--rch-dome)}
 .rch .grain{position:absolute;inset:0;width:100%;height:100%;opacity:var(--rch-grain-opacity)}
+.rch::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:clamp(150px,24vh,280px);background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--base) 55%,transparent) 42%,var(--base) 100%);pointer-events:none}
 @keyframes rch-d1{to{transform:translate(9%,-7%) scale(1.08)}}
 @keyframes rch-d2{to{transform:translate(-8%,-5%) scale(1.1)}}
 @keyframes rch-d3{to{transform:translate(-7%,6%) scale(1.06)}}

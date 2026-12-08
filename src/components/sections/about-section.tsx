@@ -24,8 +24,13 @@ const VALUES = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative py-24 md:py-36 px-4 sm:px-6 lg:px-8 border-t border-border-surface">
-      <div className="max-w-[1360px] mx-auto space-y-16">
+    <section id="about" className="relative py-24 md:py-36 px-4 sm:px-6 lg:px-8">
+      {/* Soft hand-off from the hero so the grid and section bleed in instead of cutting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bg to-transparent sm:h-36"
+      />
+      <div className="relative max-w-[1360px] mx-auto space-y-16">
         {/* Section Header with Scroll Reveal */}
         <ScrollReveal yOffset={16}>
           <div className="space-y-4 max-w-3xl">
