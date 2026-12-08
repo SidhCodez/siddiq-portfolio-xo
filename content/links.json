@@ -493,5 +493,174 @@
         "order": 3
       }
     ]
+  },
+  {
+    "id": "collection-1796751952215",
+    "title": "Communities/Jobs",
+    "description": "The Collection of some IT Industry Community where you can join",
+    "order": 8,
+    "createdAt": "2026-12-08",
+    "links": [
+      {
+        "id": "link-1796751952216-496",
+        "url": "https://www.kaggle.com/discussion",
+        "title": "Kaggle Discussions",
+        "description": "A forum where data science and machine learning enthusiasts ask questions, share ideas, and discuss projects.",
+        "keyword": "community",
+        "order": 1
+      },
+      {
+        "id": "link-1796752133247-944",
+        "url": "https://daily.dev",
+        "title": "Daily.dev",
+        "description": "A platform for developers to discover and share daily tech news, tutorials, and projects.",
+        "keyword": "news",
+        "order": 2
+      },
+      {
+        "id": "link-1796752133247-414",
+        "url": "https://dev.to",
+        "title": "Dev.to",
+        "description": "A community-driven platform where developers publish articles, tutorials, and discussions.",
+        "keyword": "blog",
+        "order": 3
+      },
+      {
+        "id": "link-1796752133247-98",
+        "url": "https://hashnode.com",
+        "title": "Hashnode",
+        "description": "A blogging platform that lets developers publish technical content and connect with readers.",
+        "keyword": "blog",
+        "order": 4
+      },
+      {
+        "id": "link-1796752133247-364",
+        "url": "https://medium.com",
+        "title": "Medium",
+        "description": "A publishing platform featuring a wide range of articles, including technology and programming topics.",
+        "keyword": "blog",
+        "order": 5
+      },
+      {
+        "id": "link-1796752133247-233",
+        "url": "https://stackoverflow.com",
+        "title": "Stack Overflow",
+        "description": "A question‑and‑answer site for professional and enthusiast programmers.",
+        "keyword": "Q&A",
+        "order": 6
+      },
+      {
+        "id": "link-1796752133247-33",
+        "url": "https://www.reddit.com/r/programming",
+        "title": "r/programming",
+        "description": "A subreddit dedicated to discussions about programming, software development, and related topics.",
+        "keyword": "forum",
+        "order": 7
+      },
+      {
+        "id": "link-1796752133247-896",
+        "url": "https://www.reddit.com/r/webdev",
+        "title": "r/webdev",
+        "description": "A subreddit focused on web development, covering front‑end, back‑end, and full‑stack topics.",
+        "keyword": "forum",
+        "order": 8
+      },
+      {
+        "id": "link-1796752133247-84",
+        "url": "https://www.reddit.com/r/ITCareerQuestions",
+        "title": "r/ITCareerQuestions",
+        "description": "A subreddit where users ask and answer questions about IT careers and job transitions.",
+        "keyword": "forum",
+        "order": 9
+      },
+      {
+        "id": "link-1796752133247-865",
+        "url": "https://news.ycombinator.com",
+        "title": "Hacker News",
+        "description": "A social news aggregator for computer science and entrepreneurship, run by Y Combinator.",
+        "keyword": "news",
+        "order": 10
+      },
+      {
+        "id": "link-1796752133247-933",
+        "url": "https://lobste.rs",
+        "title": "Lobsters",
+        "description": "A community-driven link aggregator focused on computer science and software engineering.",
+        "keyword": "news",
+        "order": 11
+      },
+      {
+        "id": "link-1796752185780-102",
+        "url": "https://github.com/orgs/community/discussions",
+        "title": "GitHub Community Discussions",
+        "description": "A platform for open-source project discussions and community support.",
+        "keyword": "community",
+        "order": 12
+      },
+      {
+        "id": "link-1796752185780-601",
+        "url": "https://www.freecodecamp.org/news",
+        "title": "freeCodeCamp News",
+        "description": "Blog posts covering web development tutorials and industry insights.",
+        "keyword": "news",
+        "order": 13
+      },
+      {
+        "id": "link-1796752185780-168",
+        "url": "https://forum.freecodecamp.org",
+        "title": "freeCodeCamp Forum",
+        "description": "Community forum for coding questions and peer support.",
+        "keyword": "forum",
+        "order": 14
+      },
+      {
+        "id": "link-1796752185780-831",
+        "url": "https://discord.com",
+        "title": "Discord",
+        "description": "Real-time chat platform for communities and gaming.",
+        "keyword": "chat",
+        "order": 15
+      },
+      {
+        "id": "link-1796752185780-526",
+        "url": "https://www.hackernoon.com",
+        "title": "Hacker Noon",
+        "description": "Tech articles and stories from industry professionals.",
+        "keyword": "tech",
+        "order": 16
+      },
+      {
+        "id": "link-1796752185780-528",
+        "url": "https://www.codeproject.com",
+        "title": "CodeProject",
+        "description": "Developer community with tutorials, code samples, and articles.",
+        "keyword": "tutorials",
+        "order": 17
+      },
+      {
+        "id": "link-1796752185780-958",
+        "url": "https://www.indiehackers.com",
+        "title": "Indie Hackers",
+        "description": "Community for entrepreneurs building profitable online businesses.",
+        "keyword": "entrepreneurship",
+        "order": 18
+      },
+      {
+        "id": "link-1796752185780-823",
+        "url": "https://www.meetup.com",
+        "title": "Meetup",
+        "description": "Platform to organize and discover local events and meetups.",
+        "keyword": "events",
+        "order": 19
+      },
+      {
+        "id": "link-1796752185780-970",
+        "url": "https://www.linkedin.com/groups",
+        "title": "LinkedIn Groups",
+        "description": "Professional groups for networking and industry discussions.",
+        "keyword": "networking",
+        "order": 20
+      }
+    ]
   }
 ]
