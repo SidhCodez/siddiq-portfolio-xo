@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HeroSection } from "@/components/sections/hero-section";
+import { ColdEmailCrowdHero } from "@/components/ui/cold-email-crowd-hero";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
@@ -36,8 +36,8 @@ export default function Home() {
 
   return (
     <div className="relative flex flex-col w-full overflow-visible">
-      {/* 01: Hero Section (retains its own animated KineticGrid) */}
-      <HeroSection />
+      {/* 01: Signal-led crowd hero */}
+      <ColdEmailCrowdHero className="-mt-20 md:-mt-24" />
 
       {/* Sections 02 through 08 with Vignette Grid Background */}
       <div className="relative isolate w-full">
