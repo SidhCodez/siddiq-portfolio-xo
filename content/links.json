@@ -1,5 +1,94 @@
 [
   {
+    "id": "collection-1796832318214",
+    "title": "Crazy-Source-Stuffs",
+    "description": "Collection of crazy Open Source Stuffs over the internet that actually feels illegal to know",
+    "order": 9,
+    "createdAt": "2026-12-09",
+    "links": [
+      {
+        "id": "link-1796832318214-165",
+        "url": "https://github.com/rust-lang/mdBook.git",
+        "title": "mdBook",
+        "description": "A command-line tool for creating books from Markdown files, part of the Rust ecosystem.",
+        "keyword": "tool",
+        "order": 1
+      },
+      {
+        "id": "link-1796832560737-907",
+        "url": "https://github.com/noahelhadedy/600-open-source-projects.git",
+        "title": "600 Open Source Projects",
+        "description": "A curated list of 600 open‑source projects across various domains.",
+        "keyword": "open-source",
+        "order": 2
+      },
+      {
+        "id": "link-1796832560737-986",
+        "url": "https://www.screenshot-studio.com",
+        "title": "Screenshot Studio",
+        "description": "An online tool for capturing and editing screenshots.",
+        "keyword": "screenshot",
+        "order": 3
+      },
+      {
+        "id": "link-1796832560737-729",
+        "url": "https://github.com/ersinkoc/phonebox",
+        "title": "PhoneBox",
+        "description": "PhoneBox – a tool for managing phone-related tasks.",
+        "keyword": "phone",
+        "order": 4
+      },
+      {
+        "id": "link-1796832560737-288",
+        "url": "https://github.com/google/artemis",
+        "title": "Artemis",
+        "description": "Artemis – a Google open‑source project for advanced development.",
+        "keyword": "google",
+        "order": 5
+      },
+      {
+        "id": "link-1796832560737-703",
+        "url": "https://github.com/htr-tech/zphisher",
+        "title": "zphisher",
+        "description": "zphisher – a phishing toolkit for social engineering.",
+        "keyword": "phishing",
+        "order": 6
+      },
+      {
+        "id": "link-1796832560737-639",
+        "url": "https://github.com/virgiliojr94/book-to-skill",
+        "title": "Book to Skill",
+        "description": "Book to Skill – a tool to transform books into actionable skill lists.",
+        "keyword": "Skill",
+        "order": 7
+      },
+      {
+        "id": "link-1796832560737-910",
+        "url": "https://github.com/garrytan/gstack",
+        "title": "gstack",
+        "description": "gstack – a command‑line utility for managing stack traces.",
+        "keyword": "devops",
+        "order": 8
+      },
+      {
+        "id": "link-1796832560737-78",
+        "url": "https://github.com/gitroomhq/postiz-app",
+        "title": "Postiz App",
+        "description": "Postiz App – a lightweight blogging platform.",
+        "keyword": "social media",
+        "order": 9
+      },
+      {
+        "id": "link-1796835055586-736",
+        "url": "https://rexxulabs.com/blogs/agency-agents-setup",
+        "title": "Agency Agents Setup",
+        "description": "A blog post on RexxU Labs about setting up agency agents.",
+        "keyword": "blog",
+        "order": 10
+      }
+    ]
+  },
+  {
     "id": "collection-1796751952215",
     "title": "Communities/Jobs",
     "description": "The Collection of some IT Industry Community where you can join",
@@ -635,6 +724,14 @@
         "description": "GitHub repository for the gstack project by user garrytan.",
         "keyword": "startups",
         "order": 19
+      },
+      {
+        "id": "link-1796835070242-611",
+        "url": "https://rexxulabs.com/blogs/agency-agents-setup",
+        "title": "Agency Agents Setup",
+        "description": "A blog post on Rexxulabs about setting up agency agents.",
+        "keyword": "blog",
+        "order": 19
       }
     ]
   },
@@ -668,87 +765,6 @@
         "description": "A detailed roadmap for devops roles",
         "keyword": "guide",
         "order": 3
-      }
-    ]
-  },
-  {
-    "id": "collection-1796832318214",
-    "title": "Open-Source-Stuffs",
-    "description": "Collection of crazy Open Source Stuffs over the internet that actually feels illegal to know",
-    "order": 9,
-    "createdAt": "2026-12-09",
-    "links": [
-      {
-        "id": "link-1796832318214-165",
-        "url": "https://github.com/rust-lang/mdBook.git",
-        "title": "mdBook",
-        "description": "A command-line tool for creating books from Markdown files, part of the Rust ecosystem.",
-        "keyword": "tool",
-        "order": 1
-      },
-      {
-        "id": "link-1796832560737-907",
-        "url": "https://github.com/noahelhadedy/600-open-source-projects.git",
-        "title": "600 Open Source Projects",
-        "description": "A curated list of 600 open‑source projects across various domains.",
-        "keyword": "open-source",
-        "order": 2
-      },
-      {
-        "id": "link-1796832560737-986",
-        "url": "https://www.screenshot-studio.com",
-        "title": "Screenshot Studio",
-        "description": "An online tool for capturing and editing screenshots.",
-        "keyword": "screenshot",
-        "order": 3
-      },
-      {
-        "id": "link-1796832560737-729",
-        "url": "https://github.com/ersinkoc/phonebox",
-        "title": "PhoneBox",
-        "description": "PhoneBox – a tool for managing phone-related tasks.",
-        "keyword": "phone",
-        "order": 4
-      },
-      {
-        "id": "link-1796832560737-288",
-        "url": "https://github.com/google/artemis",
-        "title": "Artemis",
-        "description": "Artemis – a Google open‑source project for advanced development.",
-        "keyword": "google",
-        "order": 5
-      },
-      {
-        "id": "link-1796832560737-703",
-        "url": "https://github.com/htr-tech/zphisher",
-        "title": "zphisher",
-        "description": "zphisher – a phishing toolkit for social engineering.",
-        "keyword": "phishing",
-        "order": 6
-      },
-      {
-        "id": "link-1796832560737-639",
-        "url": "https://github.com/virgiliojr94/book-to-skill",
-        "title": "Book to Skill",
-        "description": "Book to Skill – a tool to transform books into actionable skill lists.",
-        "keyword": "Skill",
-        "order": 7
-      },
-      {
-        "id": "link-1796832560737-910",
-        "url": "https://github.com/garrytan/gstack",
-        "title": "gstack",
-        "description": "gstack – a command‑line utility for managing stack traces.",
-        "keyword": "devops",
-        "order": 8
-      },
-      {
-        "id": "link-1796832560737-78",
-        "url": "https://github.com/gitroomhq/postiz-app",
-        "title": "Postiz App",
-        "description": "Postiz App – a lightweight blogging platform.",
-        "keyword": "social media",
-        "order": 9
       }
     ]
   }
