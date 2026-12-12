@@ -10,5 +10,15 @@
     "description": "Completed the two-credit certificate course on artificial intelligence workflows inside an IDE during the 2025–2026 academic year, awarded Grade A.",
     "image": "/certificates/exploring-ai-with-ide-certificate.jpg",
     "order": 1
+  },
+  {
+    "id": "11125041",
+    "title": "Product Management basics",
+    "issuer": "Simplileran",
+    "program": "roduct Management Course",
+    "issuedOn": "2026",
+    "description": "Master the end-to-end product lifecycle—from ideation and market research to roadmap planning, Agile execution, and launch. This hands-on course equips you with core PM skills: customer discovery, prioritization frameworks, stakeholder alignment, and data-driven decision-making. Perfect for aspiring PMs, founders, and cross-functional team members looking to ship products users love.",
+    "image": "/certificates/screenshot-from-2026-12-12-12-24-48-mxk2alxu.png",
+    "order": 2
   }
 ]
