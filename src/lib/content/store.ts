@@ -13,6 +13,15 @@ function assertContentPath(relativePath: string): void {
   }
 }
 
+function assertPublicImagePath(relativePath: string): void {
+  if (
+    !relativePath.startsWith("public/certificates/") ||
+    relativePath.includes("..")
+  ) {
+    throw new Error("Invalid image path.");
+  }
+}
+
 function githubHeaders(): HeadersInit {
   return {
     Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
@@ -71,7 +80,24 @@ export async function writeContentFile(
   message: string
 ): Promise<void> {
   assertContentPath(relativePath);
+  await publishRepoFile(relativePath, Buffer.from(contents, "utf8"), message);
+}
 
+/** Same publishing path as content, for uploaded certificate scans. */
+export async function writePublicImage(
+  relativePath: string,
+  bytes: Buffer,
+  message: string
+): Promise<void> {
+  assertPublicImagePath(relativePath);
+  await publishRepoFile(relativePath, bytes, message);
+}
+
+async function publishRepoFile(
+  relativePath: string,
+  bytes: Buffer,
+  message: string
+): Promise<void> {
   if (!isGitPublishingConfigured()) {
     if (process.env.NODE_ENV === "production") {
       throw new Error(
@@ -81,7 +107,7 @@ export async function writeContentFile(
 
     const absolutePath = path.join(process.cwd(), relativePath);
     await fs.mkdir(path.dirname(absolutePath), { recursive: true });
-    await fs.writeFile(absolutePath, contents, "utf8");
+    await fs.writeFile(absolutePath, bytes);
     return;
   }
 
@@ -98,7 +124,7 @@ export async function writeContentFile(
       cache: "no-store",
       body: JSON.stringify({
         message,
-        content: Buffer.from(contents, "utf8").toString("base64"),
+        content: bytes.toString("base64"),
         branch,
         ...(sha ? { sha } : {}),
       }),

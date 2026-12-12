@@ -15,14 +15,20 @@ const config: Config = {
         surface: "var(--surface)",
         ink: "var(--ink)",
         accent: "var(--accent)",
+        "accent-strong": "var(--accent-strong)",
+        secondary: "var(--secondary)",
         muted: "var(--muted)",
 
         // Specific named hex codes for reference
-        obsidian: "#0F0C0D",
-        porcelain: "#FBF5F3",
-        garnet: {
-          dark: "#C2434B",
-          light: "#7A1E26",
+        charcoal: "#0B0A07",
+        bone: "#FAF5EA",
+        saffron: {
+          dark: "#E0A24A",
+          light: "#A45E10",
+        },
+        sage: {
+          dark: "#8EA582",
+          light: "#4F6B52",
         },
 
         // Borders

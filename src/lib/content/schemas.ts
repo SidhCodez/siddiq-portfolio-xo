@@ -23,6 +23,23 @@ const stringList = z
   .max(100)
   .transform((items) => items.map((item) => item.trim()).filter(Boolean));
 
+/** Local certificate scans live in /public, so plain site paths are allowed too. */
+const imageSrc = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .refine(
+    (value) => /^https?:\/\//i.test(value) || /^\/[\w\-./%]+$/.test(value),
+    "Use an http(s) URL or a site path such as /certificates/file.jpg."
+  );
+
+const optionalText = (max: number) =>
+  z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().trim().max(max).optional()
+  );
+
 export const trajectoryItemSchema = z.object({
   id: idSchema,
   period: safeText(100),
@@ -84,6 +101,20 @@ export const linkCollectionSchema = z.object({
   links: z.array(curatedLinkSchema).max(500),
 });
 
+export const certificationSchema = z.object({
+  id: idSchema,
+  title: safeText(200),
+  issuer: safeText(200),
+  program: safeText(300),
+  issuedOn: safeText(40),
+  grade: optionalText(40),
+  credentialId: optionalText(100),
+  description: safeText(2000),
+  image: imageSrc,
+  verifyUrl: optionalHttpUrl,
+  order: orderNumber,
+});
+
 export const blogPostInputSchema = z.object({
   slug: idSchema,
   title: safeText(200),
@@ -103,10 +134,12 @@ export const CONTENT_SCHEMAS = {
   trajectory: z.array(trajectoryItemSchema).max(500),
   projects: z.array(projectSchema).max(500),
   links: z.array(linkCollectionSchema).max(100),
+  certifications: z.array(certificationSchema).max(500),
 } as const;
 
 export type ContentSection = keyof typeof CONTENT_SCHEMAS;
 export type TrajectoryItemInput = z.infer<typeof trajectoryItemSchema>;
 export type ProjectInput = z.infer<typeof projectSchema>;
 export type LinkCollectionInput = z.infer<typeof linkCollectionSchema>;
+export type CertificationInput = z.infer<typeof certificationSchema>;
 export type BlogPostInput = z.infer<typeof blogPostInputSchema>;

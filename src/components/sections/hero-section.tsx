@@ -29,10 +29,10 @@ export function HeroSection() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative isolate -mt-20 overflow-hidden bg-[#0F0C0D] md:-mt-24"
+      className="relative isolate -mt-20 overflow-hidden bg-[#0B0A07] md:-mt-24"
     >
       <div className="relative min-h-[100svh] overflow-hidden">
-        {/* Garnet-on-obsidian radial bloom, breathing behind the hero copy. */}
+        {/* Saffron-on-charcoal radial bloom, breathing behind the hero copy. */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
@@ -45,13 +45,13 @@ export function HeroSection() {
             breathingRange={7}
             topOffset={-25}
             gradientColors={[
-              "#0F0C0D",
-              "#1A1012",
-              "#2C1114",
-              "#45161B",
-              "#8E2C33",
-              "#3B1418",
-              "#0F0C0D",
+              "#0B0A07",
+              "#1F160A",
+              "#3D2A12",
+              "#6B4517",
+              "#E0A24A",
+              "#4A3214",
+              "#0B0A07",
             ]}
             gradientStops={[0, 22, 38, 52, 66, 82, 100]}
             containerClassName="opacity-90 mix-blend-screen"
@@ -65,13 +65,13 @@ export function HeroSection() {
           style={{ backgroundImage: GRAIN, backgroundSize: "180px 180px" }}
         />
 
-        {/* Scrim: pulls the edges back to obsidian so the copy never fights the bloom. */}
+        {/* Scrim: pulls the edges back to charcoal so the copy never fights the bloom. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[2]"
           style={{
             background:
-              "radial-gradient(115% 85% at 50% 18%, rgba(15,12,13,0) 22%, rgba(15,12,13,0.5) 68%, #0F0C0D 100%)",
+              "radial-gradient(115% 85% at 50% 18%, rgba(11,10,7,0) 22%, rgba(11,10,7,0.5) 68%, #0B0A07 100%)",
           }}
         />
 

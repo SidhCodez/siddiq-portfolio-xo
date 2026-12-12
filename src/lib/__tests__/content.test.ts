@@ -7,6 +7,7 @@ const FILES: Record<ContentSection, string> = {
   trajectory: "content/trajectory.json",
   projects: "content/projects.json",
   links: "content/links.json",
+  certifications: "content/certifications.json",
 };
 
 const sections = Object.keys(FILES) as ContentSection[];

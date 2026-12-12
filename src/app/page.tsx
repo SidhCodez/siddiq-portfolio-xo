@@ -6,6 +6,7 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { TalkResourcesSection } from "@/components/sections/talk-resources-section";
+import { LinksSection } from "@/components/sections/links-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { getAllPostMeta } from "@/lib/blog";
@@ -63,13 +64,16 @@ export default function Home() {
         {/* 05: Experience Timeline */}
         <ExperienceSection />
 
-        {/* 06: Talk/Resources */}
+        {/* 06: Blogs */}
         <TalkResourcesSection posts={posts} />
 
-        {/* 07: Testimonials */}
+        {/* 07: Link catalogue showcase (individual links live on /links) */}
+        <LinksSection />
+
+        {/* 08: Testimonials */}
         <TestimonialsSection />
 
-        {/* 08: Contact & Inquiries */}
+        {/* 09: Contact & Inquiries */}
         <ContactSection />
       </div>
     </div>

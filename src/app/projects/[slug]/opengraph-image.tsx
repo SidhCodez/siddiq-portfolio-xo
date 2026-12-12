@@ -32,8 +32,8 @@ export default async function OpengraphImage({ params }: ImageProps) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0F0C0D",
-          color: "#F5EDE9",
+          background: "#0B0A07",
+          color: "#F4EDDF",
           padding: "64px 72px",
           fontFamily: "sans-serif",
         }}
@@ -43,7 +43,7 @@ export default async function OpengraphImage({ params }: ImageProps) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid #2E2427",
+            borderBottom: "1px solid #2A241A",
             paddingBottom: "22px",
           }}
         >
@@ -55,14 +55,14 @@ export default async function OpengraphImage({ params }: ImageProps) {
               fontSize: "16px",
               letterSpacing: "0.26em",
               textTransform: "uppercase",
-              color: "#C2434B",
+              color: "#E0A24A",
             }}
           >
             <div
               style={{
                 width: "12px",
                 height: "12px",
-                background: "#C2434B",
+                background: "#E0A24A",
                 transform: "rotate(45deg)",
               }}
             />
@@ -73,7 +73,7 @@ export default async function OpengraphImage({ params }: ImageProps) {
               fontSize: "14px",
               letterSpacing: "0.2em",
               textTransform: "uppercase",
-              color: "#6F6266",
+              color: "#7A6E5C",
             }}
           >
             {`CASE STUDY · ${project?.year ?? ""}`}
@@ -85,7 +85,7 @@ export default async function OpengraphImage({ params }: ImageProps) {
             {title}
           </div>
           {subtitle ? (
-            <div style={{ fontSize: "24px", lineHeight: 1.4, color: "#B8A8A4" }}>
+            <div style={{ fontSize: "24px", lineHeight: 1.4, color: "#B8AC98" }}>
               {subtitle}
             </div>
           ) : null}
@@ -96,15 +96,15 @@ export default async function OpengraphImage({ params }: ImageProps) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #2E2427",
+            borderTop: "1px solid #2A241A",
             paddingTop: "22px",
             fontSize: "16px",
             letterSpacing: "0.16em",
             textTransform: "uppercase",
-            color: "#6C5A5E",
+            color: "#7A6E5C",
           }}
         >
-          <div style={{ color: "#C2434B" }}>{usp}</div>
+          <div style={{ color: "#E0A24A" }}>{usp}</div>
           <div>siddiq · frontend engineering</div>
         </div>
       </div>

@@ -268,7 +268,7 @@ export function ProjectsSection() {
             username={GITHUB_USERNAME}
             months={12}
             showMonths
-            variant="garnet"
+            variant="saffron"
             style={{ width: "100%" }}
             className="mx-auto max-w-[920px]"
           />

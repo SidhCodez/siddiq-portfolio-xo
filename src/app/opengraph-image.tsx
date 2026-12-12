@@ -15,8 +15,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0F0C0D",
-          color: "#F5EDE9",
+          background: "#0B0A07",
+          color: "#F4EDDF",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -29,14 +29,14 @@ export default function OpengraphImage() {
             fontSize: "18px",
             letterSpacing: "0.28em",
             textTransform: "uppercase",
-            color: "#B8A8A4",
+            color: "#B8AC98",
           }}
         >
           <div
             style={{
               width: "16px",
               height: "16px",
-              background: "#C2434B",
+              background: "#E0A24A",
               transform: "rotate(45deg)",
             }}
           />
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
               fontSize: "82px",
               fontWeight: 700,
               lineHeight: 1.02,
-              color: "#C2434B",
+              color: "#E0A24A",
               fontStyle: "italic",
             }}
           >
@@ -62,7 +62,7 @@ export default function OpengraphImage() {
             style={{
               marginTop: "26px",
               fontSize: "26px",
-              color: "#B8A8A4",
+              color: "#B8AC98",
               letterSpacing: "0.02em",
             }}
           >
@@ -75,12 +75,12 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #2E2427",
+            borderTop: "1px solid #2A241A",
             paddingTop: "26px",
             fontSize: "16px",
             letterSpacing: "0.2em",
             textTransform: "uppercase",
-            color: "#6F6266",
+            color: "#7A6E5C",
           }}
         >
           <div>{new URL(SITE_URL).host}</div>

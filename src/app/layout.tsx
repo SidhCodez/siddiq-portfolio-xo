@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "Web3 Security",
     "Fraunces",
     "Inter",
-    "Garnet",
+    "Saffron",
   ],
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
@@ -114,8 +114,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0F0C0D" },
-    { media: "(prefers-color-scheme: light)", color: "#FBF5F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0A07" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF5EA" },
   ],
 };
 

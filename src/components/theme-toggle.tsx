@@ -22,7 +22,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={`Switch to ${isDark ? "Light mode (Porcelain)" : "Dark mode (Obsidian)"}`}
+      aria-label={`Switch to ${isDark ? "Light mode (Bone)" : "Dark mode (Ink)"}`}
       className="flex items-center justify-center w-11 h-11 rounded-[2px] border border-border-surface bg-surface/60 text-ink hover:border-muted hover:text-accent transition-all duration-200 active:scale-95 focus:outline-none focus:ring-1 focus:ring-accent"
     >
       <span className="sr-only">Toggle Theme</span>

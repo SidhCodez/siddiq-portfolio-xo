@@ -5,7 +5,7 @@ Written against the implementation in `src/app/globals.css`, `tailwind.config.ts
 
 ## 1. Identity
 
-Editorial, restrained, architectural. Olive-black and garnet, hairline rules, one display face, one utility face, no rounded-pill shapes, no drop shadows beyond a 1px lift, no gradients except the hero bloom.
+Editorial, restrained, architectural. Charcoal-black and saffron, hairline rules, one display face, one utility face, no rounded-pill shapes, no drop shadows beyond a 1px lift, no gradients except the hero bloom.
 
 The page should read like a printed folio: a masthead line, a numbered index, generous margins, and type doing most of the work.
 
@@ -15,21 +15,23 @@ All colour is a CSS variable on `:root` and overridden under `[data-theme="light
 
 | Token | Dark (default) | Light | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#0F0C0D` | `#FBF5F3` | Page ground |
-| `--surface` | `#1A1416` | `#F0E3DF` | Raised cards, nav glass fill |
-| `--ink` | `#F5EDE9` | `#1D1114` | Primary text |
-| `--accent` | `#C2434B` | `#7A1E26` | Garnet: rules of emphasis, links, focus |
-| `--muted` | `#B8A8A4` | `#6B5750` | Secondary text, labels |
-| `--border-subtle` | `rgba(245,237,233,.07)` | `rgba(29,17,20,.08)` | Micro hairlines |
-| `--border-surface` | `#261D20` | `#E2D1CC` | Structural rules |
-| `--border-strong` | `rgba(194,67,75,.4)` | `rgba(122,30,38,.4)` | Outlined numerals, emphasis borders |
+| `--bg` | `#0B0A07` | `#FAF5EA` | Page ground |
+| `--surface` | `#16130D` | `#F0E7D6` | Raised cards, nav glass fill |
+| `--ink` | `#F4EDDF` | `#1C1710` | Primary text |
+| `--accent` | `#E0A24A` | `#A45E10` | Saffron: rules of emphasis, links, focus |
+| `--accent-strong` | `#F2C26F` | `#743F05` | Hover and active accent states |
+| `--secondary` | `#8EA582` | `#4F6B52` | Sage: supporting tags and highlights |
+| `--muted` | `#B8AC98` | `#6F6252` | Secondary text, labels |
+| `--border-subtle` | `rgba(244,237,223,.07)` | `rgba(28,23,16,.08)` | Micro hairlines |
+| `--border-surface` | `#2A241A` | `#E3D6C2` | Structural rules |
+| `--border-strong` | `rgba(224,162,74,.4)` | `rgba(164,94,16,.4)` | Outlined numerals, emphasis borders |
 
-Tailwind exposes them as `bg-bg`, `text-ink`, `text-muted`, `text-accent`, `border-border-surface`, `border-border-subtle`.
+Tailwind exposes them as `bg-bg`, `text-ink`, `text-muted`, `text-accent`, `text-secondary`, `border-border-surface`, `border-border-subtle`.
 
 Rules
 - Accent is an exception, never a fill for large areas. One accent element per viewport band.
 - Never tint text with a colour the eye must work to read: secondary copy is `--muted`, not `--accent`.
-- The hero is always dark, in both themes. It carries its own obsidian ground (`#0F0C0D`) and is the one place the garnet ramp appears.
+- The hero follows the active theme. It carries its own ground (`--bg`) and is the one place the full saffron ramp appears.
 
 ## 3. Typography
 
@@ -60,7 +62,7 @@ Rules
 
 ## 6. Components
 
-- `.btn-primary` — garnet fill, `--bg` label, 44px min height, 2px radius, 1px lift on hover.
+- `.btn-primary` — saffron fill, `--bg` label, 44px min height, 2px radius, 1px lift on hover.
 - `.btn-secondary` — transparent, `--muted` border that darkens to `--ink` on hover.
 - `.nav-glass` — fixed, translucent `--surface`, hairline border, blur.
 - `.skip-link` — visible on focus only.
@@ -71,9 +73,9 @@ Rules
 
 Layer order, bottom to top. Do not reorder; each layer exists for a reason.
 
-1. `z-0` — `AnimatedGradientBackground`: garnet-on-obsidian radial ramp, breathing at 0.05%/frame, 7-point range, screened over the obsidian ground, gently parallaxed on scroll.
+1. `z-0` — `AnimatedGradientBackground`: saffron-on-charcoal radial ramp, breathing at 0.05%/frame, 7-point range, screened over the charcoal ground, gently parallaxed on scroll.
 2. `z-[1]` — SVG `feTurbulence` grain at 4.5% opacity, `mix-blend-overlay`. Stops the gradient reading as a plastic wash.
-3. `z-[2]` — radial scrim from transparent (22%) to `#0F0C0D` (100%). Guarantees text contrast at the edges.
+3. `z-[2]` — radial scrim from transparent (22%) to `#0B0A07` (100%). Guarantees text contrast at the edges.
 4. `z-10` — content: masthead, headline, sub-copy, CTAs, meta rail, spec aside, footer strip.
 5. `z-10` — 1px scroll-progress hairline pinned to the section's bottom edge.
 
@@ -104,6 +106,6 @@ Content rules
 ## 10. Do not
 
 - No purple-to-blue gradients, no glassmorphism cards nested in cards, no rounded-square icon above every heading.
-- No more than two typefaces, no more than one accent hue.
+- No more than two typefaces, no more than one accent hue (sage is a supporting neutral, not a second accent).
 - No shadow stacks to fake depth; use hairlines and space.
 - No new colour token without adding it to both themes and to this file.

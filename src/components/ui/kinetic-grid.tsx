@@ -112,7 +112,7 @@ function parseColor(value: string): Rgba | null {
 
 /**
  * Derives the canvas palette from the live design tokens, so the grid follows
- * the Obsidian (dark) and Porcelain (light) themes without extra props.
+ * the Ink (dark) and Bone (light) themes without extra props.
  */
 function readPalette(element: HTMLElement, monochrome: boolean): GridPalette {
   const styles = window.getComputedStyle(element);
@@ -155,7 +155,7 @@ export interface KineticGridProps {
   children?: React.ReactNode;
   className?: string;
   /**
-   * `default` follows the theme accent (garnet). `monochrome` renders the grid
+   * `default` follows the theme accent (saffron). `monochrome` renders the grid
    * with the ink token only.
    */
   globalColor?: "default" | "monochrome";

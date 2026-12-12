@@ -77,52 +77,52 @@ const CSS = `
   --rch-ink2: var(--muted);
   --rch-muted: var(--muted);
   --rch-route: var(--accent);
-  --rch-route2: #d45860;
+  --rch-route2: var(--accent-strong);
   --rch-tint: rgba(var(--ac), .14);
   --rch-rline: rgba(var(--ac), .32);
-  --rch-panel-border: rgba(245, 237, 233, .11);
+  --rch-panel-border: rgba(244, 237, 223, .11);
   --rch-panel-shadow: rgba(0, 0, 0, .48);
-  --rch-btn-bg: rgba(26, 20, 22, .72);
+  --rch-btn-bg: rgba(22, 19, 13, .72);
   --rch-btn-hover: var(--surface);
-  --rch-tag-caution-fg: #f5d68a;
-  --rch-tag-caution-bg: rgba(245, 214, 138, .13);
-  --rch-tag-route-fg: #a7e5bf;
-  --rch-tag-route-bg: rgba(46, 125, 91, .2);
-  --rch-tag-plain-fg: #d6d3cb;
-  --rch-tag-plain-bg: rgba(245, 237, 233, .1);
-  --rch-blob-1: #70202b;
-  --rch-blob-2: #451923;
-  --rch-blob-3: #54212a;
-  --rch-blob-4: #2a1a1e;
+  --rch-tag-caution-fg: #f2c26f;
+  --rch-tag-caution-bg: rgba(224, 162, 74, .14);
+  --rch-tag-route-fg: #b9d3ae;
+  --rch-tag-route-bg: rgba(142, 165, 130, .2);
+  --rch-tag-plain-fg: #d8cfc0;
+  --rch-tag-plain-bg: rgba(244, 237, 223, .1);
+  --rch-blob-1: #6b4517;
+  --rch-blob-2: #3d2a12;
+  --rch-blob-3: #55370f;
+  --rch-blob-4: #2a2115;
   --rch-blob-opacity: .42;
-  --rch-dome: radial-gradient(closest-side, rgba(15, 12, 13, 1) 58%, rgba(15, 12, 13, .88) 78%, rgba(15, 12, 13, 0) 100%);
+  --rch-dome: radial-gradient(closest-side, rgba(11, 10, 7, 1) 58%, rgba(11, 10, 7, .88) 78%, rgba(11, 10, 7, 0) 100%);
   --rch-grain-opacity: .05;
   --rch-crowd-opacity: .9;
-  --ac: 194, 67, 75;
+  --ac: 224, 162, 74;
 }
 [data-theme="light"] .rch{
   --rch-panel: rgba(255, 255, 255, .94);
-  --rch-ink2: #6b5750;
-  --rch-route2: #5c141b;
-  --rch-panel-border: rgba(29, 17, 20, .1);
-  --rch-panel-shadow: rgba(91, 44, 50, .24);
+  --rch-ink2: #6f6252;
+  --rch-route2: var(--accent-strong);
+  --rch-panel-border: rgba(28, 23, 16, .1);
+  --rch-panel-shadow: rgba(91, 63, 30, .22);
   --rch-btn-bg: rgba(255, 255, 255, .78);
   --rch-btn-hover: #fff;
-  --rch-tag-caution-fg: #7a5a12;
-  --rch-tag-caution-bg: #fbf3db;
-  --rch-tag-route-fg: #1c6b3a;
-  --rch-tag-route-bg: #dbeddb;
-  --rch-tag-plain-fg: #4b4a47;
-  --rch-tag-plain-bg: #efefed;
-  --rch-blob-1: #f0c1bc;
-  --rch-blob-2: #e6aba5;
-  --rch-blob-3: #f6d8d2;
-  --rch-blob-4: #fbeae5;
+  --rch-tag-caution-fg: #7a4708;
+  --rch-tag-caution-bg: #f7e7c8;
+  --rch-tag-route-fg: #3e5b40;
+  --rch-tag-route-bg: #e3eadb;
+  --rch-tag-plain-fg: #4a4238;
+  --rch-tag-plain-bg: #efe6d6;
+  --rch-blob-1: #f0ddbe;
+  --rch-blob-2: #e6cda5;
+  --rch-blob-3: #f7e7cc;
+  --rch-blob-4: #fbeeda;
   --rch-blob-opacity: .58;
-  --rch-dome: radial-gradient(closest-side, #fbf5f3 64%, rgba(251, 245, 243, .86) 78%, rgba(251, 245, 243, 0) 100%);
+  --rch-dome: radial-gradient(closest-side, #faf5ea 64%, rgba(250, 245, 234, .86) 78%, rgba(250, 245, 234, 0) 100%);
   --rch-grain-opacity: .035;
   --rch-crowd-opacity: .92;
-  --ac: 122, 30, 38;
+  --ac: 164, 94, 16;
 }
 .rch,.rch *{box-sizing:border-box}
 .rch{position:relative;width:100%;height:100vh;height:100svh;min-height:900px;overflow:hidden;background:var(--base);color:var(--rch-ink);font-family:var(--font-cabinet),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate;transition:background-color .35s cubic-bezier(.16,1,.3,1),color .35s cubic-bezier(.16,1,.3,1)}
@@ -300,7 +300,7 @@ export function ColdEmailCrowdHero({
     resizeCanvas();
 
     /* the accent comes from the theme, so the beams match the background */
-    let AC = "194,67,75";
+    let AC = "224,162,74";
     let COL = `rgb(${AC})`;
     let al = (o: number) => `rgba(${AC},${o})`;
     let isDark = true;
@@ -308,7 +308,7 @@ export function ColdEmailCrowdHero({
       isDark =
         document.documentElement.getAttribute("data-theme") !== "light";
       AC =
-        getComputedStyle(root).getPropertyValue("--ac").trim() || "194,67,75";
+        getComputedStyle(root).getPropertyValue("--ac").trim() || "224,162,74";
       COL = `rgb(${AC})`;
       al = (o: number) => `rgba(${AC},${o})`;
       for (const p of P) {

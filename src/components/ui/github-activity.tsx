@@ -27,7 +27,7 @@ export type RepoContribution = {
   href?: string;
 };
 
-export type GitHubActivityVariant = "white" | "calamansi" | "slate" | "citrus" | "garnet";
+export type GitHubActivityVariant = "white" | "calamansi" | "slate" | "citrus" | "saffron";
 
 const DEFAULT_CELL_SIZE = 11;
 const DEFAULT_LABEL = "Top contributions in:";
@@ -83,7 +83,7 @@ const MONTH_NAMES = [
  * The activity surface is clipped to a squircle by `Squircle`, with the
  * calendar and contribution ramp following the selected theme palette.
  *
- * `garnet` uses the portfolio's surface and accent tokens. The other palettes
+ * `saffron` uses the portfolio's surface and accent tokens. The other palettes
  * remain available for standalone use.
  */
 const SURFACE = [
@@ -118,7 +118,7 @@ const VARIANTS: Record<GitHubActivityVariant, { paint: string; ink: string }> =
       ].join(" "),
       ink: "text-white",
     },
-    garnet: {
+    saffron: {
       paint: "bg-surface",
       ink: "text-ink",
     },
@@ -141,7 +141,7 @@ const ACCENTS: Record<GitHubActivityVariant, string[]> = {
   calamansi: ["#d9f2a6", "#b4e84c", "#8fc22f", "#5f8a14"],
   slate: ["#cfc7e0", "#a79cb7", "#7a83a8", "#4a5a7f"],
   citrus: ["#ffdcb4", "#ffbc80", "#ff9e3d", "#c4691b"],
-  garnet: [
+  saffron: [
     "color-mix(in srgb, var(--accent) 24%, var(--surface))",
     "color-mix(in srgb, var(--accent) 45%, var(--surface))",
     "color-mix(in srgb, var(--accent) 70%, var(--surface))",
@@ -605,7 +605,7 @@ export type GitHubActivityProps = React.ComponentProps<"div"> & {
   repos?: RepoContribution[];
   /** Year shown in the heading. Defaults to the year the data ends on. */
   year?: number;
-  /** Surface palette. Default: "garnet" */
+  /** Surface palette. Default: "saffron" */
   variant?: GitHubActivityVariant;
   /**
    * Contribution ramp, levels 1 to 4. A single colour fades through opacity
@@ -640,7 +640,7 @@ const GitHubActivity = ({
   contributions: contributionsProp = [],
   repos: reposProp = [],
   year,
-  variant = "garnet",
+  variant = "saffron",
   accent,
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,

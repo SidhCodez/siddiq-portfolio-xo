@@ -80,45 +80,45 @@ function buildEmailHtml({
 
   return `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:0;background:#0F0C0D;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0F0C0D;padding:32px 16px;">
+  <body style="margin:0;padding:0;background:#0B0A07;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0B0A07;padding:32px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#1A1416;border:1px solid #2E2427;border-radius:3px;overflow:hidden;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#16130D;border:1px solid #2A241A;border-radius:3px;overflow:hidden;">
             <tr>
-              <td style="padding:24px 28px;border-bottom:1px solid #2E2427;">
-                <p style="margin:0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#C2434B;font-weight:700;">
+              <td style="padding:24px 28px;border-bottom:1px solid #2A241A;">
+                <p style="margin:0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E0A24A;font-weight:700;">
                   Siddiq Portfolio · New Inquiry
                 </p>
-                <h1 style="margin:10px 0 0;font-size:22px;line-height:1.2;color:#F5EDE9;font-weight:600;">
+                <h1 style="margin:10px 0 0;font-size:22px;line-height:1.2;color:#F4EDDF;font-weight:600;">
                   ${safeName} wants to connect.
                 </h1>
               </td>
             </tr>
             <tr>
               <td style="padding:28px;">
-                <p style="margin:0 0 6px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#B8A8A4;font-weight:700;">
+                <p style="margin:0 0 6px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#B8AC98;font-weight:700;">
                   From
                 </p>
-                <p style="margin:0 0 24px;font-size:15px;color:#F5EDE9;">
-                  ${safeName} &lt;<a href="mailto:${safeEmail}" style="color:#C2434B;text-decoration:none;">${safeEmail}</a>&gt;
+                <p style="margin:0 0 24px;font-size:15px;color:#F4EDDF;">
+                  ${safeName} &lt;<a href="mailto:${safeEmail}" style="color:#E0A24A;text-decoration:none;">${safeEmail}</a>&gt;
                 </p>
 
-                <p style="margin:0 0 6px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#B8A8A4;font-weight:700;">
+                <p style="margin:0 0 6px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#B8AC98;font-weight:700;">
                   Message
                 </p>
-                <div style="margin:0;padding:18px;background:#0F0C0D;border:1px solid #2E2427;border-radius:2px;font-size:14px;line-height:1.7;color:#E8DCD7;">
+                <div style="margin:0;padding:18px;background:#0B0A07;border:1px solid #2A241A;border-radius:2px;font-size:14px;line-height:1.7;color:#EDE6D8;">
                   ${safeMessage}
                 </div>
 
-                <p style="margin:28px 0 0;font-size:12px;line-height:1.6;color:#B8A8A4;">
+                <p style="margin:28px 0 0;font-size:12px;line-height:1.6;color:#B8AC98;">
                   Reply directly to this email to respond to ${safeName}.
                 </p>
               </td>
             </tr>
             <tr>
-              <td style="padding:16px 28px;border-top:1px solid #2E2427;">
-                <p style="margin:0;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#6F6266;">
+              <td style="padding:16px 28px;border-top:1px solid #2A241A;">
+                <p style="margin:0;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#7A6E5C;">
                   Sent via the contact form at siddiq portfolio
                 </p>
               </td>

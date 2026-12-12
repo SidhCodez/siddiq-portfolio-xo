@@ -13,6 +13,7 @@ import {
 import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
+import type { Certification } from "@/data/certifications";
 import type { BlogPost } from "@/lib/blog";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
@@ -24,6 +25,7 @@ interface AdminPanelProps {
   projects: Project[];
   links: LinkCollection[];
   posts: BlogPost[];
+  certifications: Certification[];
 }
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
@@ -109,6 +111,20 @@ const LINK_FIELDS: FieldDef[] = [
   { key: "keyword", label: "Keyword" },
   { key: "iconUrl", label: "Icon URL (optional)" },
   { key: "order", label: "Order", type: "number" },
+  { key: "description", label: "Description", type: "textarea", full: true },
+];
+
+const CERTIFICATION_FIELDS: FieldDef[] = [
+  { key: "title", label: "Title" },
+  { key: "id", label: "ID (lowercase, hyphens)" },
+  { key: "issuer", label: "Issuer" },
+  { key: "issuedOn", label: "Issued (2026 or YYYY-MM-DD)" },
+  { key: "grade", label: "Grade (optional)" },
+  { key: "credentialId", label: "Reference / credential ID (optional)" },
+  { key: "order", label: "Order", type: "number" },
+  { key: "image", label: "Scan URL or site path", full: true },
+  { key: "verifyUrl", label: "Verify URL (optional)", full: true },
+  { key: "program", label: "Program / course", type: "textarea", full: true },
   { key: "description", label: "Description", type: "textarea", full: true },
 ];
 
@@ -509,6 +525,160 @@ function ProjectsTab({
           />
         </EntryCard>
       ) : <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center"><p className="font-inter text-sm text-muted">No projects yet.</p><button type="button" onClick={add} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD PROJECT</button></div>}
+    </EntryWorkspace>
+  );
+}
+
+function CertificationsTab({
+  items,
+  setItems,
+  busy,
+  csrf,
+  publish,
+}: {
+  items: Certification[];
+  setItems: React.Dispatch<React.SetStateAction<Certification[]>>;
+  busy: boolean;
+  csrf: string;
+  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
+}) {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const [uploading, setUploading] = React.useState(false);
+  const [uploadError, setUploadError] = React.useState("");
+  const add = () => {
+    setSelectedIndex(items.length);
+    setItems([
+      ...items,
+      {
+        id: "",
+        title: "",
+        issuer: "",
+        program: "",
+        issuedOn: String(new Date().getFullYear()),
+        grade: "",
+        credentialId: "",
+        description: "",
+        image: "",
+        verifyUrl: "",
+        order: items.length + 1,
+      },
+    ]);
+  };
+
+  const remove = async (index: number) => {
+    if (!window.confirm("Delete this certification?")) return;
+    const next = items.filter((_, i) => i !== index);
+    if (await publish("certifications", next)) {
+      setItems(next);
+      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
+    }
+  };
+
+  const upload = async (file: File) => {
+    setUploading(true);
+    setUploadError("");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/admin/certifications/upload", {
+        method: "POST",
+        headers: { "x-admin-csrf": csrf },
+        body,
+      });
+      const data = (await response.json()) as { error?: string; url?: string };
+      if (!response.ok || !data.url) {
+        throw new Error(data.error ?? "Upload failed.");
+      }
+      setItems(updateAt(items, selectedIndex, { image: data.url }));
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const selectedItem = items[selectedIndex];
+
+  return (
+    <EntryWorkspace
+      title="Certifications"
+      description="Certificate cards shown on /certifications."
+      entries={items.map((item) => ({
+        title: item.title || "Untitled certificate",
+        meta: item.issuer || "Not published yet",
+      }))}
+      selectedIndex={selectedIndex}
+      onSelect={setSelectedIndex}
+      onAdd={add}
+      addLabel="ADD CERTIFICATE"
+    >
+      {selectedItem ? (
+        <EntryCard
+          title={selectedItem.title || "Untitled certificate"}
+          meta={selectedItem.issuer || "Not published yet"}
+          busy={busy}
+          onSave={() => void publish("certifications", items)}
+          onDelete={() => remove(selectedIndex)}
+        >
+          <FieldGrid
+            value={selectedItem}
+            fields={CERTIFICATION_FIELDS}
+            onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
+          />
+
+          <div className="space-y-2 rounded-md border border-border-surface bg-bg/30 p-3">
+            <label
+              htmlFor={`cert-upload-${selectedItem.id || selectedIndex}`}
+              className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
+            >
+              Upload scan · JPG, PNG or WebP · max 5 MB
+            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                id={`cert-upload-${selectedItem.id || selectedIndex}`}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={uploading || busy}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (file) void upload(file);
+                }}
+                className="font-inter text-xs text-muted file:mr-3 file:rounded-[2px] file:border file:border-border-surface file:bg-surface file:px-3 file:py-2 file:font-inter file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-ink"
+              />
+              {uploading && (
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  Uploading…
+                </span>
+              )}
+            </div>
+            <p className="font-inter text-[10px] leading-4 text-muted">
+              Stored in public/certificates and committed on deploy. The image
+              path above updates — press Save &amp; publish to attach it.
+            </p>
+            {uploadError && (
+              <p role="alert" className="font-inter text-[11px] text-accent">
+                {uploadError}
+              </p>
+            )}
+            {selectedItem.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={selectedItem.image}
+                alt=""
+                className="h-28 max-w-[240px] rounded-[2px] border border-border-surface bg-bone object-contain p-1"
+              />
+            )}
+          </div>
+        </EntryCard>
+      ) : (
+        <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center">
+          <p className="font-inter text-sm text-muted">No certifications yet.</p>
+          <button type="button" onClick={add} className="btn-secondary text-[10px]">
+            <Plus size={12} weight="bold" />ADD CERTIFICATE
+          </button>
+        </div>
+      )}
     </EntryWorkspace>
   );
 }
@@ -938,6 +1108,7 @@ const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "blogs", label: "Blogs" },
   { id: "projects", label: "Projects" },
   { id: "links", label: "Links" },
+  { id: "certifications", label: "Certifications" },
 ];
 
 export function AdminPanel({
@@ -946,6 +1117,7 @@ export function AdminPanel({
   projects: initialProjects,
   links: initialLinks,
   posts: initialPosts,
+  certifications: initialCertifications,
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
@@ -958,6 +1130,7 @@ export function AdminPanel({
   const [posts, setPosts] = React.useState<AdminPost[]>(
     initialPosts.map((post) => ({ ...post }))
   );
+  const [certifications, setCertifications] = React.useState(initialCertifications);
 
   const send = React.useCallback(
     async (url: string, body: unknown): Promise<boolean> => {
@@ -1026,6 +1199,8 @@ export function AdminPanel({
     if (tab === "trajectory") return void (await publish("trajectory", trajectory));
     if (tab === "projects") return void (await publish("projects", projects));
     if (tab === "links") return void (await publish("links", collections));
+    if (tab === "certifications")
+      return void (await publish("certifications", certifications));
 
     for (let index = 0; index < posts.length; index += 1) {
       const post = posts[index];
@@ -1173,6 +1348,15 @@ export function AdminPanel({
             <LinksTab
               collections={collections}
               setCollections={setCollections}
+              busy={busy}
+              csrf={csrf}
+              publish={publish}
+            />
+          )}
+          {tab === "certifications" && (
+            <CertificationsTab
+              items={certifications}
+              setItems={setCertifications}
               busy={busy}
               csrf={csrf}
               publish={publish}

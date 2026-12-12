@@ -17,8 +17,9 @@ const NAV_LINKS = [
   { label: "PROJECTS", href: "/projects" },
   { label: "ABOUT", href: "/#about" },
   { label: "SKILLS", href: "/#skills" },
-  { label: "TALK/RESOURCES", href: "/blog" },
+  { label: "BLOGS", href: "/blog" },
   { label: "LINKS", href: "/links" },
+  { label: "CERTIFICATIONS", href: "/certifications" },
   { label: "CONTACT", href: "/#contact" },
 ];
 
@@ -130,7 +131,7 @@ export function Navigation() {
             </div>
 
             {/* Center: Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+            <div className="hidden xl:flex items-center gap-4 xl:gap-6">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
@@ -155,7 +156,7 @@ export function Navigation() {
             </div>
 
             {/* Right: Actions (Search, Theme Toggle & Secondary Button Resume) */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               <button
                 type="button"
                 onClick={openCommandPalette}
@@ -185,7 +186,7 @@ export function Navigation() {
             </div>
 
             {/* Mobile Navigation Trigger */}
-            <div className="flex lg:hidden items-center gap-3">
+            <div className="flex xl:hidden items-center gap-3">
               <button
                 type="button"
                 onClick={openCommandPalette}
@@ -227,7 +228,7 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 lg:hidden bg-bg pt-28 px-6 pb-10 flex flex-col justify-between focus:outline-none"
+            className="fixed inset-0 z-40 xl:hidden bg-bg pt-28 px-6 pb-10 flex flex-col justify-between focus:outline-none"
           >
             <div className="space-y-8">
               <div className="font-inter text-[11px] font-bold tracking-eyebrow uppercase text-muted border-b border-border-surface pb-3">

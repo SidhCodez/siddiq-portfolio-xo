@@ -76,8 +76,8 @@ export function SiteIntro({
   const [ready, setReady] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [palette, setPalette] = React.useState<Palette>({
-    background: "#0F0C0D",
-    accent: "#C2434B",
+    background: "#0B0A07",
+    accent: "#E0A24A",
     look: "dark",
   });
 
@@ -94,7 +94,7 @@ export function SiteIntro({
     if (background) {
       setPalette({
         background,
-        accent: accent || "#C2434B",
+        accent: accent || "#E0A24A",
         look: isLightColor(background) ? "light" : "dark",
       });
     }

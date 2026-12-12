@@ -19,6 +19,7 @@ const CONTENT_FILES: Record<ContentSection, string> = {
   trajectory: "content/trajectory.json",
   projects: "content/projects.json",
   links: "content/links.json",
+  certifications: "content/certifications.json",
 };
 
 function isContentSection(value: unknown): value is ContentSection {
@@ -103,6 +104,7 @@ export async function POST(request: NextRequest) {
       trajectory: ["/"],
       projects: ["/", "/projects", "/projects/[slug]", "/sitemap.xml"],
       links: ["/links", "/sitemap.xml"],
+      certifications: ["/certifications", "/sitemap.xml"],
     };
     for (const path of paths[body.section]) revalidatePath(path);
     return NextResponse.json(

@@ -10,8 +10,8 @@ describe("web app manifest", () => {
     expect(data.start_url).toBe("/");
     expect(data.scope).toBe("/");
     expect(data.display).toBe("standalone");
-    expect(data.theme_color).toBe("#0F0C0D");
-    expect(data.background_color).toBe("#0F0C0D");
+    expect(data.theme_color).toBe("#0B0A07");
+    expect(data.background_color).toBe("#0B0A07");
   });
 
   it("ships the required and maskable icon sizes", () => {
