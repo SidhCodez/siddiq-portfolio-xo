@@ -14,6 +14,7 @@ import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
+import type { BuildEvent } from "@/data/build-in-public";
 import type { BlogPost } from "@/lib/blog";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
@@ -26,6 +27,7 @@ interface AdminPanelProps {
   links: LinkCollection[];
   posts: BlogPost[];
   certifications: Certification[];
+  buildInPublic: BuildEvent[];
 }
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
@@ -125,6 +127,26 @@ const CERTIFICATION_FIELDS: FieldDef[] = [
   { key: "image", label: "Scan URL or site path", full: true },
   { key: "verifyUrl", label: "Verify URL (optional)", full: true },
   { key: "program", label: "Program / course", type: "textarea", full: true },
+  { key: "description", label: "Description", type: "textarea", full: true },
+];
+
+const BUILD_STATUSES = ["Completed", "Ongoing", "Upcoming"] as const;
+const BUILD_QUARTERS = ["Q1", "Q2", "Q3", "Q4"] as const;
+
+const BUILD_EVENT_FIELDS: FieldDef[] = [
+  { key: "title", label: "Event title" },
+  { key: "id", label: "ID (lowercase, hyphens)" },
+  { key: "category", label: "Category" },
+  { key: "status", label: "Status", type: "select", options: BUILD_STATUSES },
+  { key: "year", label: "Year (YYYY)" },
+  { key: "quarter", label: "Quarter", type: "select", options: BUILD_QUARTERS },
+  { key: "order", label: "Order", type: "number" },
+  { key: "linkLabel", label: "Read-more label (optional)" },
+  {
+    key: "linkUrl",
+    label: "Read-more URL (http(s) or /path)",
+    full: true,
+  },
   { key: "description", label: "Description", type: "textarea", full: true },
 ];
 
@@ -984,6 +1006,97 @@ function LinksTab({
   );
 }
 
+function newBuildEvent(order: number): BuildEvent {
+  return {
+    id: `event-${Date.now()}`,
+    title: "",
+    description: "",
+    category: "",
+    status: "Upcoming",
+    year: String(new Date().getFullYear()),
+    quarter: "Q1",
+    linkUrl: "",
+    linkLabel: "",
+    order,
+  };
+}
+
+function BuildInPublicTab({
+  items,
+  setItems,
+  busy,
+  publish,
+}: {
+  items: BuildEvent[];
+  setItems: React.Dispatch<React.SetStateAction<BuildEvent[]>>;
+  busy: boolean;
+  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
+}) {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const add = () => {
+    setSelectedIndex(items.length);
+    setItems([...items, newBuildEvent(items.length + 1)]);
+  };
+
+  const remove = async (index: number) => {
+    if (!window.confirm("Delete this build-in-public entry?")) return;
+    const next = items.filter((_, i) => i !== index);
+    if (await publish("buildInPublic", next)) {
+      setItems(next);
+      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
+    }
+  };
+
+  const selectedItem = items[selectedIndex];
+
+  return (
+    <EntryWorkspace
+      title="Build in Public"
+      description="Hackathons, events, and build notes shown on /build-in-public."
+      entries={items.map((item) => ({
+        title: item.title || "Untitled event",
+        meta: `${item.year} ${item.quarter} · ${item.status}`,
+      }))}
+      selectedIndex={selectedIndex}
+      onSelect={setSelectedIndex}
+      onAdd={add}
+      addLabel="ADD EVENT"
+    >
+      {selectedItem ? (
+        <EntryCard
+          title={selectedItem.title || "Untitled event"}
+          meta={`${selectedItem.year} ${selectedItem.quarter} · ${selectedItem.status}`}
+          busy={busy}
+          onSave={() => void publish("buildInPublic", items)}
+          onDelete={() => remove(selectedIndex)}
+        >
+          <FieldGrid
+            value={selectedItem}
+            fields={BUILD_EVENT_FIELDS}
+            onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
+          />
+
+          <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
+            The read-more link accepts an external URL or an internal path such
+            as <code>/projects/skillbridge</code>. Leave it empty to hide the
+            link on that step.
+          </p>
+        </EntryCard>
+      ) : (
+        <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center">
+          <p className="font-inter text-sm text-muted">
+            No build-in-public entries yet.
+          </p>
+          <button type="button" onClick={add} className="btn-secondary text-[10px]">
+            <Plus size={12} weight="bold" />
+            ADD EVENT
+          </button>
+        </div>
+      )}
+    </EntryWorkspace>
+  );
+}
+
 function BlogsTab({
   posts,
   setPosts,
@@ -1107,6 +1220,7 @@ const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "trajectory", label: "Trajectory" },
   { id: "blogs", label: "Blogs" },
   { id: "projects", label: "Projects" },
+  { id: "buildInPublic", label: "Build in Public" },
   { id: "links", label: "Links" },
   { id: "certifications", label: "Certifications" },
 ];
@@ -1118,6 +1232,7 @@ export function AdminPanel({
   links: initialLinks,
   posts: initialPosts,
   certifications: initialCertifications,
+  buildInPublic: initialBuildInPublic,
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
@@ -1131,6 +1246,7 @@ export function AdminPanel({
     initialPosts.map((post) => ({ ...post }))
   );
   const [certifications, setCertifications] = React.useState(initialCertifications);
+  const [buildInPublic, setBuildInPublic] = React.useState(initialBuildInPublic);
 
   const send = React.useCallback(
     async (url: string, body: unknown): Promise<boolean> => {
@@ -1199,6 +1315,8 @@ export function AdminPanel({
     if (tab === "trajectory") return void (await publish("trajectory", trajectory));
     if (tab === "projects") return void (await publish("projects", projects));
     if (tab === "links") return void (await publish("links", collections));
+    if (tab === "buildInPublic")
+      return void (await publish("buildInPublic", buildInPublic));
     if (tab === "certifications")
       return void (await publish("certifications", certifications));
 
@@ -1340,6 +1458,14 @@ export function AdminPanel({
             <ProjectsTab
               items={projects}
               setItems={setProjects}
+              busy={busy}
+              publish={publish}
+            />
+          )}
+          {tab === "buildInPublic" && (
+            <BuildInPublicTab
+              items={buildInPublic}
+              setItems={setBuildInPublic}
               busy={busy}
               publish={publish}
             />

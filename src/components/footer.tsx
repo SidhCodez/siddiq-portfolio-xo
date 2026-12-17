@@ -17,6 +17,7 @@ import {
 const NAV_DIRECTORY = [
   { label: "ALL PROJECTS", href: "/projects" },
   { label: "BLOGS", href: "/blog" },
+  { label: "BUILD LOG", href: "/build-in-public" },
   { label: "LINK CATALOGUE", href: "/links" },
   { label: "CERTIFICATIONS", href: "/certifications" },
   { label: "ABOUT SIDDIQ", href: "/#about" },

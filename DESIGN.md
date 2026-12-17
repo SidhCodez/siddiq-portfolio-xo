@@ -25,8 +25,10 @@ All colour is a CSS variable on `:root` and overridden under `[data-theme="light
 | `--border-subtle` | `rgba(244,237,223,.07)` | `rgba(28,23,16,.08)` | Micro hairlines |
 | `--border-surface` | `#2A241A` | `#E3D6C2` | Structural rules |
 | `--border-strong` | `rgba(224,162,74,.4)` | `rgba(164,94,16,.4)` | Outlined numerals, emphasis borders |
+| `--success` | `oklch(0.765 0.177 163.223)` | `oklch(0.432 0.095 166.913)` | Completed status text only |
+| `--warning` | `oklch(0.828 0.189 84.429)` | `oklch(0.473 0.137 46.201)` | Ongoing / in-progress status text only |
 
-Tailwind exposes them as `bg-bg`, `text-ink`, `text-muted`, `text-accent`, `text-secondary`, `border-border-surface`, `border-border-subtle`.
+Tailwind exposes them as `bg-bg`, `text-ink`, `text-muted`, `text-accent`, `text-secondary`, `text-success`, `text-warning`, `border-border-surface`, `border-border-subtle`.
 
 Rules
 - Accent is an exception, never a fill for large areas. One accent element per viewport band.

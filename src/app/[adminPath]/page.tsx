@@ -9,6 +9,7 @@ import {
 } from "@/lib/admin/auth";
 import { getSortedCollections } from "@/data/links";
 import { CERTIFICATIONS_BY_ORDER } from "@/data/certifications";
+import { BUILD_EVENTS_BY_ORDER } from "@/data/build-in-public";
 import { PROJECTS_BY_ORDER } from "@/data/projects";
 import { TRAJECTORY_BY_ORDER } from "@/data/trajectory";
 import { getAllPosts } from "@/lib/blog";
@@ -78,6 +79,7 @@ ADMIN_SESSION_SECRET=<random 32+ chars>`}
       links={getSortedCollections()}
       posts={getAllPosts()}
       certifications={CERTIFICATIONS_BY_ORDER}
+      buildInPublic={BUILD_EVENTS_BY_ORDER}
     />
   );
 }

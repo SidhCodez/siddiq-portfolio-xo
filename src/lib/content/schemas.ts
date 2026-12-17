@@ -40,6 +40,22 @@ const optionalText = (max: number) =>
     z.string().trim().max(max).optional()
   );
 
+/** Read-more links may point off-site or at a page inside this site. */
+const siteOrHttpUrl = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .refine(
+    (value) => /^https?:\/\//i.test(value) || /^\/[\w\-./%#?=&]*$/.test(value),
+    "Use an http(s) URL or a site path such as /projects/skillbridge."
+  );
+
+const optionalSiteOrHttpUrl = z.preprocess(
+  (value) => (value === "" ? undefined : value),
+  siteOrHttpUrl.optional()
+);
+
 export const trajectoryItemSchema = z.object({
   id: idSchema,
   period: safeText(100),
@@ -130,11 +146,28 @@ export const blogPostInputSchema = z.object({
   coverImage: optionalHttpUrl,
 });
 
+export const buildEventSchema = z.object({
+  id: idSchema,
+  title: safeText(200),
+  description: safeText(2000),
+  category: safeText(100),
+  status: z.enum(["Completed", "Ongoing", "Upcoming"]),
+  year: z
+    .string()
+    .trim()
+    .regex(/^\d{4}$/, "year must be a four-digit year"),
+  quarter: z.enum(["Q1", "Q2", "Q3", "Q4"]),
+  linkUrl: optionalSiteOrHttpUrl,
+  linkLabel: optionalText(80),
+  order: orderNumber,
+});
+
 export const CONTENT_SCHEMAS = {
   trajectory: z.array(trajectoryItemSchema).max(500),
   projects: z.array(projectSchema).max(500),
   links: z.array(linkCollectionSchema).max(100),
   certifications: z.array(certificationSchema).max(500),
+  buildInPublic: z.array(buildEventSchema).max(500),
 } as const;
 
 export type ContentSection = keyof typeof CONTENT_SCHEMAS;
@@ -142,4 +175,5 @@ export type TrajectoryItemInput = z.infer<typeof trajectoryItemSchema>;
 export type ProjectInput = z.infer<typeof projectSchema>;
 export type LinkCollectionInput = z.infer<typeof linkCollectionSchema>;
 export type CertificationInput = z.infer<typeof certificationSchema>;
+export type BuildEventInput = z.infer<typeof buildEventSchema>;
 export type BlogPostInput = z.infer<typeof blogPostInputSchema>;

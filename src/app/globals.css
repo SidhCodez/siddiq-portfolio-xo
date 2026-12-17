@@ -16,6 +16,8 @@
   --border-surface: #2A241A;
   --border-strong: rgba(224, 162, 74, 0.4);
   --muted-foreground: rgba(244, 237, 223, 0.08);
+  --success: oklch(0.765 0.177 163.223);
+  --warning: oklch(0.828 0.189 84.429);
 
   --selection-bg: #E0A24A;
   --selection-text: #0B0A07;
@@ -36,6 +38,8 @@
   --border-surface: #E3D6C2;
   --border-strong: rgba(164, 94, 16, 0.4);
   --muted-foreground: rgba(28, 23, 16, 0.08);
+  --success: oklch(0.432 0.095 166.913);
+  --warning: oklch(0.473 0.137 46.201);
 
   --selection-bg: #A45E10;
   --selection-text: #FAF5EA;

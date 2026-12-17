@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "ABOUT", href: "/#about" },
   { label: "SKILLS", href: "/#skills" },
   { label: "BLOGS", href: "/blog" },
+  { label: "BUILD LOG", href: "/build-in-public" },
   { label: "LINKS", href: "/links" },
   { label: "CERTIFICATIONS", href: "/certifications" },
   { label: "CONTACT", href: "/#contact" },

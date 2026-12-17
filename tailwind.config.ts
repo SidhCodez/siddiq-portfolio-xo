@@ -18,6 +18,8 @@ const config: Config = {
         "accent-strong": "var(--accent-strong)",
         secondary: "var(--secondary)",
         muted: "var(--muted)",
+        success: "var(--success)",
+        warning: "var(--warning)",
 
         // Specific named hex codes for reference
         charcoal: "#0B0A07",

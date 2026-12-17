@@ -1,0 +1,84 @@
+[
+  {
+    "id": "skillbridge-hackathon",
+    "title": "SkillBridge — Hackathon MVP",
+    "description": "Built a verified-skill portfolio platform during a hackathon sprint — mentor-approved badges, recruiter search, and a live demo loop.",
+    "category": "Hackathon",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q1",
+    "linkUrl": "/projects/skillbridge",
+    "linkLabel": "Read the case study",
+    "order": 1
+  },
+  {
+    "id": "coldcase-hackathon",
+    "title": "ColdCase — Hackathon MVP",
+    "description": "Shipped an autonomous code-forensics pipeline where every AI claim is checked against a verbatim receipt from the repository's history.",
+    "category": "Hackathon",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q1",
+    "linkUrl": "/projects/coldcase",
+    "linkLabel": "Read the case study",
+    "order": 2
+  },
+  {
+    "id": "resumind-build",
+    "title": "ResumeMind — Client-side AI",
+    "description": "Built a fully client-side AI resume analyzer with Puter, pdfjs-dist, and a strict prompt-to-JSON contract.",
+    "category": "AI Build",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q2",
+    "linkUrl": "/projects/resumind",
+    "linkLabel": "Read the case study",
+    "order": 1
+  },
+  {
+    "id": "brain-dot-build",
+    "title": "Brain Dot — Zero-server capture",
+    "description": "Turned a Telegram message into a timestamped Obsidian note through a Cloudflare Worker and the GitHub API — no servers, no paid tier.",
+    "category": "AI Build",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q2",
+    "linkUrl": "/projects/brain-dev",
+    "linkLabel": "Read the case study",
+    "order": 2
+  },
+  {
+    "id": "alchemy-docs",
+    "title": "Alchemy Docs — Prompt framework",
+    "description": "Published a docs-as-code prompt framework with 20 categories, 4 phases, and 330+ prompt packs.",
+    "category": "Toolkit",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q3",
+    "linkUrl": "/projects/alchemy-docs",
+    "linkLabel": "Read the case study",
+    "order": 1
+  },
+  {
+    "id": "build-in-public-journal",
+    "title": "Build-in-public journal",
+    "description": "Publishing hackathon work, event notes, and the build log as it happens — one quarter at a time.",
+    "category": "Journal",
+    "status": "Ongoing",
+    "year": "2026",
+    "quarter": "Q3",
+    "linkUrl": "https://github.com/SidhCodez",
+    "linkLabel": "Follow the build",
+    "order": 2
+  },
+  {
+    "id": "next-hackathon",
+    "title": "Next hackathon build",
+    "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
+    "category": "Next up",
+    "status": "Upcoming",
+    "year": "2026",
+    "quarter": "Q4",
+    "order": 1
+  }
+]
