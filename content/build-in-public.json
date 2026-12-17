@@ -56,17 +56,5 @@
     "linkUrl": "/projects/coldcase",
     "linkLabel": "Read the case study",
     "order": 2
-  },
-  {
-    "id": "brain-dot-build",
-    "title": "Brain Dot — Zero-server capture",
-    "description": "Turned a Telegram message into a timestamped Obsidian note through a Cloudflare Worker and the GitHub API — no servers, no paid tier.",
-    "category": "AI Build",
-    "status": "Completed",
-    "year": "2026",
-    "quarter": "Q2",
-    "linkUrl": "/projects/brain-dev",
-    "linkLabel": "Read the case study",
-    "order": 2
   }
 ]
