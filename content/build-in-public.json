@@ -44,17 +44,5 @@
     "year": "2026",
     "quarter": "Q4",
     "order": 1
-  },
-  {
-    "id": "coldcase-hackathon",
-    "title": "ColdCase — Hackathon MVP",
-    "description": "Shipped an autonomous code-forensics pipeline where every AI claim is checked against a verbatim receipt from the repository's history.",
-    "category": "Hackathon",
-    "status": "Completed",
-    "year": "2026",
-    "quarter": "Q1",
-    "linkUrl": "/projects/coldcase",
-    "linkLabel": "Read the case study",
-    "order": 2
   }
 ]
