@@ -56,17 +56,5 @@
     "linkUrl": "/projects/brain-dev",
     "linkLabel": "Read the case study",
     "order": 2
-  },
-  {
-    "id": "build-in-public-journal",
-    "title": "Build-in-public journal",
-    "description": "Publishing hackathon work, event notes, and the build log as it happens — one quarter at a time.",
-    "category": "Journal",
-    "status": "Ongoing",
-    "year": "2026",
-    "quarter": "Q3",
-    "linkUrl": "https://github.com/SidhCodez",
-    "linkLabel": "Follow the build",
-    "order": 2
   }
 ]
