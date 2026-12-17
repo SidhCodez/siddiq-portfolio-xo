@@ -24,18 +24,6 @@
     "order": 1
   },
   {
-    "id": "alchemy-docs",
-    "title": "Alchemy Docs — Prompt framework",
-    "description": "Published a docs-as-code prompt framework with 20 categories, 4 phases, and 330+ prompt packs.",
-    "category": "Toolkit",
-    "status": "Completed",
-    "year": "2026",
-    "quarter": "Q3",
-    "linkUrl": "/projects/alchemy-docs",
-    "linkLabel": "Read the case study",
-    "order": 1
-  },
-  {
     "id": "next-hackathon",
     "title": "Next hackathon build",
     "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
