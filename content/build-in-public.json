@@ -1,14 +1,48 @@
 [
   {
-    "id": "skillbridge-hackathon",
-    "title": "SkillBridge — Hackathon MVP",
-    "description": "Built a verified-skill portfolio platform during a hackathon sprint — mentor-approved badges, recruiter search, and a live demo loop.",
+    "id": "hackerrak-orchrestate",
+    "title": "Hackerrank-Holiday-Edition",
+    "description": "The challenge was to build an AI agent that helps marketing agencies make smarter advertising budget allocation decisions.\nWorking with data from 30 client campaigns, the goal was to analyze ad performance, evaluate campaign objectives, identify high-performing advertisements, and recommend how the remaining budget should be distributed.",
     "category": "Hackathon",
     "status": "Completed",
     "year": "2026",
     "quarter": "Q1",
-    "linkUrl": "/projects/skillbridge",
+    "linkUrl": "https://lnkd.in/p/gtq2q6_J",
+    "linkLabel": "Read",
+    "order": 1
+  },
+  {
+    "id": "walking-club",
+    "title": "Curious-Walking-Club",
+    "description": "I attended the Screate Labs Curious Walking Club in Bengaluru with a friend Rohan Kumar , and honestly, it was a refreshing experience.\nNo formal introductions, no pitching, no awkward networking sessions. Just a bunch of curious people walking, talking, and sharing ideas.",
+    "category": "Meet-Up",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q2",
+    "linkUrl": "https://lnkd.in/p/gjRVTjCV",
+    "linkLabel": "Read",
+    "order": 1
+  },
+  {
+    "id": "alchemy-docs",
+    "title": "Alchemy Docs — Prompt framework",
+    "description": "Published a docs-as-code prompt framework with 20 categories, 4 phases, and 330+ prompt packs.",
+    "category": "Toolkit",
+    "status": "Completed",
+    "year": "2026",
+    "quarter": "Q3",
+    "linkUrl": "/projects/alchemy-docs",
     "linkLabel": "Read the case study",
+    "order": 1
+  },
+  {
+    "id": "next-hackathon",
+    "title": "Next hackathon build",
+    "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
+    "category": "Next up",
+    "status": "Upcoming",
+    "year": "2026",
+    "quarter": "Q4",
     "order": 1
   },
   {
@@ -24,18 +58,6 @@
     "order": 2
   },
   {
-    "id": "resumind-build",
-    "title": "ResumeMind — Client-side AI",
-    "description": "Built a fully client-side AI resume analyzer with Puter, pdfjs-dist, and a strict prompt-to-JSON contract.",
-    "category": "AI Build",
-    "status": "Completed",
-    "year": "2026",
-    "quarter": "Q2",
-    "linkUrl": "/projects/resumind",
-    "linkLabel": "Read the case study",
-    "order": 1
-  },
-  {
     "id": "brain-dot-build",
     "title": "Brain Dot — Zero-server capture",
     "description": "Turned a Telegram message into a timestamped Obsidian note through a Cloudflare Worker and the GitHub API — no servers, no paid tier.",
@@ -48,18 +70,6 @@
     "order": 2
   },
   {
-    "id": "alchemy-docs",
-    "title": "Alchemy Docs — Prompt framework",
-    "description": "Published a docs-as-code prompt framework with 20 categories, 4 phases, and 330+ prompt packs.",
-    "category": "Toolkit",
-    "status": "Completed",
-    "year": "2026",
-    "quarter": "Q3",
-    "linkUrl": "/projects/alchemy-docs",
-    "linkLabel": "Read the case study",
-    "order": 1
-  },
-  {
     "id": "build-in-public-journal",
     "title": "Build-in-public journal",
     "description": "Publishing hackathon work, event notes, and the build log as it happens — one quarter at a time.",
@@ -70,15 +80,5 @@
     "linkUrl": "https://github.com/SidhCodez",
     "linkLabel": "Follow the build",
     "order": 2
-  },
-  {
-    "id": "next-hackathon",
-    "title": "Next hackathon build",
-    "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
-    "category": "Next up",
-    "status": "Upcoming",
-    "year": "2026",
-    "quarter": "Q4",
-    "order": 1
   }
 ]
