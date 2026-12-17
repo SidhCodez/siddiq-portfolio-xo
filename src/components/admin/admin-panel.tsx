@@ -14,7 +14,7 @@ import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
-import type { BuildEvent } from "@/data/build-in-public";
+import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
 import type { BlogPost } from "@/lib/blog";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
@@ -32,7 +32,7 @@ interface AdminPanelProps {
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
 
-type FieldType = "text" | "textarea" | "number" | "checkbox" | "list" | "select";
+type FieldType = "text" | "textarea" | "number" | "checkbox" | "list" | "select" | "date";
 
 interface FieldDef {
   key: string;
@@ -131,15 +131,13 @@ const CERTIFICATION_FIELDS: FieldDef[] = [
 ];
 
 const BUILD_STATUSES = ["Completed", "Ongoing", "Upcoming"] as const;
-const BUILD_QUARTERS = ["Q1", "Q2", "Q3", "Q4"] as const;
 
 const BUILD_EVENT_FIELDS: FieldDef[] = [
   { key: "title", label: "Event title" },
   { key: "id", label: "ID (lowercase, hyphens)" },
   { key: "category", label: "Category" },
   { key: "status", label: "Status", type: "select", options: BUILD_STATUSES },
-  { key: "year", label: "Year (YYYY)" },
-  { key: "quarter", label: "Quarter", type: "select", options: BUILD_QUARTERS },
+  { key: "date", label: "Date (shown as DD-MM-YYYY)", type: "date" },
   { key: "order", label: "Order", type: "number" },
   { key: "linkLabel", label: "Read-more label (optional)" },
   {
@@ -248,7 +246,13 @@ function FieldGrid<T extends object>({
             ) : (
               <input
                 id={id}
-                type={field.type === "number" ? "number" : "text"}
+                type={
+                  field.type === "number"
+                    ? "number"
+                    : field.type === "date"
+                      ? "date"
+                      : "text"
+                }
                 readOnly={field.readOnly}
                 value={
                   field.type === "number"
@@ -266,7 +270,7 @@ function FieldGrid<T extends object>({
                       : event.target.value
                   )
                 }
-                className={INPUT_CLASS}
+                className={`${INPUT_CLASS} [color-scheme:dark]`}
               />
             )}
           </div>
@@ -1013,8 +1017,7 @@ function newBuildEvent(order: number): BuildEvent {
     description: "",
     category: "",
     status: "Upcoming",
-    year: String(new Date().getFullYear()),
-    quarter: "Q1",
+    date: today(),
     linkUrl: "",
     linkLabel: "",
     order,
@@ -1055,7 +1058,7 @@ function BuildInPublicTab({
       description="Hackathons, events, and build notes shown on /build-in-public."
       entries={items.map((item) => ({
         title: item.title || "Untitled event",
-        meta: `${item.year} ${item.quarter} · ${item.status}`,
+        meta: `${formatBuildEventDate(item.date)} · ${item.status}`,
       }))}
       selectedIndex={selectedIndex}
       onSelect={setSelectedIndex}
@@ -1065,7 +1068,7 @@ function BuildInPublicTab({
       {selectedItem ? (
         <EntryCard
           title={selectedItem.title || "Untitled event"}
-          meta={`${selectedItem.year} ${selectedItem.quarter} · ${selectedItem.status}`}
+          meta={`${formatBuildEventDate(selectedItem.date)} · ${selectedItem.status}`}
           busy={busy}
           onSave={() => void publish("buildInPublic", items)}
           onDelete={() => remove(selectedIndex)}
@@ -1077,9 +1080,10 @@ function BuildInPublicTab({
           />
 
           <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
-            The read-more link accepts an external URL or an internal path such
-            as <code>/projects/skillbridge</code>. Leave it empty to hide the
-            link on that step.
+            Dates are entered as a calendar date and shown on the timeline as
+            DD-MM-YYYY. The read-more link accepts an external URL or an
+            internal path such as <code>/projects/skillbridge</code>. Leave it
+            empty to hide the link on that step.
           </p>
         </EntryCard>
       ) : (

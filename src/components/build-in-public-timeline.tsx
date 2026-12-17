@@ -2,7 +2,11 @@ import {
   ProcessStepper,
   type ProcessStep,
 } from "@/components/ui/process-stepper-line-art";
-import type { BuildEvent, BuildEventStatus } from "@/data/build-in-public";
+import {
+  formatBuildEventDate,
+  type BuildEvent,
+  type BuildEventStatus,
+} from "@/data/build-in-public";
 
 const STATUS_LABEL: Record<BuildEventStatus, string> = {
   Completed: "Completed",
@@ -14,7 +18,11 @@ function toProcessStep(event: BuildEvent): ProcessStep {
   return {
     title: event.title,
     description: event.description,
-    meta: [event.category, `${event.year} ${event.quarter}`, STATUS_LABEL[event.status]]
+    meta: [
+      event.category,
+      formatBuildEventDate(event.date),
+      STATUS_LABEL[event.status],
+    ]
       .filter(Boolean)
       .join(" · "),
     linkUrl: event.linkUrl,
@@ -47,6 +55,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
       <ProcessStepper
         heading="Build in public"
         headingMuted="from the first hackathon to what's next"
+        eyebrow="Build log"
         steps={events.map(toProcessStep)}
         ariaLabel="Build in public journey"
         stepLength={60}

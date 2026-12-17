@@ -6,7 +6,7 @@ import {
 } from "@/data/build-in-public";
 
 const eventCount = getBuildEventCount();
-const description = `A quarter-by-quarter build log of ${eventCount} hackathons, events, and shipped projects — what was built, what was learned, and where it went next.`;
+const description = `A dated build log of ${eventCount} hackathons, events, and shipped projects — what was built, what was learned, and where it went next.`;
 
 export const metadata: Metadata = {
   title: "Build in Public",

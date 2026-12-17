@@ -17,7 +17,7 @@ import { ArrowUpRight } from "lucide-react";
 export type ProcessStep = {
   title: string;
   description: string;
-  /** Short mono line shown under the description, e.g. "2026 · Q1 · Completed". */
+  /** Short mono line shown under the description, e.g. "Hackathon · 14-12-2026 · Completed". */
   meta?: string;
   /** Optional read-more link: an http(s) URL or a site path such as /projects/skillbridge. */
   linkUrl?: string;
@@ -30,6 +30,8 @@ export type ProcessStepperProps = {
   heading?: string;
   /** Muted second part of the heading. */
   headingMuted?: string;
+  /** Short uppercase label above the heading. */
+  eyebrow?: string;
   /** Steps. The five line drawings repeat by position for longer lists. */
   steps?: ProcessStep[];
   /** Scroll length of each step, in svh. The section is 100svh + (steps - 1) * stepLength tall. */
@@ -79,6 +81,7 @@ const Y = 26; // track centre line
 const FLIP_MS = 760;
 const SVGNS = "http://www.w3.org/2000/svg";
 const TICK_CLS = "stroke-muted/40 [&.is-past]:stroke-ink/70";
+const pad = (v: number) => String(v).padStart(2, "0");
 const clamp = (t: number, a = 0, b = 1) => Math.min(b, Math.max(a, t));
 const ease3 = (t: number) => t * t * (3 - 2 * t);
 const CLS: Record<Kind, string> = {
@@ -126,6 +129,25 @@ const CSS = `
 .ps-old.is-out{animation:ps-out .24s var(--ps-ease) both}
 @keyframes ps-out{from{opacity:1}to{opacity:0}}
 .ps-root.is-compact .ps-name{display:none}
+.ps-artwrap{opacity:0;transition:opacity .16s var(--ps-ease)}
+.ps-artwrap[data-on=true]{opacity:1;transition:opacity .3s var(--ps-ease) 60ms}
+.ps-panel-index{position:absolute;right:8px;top:0;z-index:10;font-family:var(--font-cabinet),"Cabinet Grotesk",ui-sans-serif,sans-serif;font-size:clamp(60px,6.4vw,104px);font-weight:500;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--border-strong);user-select:none;pointer-events:none}
+.ps-panel-art{height:clamp(124px,20svh,240px)}
+@media (min-width:768px){.ps-panel-art{height:auto;aspect-ratio:616 / 486;max-height:46svh}}
+@media (min-width:768px){.ps-root.is-compact .ps-track{margin-top:64px}}
+@media (max-width:767px){.ps-root .ps-tip{display:none}}
+@media (max-width:767px) and (max-height:780px){
+  .ps-panel-art{height:17svh;min-height:112px}
+  .ps-panel-art>div{padding:18px 10px 4px}
+  .ps-panel-index{font-size:46px;right:6px}
+  .ps-heading{font-size:23px}
+  .ps-panel{margin-top:10px}
+  .ps-copy{padding:12px 14px 10px}
+  .ps-heading{margin-top:8px}
+  .ps-title{margin-top:10px}
+  .ps-desc{margin-top:8px;line-height:1.45}
+  .ps-meta-row{margin-top:12px;padding-top:10px}
+}
 .ps-tip.is-swap{animation:ps-tip-in .16s var(--ps-ease) backwards}
 @keyframes ps-tip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .ps-bdot{opacity:0;transform:scale(.5);transition:opacity .16s var(--ps-ease),transform .32s var(--ps-ease)}
@@ -150,11 +172,14 @@ function Words({ text }: { text: string }) {
 
 function ReadMoreLink({ href, label }: { href: string; label?: string }) {
   const className =
-    "inline-flex min-h-9 items-center gap-1.5 border-b border-accent/50 pb-0.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent transition-colors hover:border-accent-strong hover:text-accent-strong";
+    "group inline-flex min-h-9 items-center gap-2 border-b border-accent/50 pb-0.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent transition-colors hover:border-accent-strong hover:text-accent-strong md:text-[11px]";
   const content = (
     <>
       <span>{label ?? "Read more"}</span>
-      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+      <ArrowUpRight
+        className="size-3.5 shrink-0 transition-transform duration-300 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
     </>
   );
 
@@ -215,6 +240,7 @@ function scrollParent(el: HTMLElement): HTMLElement | Window {
 export function ProcessStepper({
   heading = "5 steps",
   headingMuted = "from the first call to launch",
+  eyebrow = "Process",
   steps = PROCESS_STEPS,
   stepLength = 60,
   drawSpeed = 1,
@@ -480,16 +506,33 @@ export function ProcessStepper({
       }
     >
       <style>{FONTS + CSS}</style>
-      <div className="sticky top-0 grid h-[100svh] content-center overflow-x-clip px-4 pb-3 pt-20 sm:px-5 md:pb-5 md:pt-28">
-        <div className="mx-auto grid w-full max-w-[1080px] grid-cols-[minmax(0,1fr)] justify-items-center">
-          <h2 className="max-w-[30em] text-center text-[clamp(24px,4.5vw+8px,40px)] font-normal leading-[1.15] tracking-[-0.015em]">
-            <span className="text-ink">{heading}</span>{" "}
-            <span className="text-muted">{headingMuted}</span>
-          </h2>
+      <div className="sticky top-0 grid h-[100svh] content-center overflow-x-clip px-4 pb-3 pt-20 sm:px-6 md:pb-5 md:pt-24 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1180px] grid-cols-[minmax(0,1fr)]">
+          <header className="flex w-full flex-col items-start">
+            <div className="flex w-full items-center justify-between gap-4">
+              <span className="flex items-center gap-2.5 font-inter text-[10px] font-bold uppercase leading-none tracking-eyebrow text-accent md:gap-3 md:text-[11px]">
+                <span aria-hidden="true" className="h-px w-5 bg-accent md:w-7" />
+                {eyebrow}
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-[10px] uppercase leading-none tracking-eyebrow text-muted md:text-[11px]"
+                style={{ fontFamily: MONO }}
+              >
+                <span className="text-accent">{pad(active + 1)}</span>
+                <span className="mx-1.5 opacity-50">/</span>
+                <span>{pad(n)}</span>
+              </span>
+            </div>
+            <h2 className="ps-heading mt-3 font-fraunces text-[clamp(27px,4.4vw,56px)] font-medium leading-[1.03] tracking-[-0.035em] text-balance md:mt-5 md:leading-[0.98]">
+              <span className="block text-ink">{heading}</span>{" "}
+              <span className="block text-muted">{headingMuted}</span>
+            </h2>
+          </header>
 
           <div
             ref={trackRef}
-            className="relative mt-7 h-[52px] w-full max-w-[880px] rounded-[28px] bg-surface ring-1 ring-inset ring-border-subtle [.is-compact_&]:mt-[64px] md:mt-10 md:[.is-compact_&]:mt-[88px]"
+            className="ps-track relative mt-6 h-[52px] w-full rounded-[28px] bg-surface ring-1 ring-inset ring-border-surface md:mt-8"
           >
             <svg width="0" height="0" className="absolute" aria-hidden="true">
               <filter id={`${uid}-goo`} x="-5%" y="-60%" width="110%" height="220%" colorInterpolationFilters="sRGB">
@@ -584,56 +627,79 @@ export function ProcessStepper({
             </span>
           </div>
 
-          <div aria-live="polite" className="mt-3 grid w-full rounded-[28px] bg-surface p-2 ring-1 ring-inset ring-border-subtle md:mt-4 md:p-3">
+          <div aria-live="polite" className="ps-panel mt-3 grid w-full overflow-hidden rounded-[3px] border border-border-surface bg-surface md:mt-4">
             {list.map((s, i) => {
               const on = i === active;
+              const index = pad(i + 1);
               return (
                 <article
                   key={i}
                   aria-hidden={!on}
                   inert={!on}
-                  className={`[grid-area:1/1] grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-3 ${on ? "" : "pointer-events-none"}`}
+                  className={`[grid-area:1/1] grid grid-cols-1 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${
+                    on ? "" : "pointer-events-none"
+                  }`}
                 >
                   <div
-                    className="ps-text order-2 grid grid-rows-[auto_1fr_auto_auto_auto] justify-items-start gap-2 p-4 md:order-none md:gap-3 md:p-6"
+                    className="ps-panel-art ps-artwrap relative order-1 w-full overflow-hidden border-b border-border-subtle bg-bg/40 text-ink/80 md:order-2 md:border-b-0 md:border-l"
                     data-on={on}
+                    style={{
+                      transform: on ? "none" : "scale(.985)",
+                      transition: on ? `transform .6s ${EASE} 60ms` : `transform .2s ${EASE}`,
+                    }}
                   >
+                    <span aria-hidden="true" className="ps-panel-index">
+                      {index}
+                    </span>
                     <span
-                      className="grid size-7 place-items-center rounded-full bg-bg text-[11px] tracking-[.02em] text-ink shadow-[0_1px_2px_rgb(20_22_40/.05),0_10px_28px_-10px_rgb(20_22_40/.16)] md:size-8 md:text-[12px]"
+                      aria-hidden="true"
+                      className="absolute left-4 top-3 z-10 text-[9px] uppercase leading-none tracking-eyebrow text-muted md:left-5 md:top-4"
                       style={{ fontFamily: MONO }}
                     >
-                      {i + 1}
+                      Fig. {index}
                     </span>
-                    <h3 className="row-start-3 text-[18px] font-medium leading-[1.25] tracking-[-0.015em] text-ink md:text-[20px]">
+                    <div className="absolute inset-0 flex items-center justify-center p-5 pb-3 pt-7 md:p-9 md:pt-10">
+                      <div className="relative aspect-[616/486] max-h-full w-full max-w-[540px]">
+                        <StepArt
+                          art={ART[i % ART.length]}
+                          state={on ? "on" : leaving === i ? "out" : "off"}
+                          uid={`${uid}-${i}`}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className="ps-copy ps-text order-2 flex flex-col items-start justify-center p-5 sm:p-8 md:order-1 md:p-9 lg:p-11"
+                    data-on={on}
+                  >
+                    <div className="flex w-full items-center gap-3">
+                      <span
+                        className="text-[10px] font-medium uppercase leading-none tracking-eyebrow text-accent md:text-[11px]"
+                        style={{ fontFamily: MONO }}
+                      >
+                        Step {index}
+                      </span>
+                      <span aria-hidden="true" className="h-px flex-1 bg-border-subtle" />
+                    </div>
+                    <h3 className="ps-title mt-4 font-fraunces text-[clamp(23px,2.5vw,36px)] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:mt-5">
                       <Words text={s.title} />
                     </h3>
-                    <p className="row-start-4 max-w-[34ch] text-pretty text-[13px] leading-[1.45] text-ink/80 md:text-[14px] md:leading-[1.5]">
+                    <p className="ps-desc mt-3 max-w-[46ch] text-pretty font-inter text-[13.5px] leading-[1.6] text-muted md:mt-4 md:text-[15.5px] md:leading-[1.65]">
                       {s.description}
                     </p>
                     {(s.meta || s.linkUrl) && (
-                      <div className="row-start-5 mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 md:mt-1 md:gap-y-2">
+                      <div className="ps-meta-row mt-6 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-t border-border-subtle pt-4 md:mt-8 md:pt-5">
                         {s.meta ? (
-                          <span className="font-mono text-[9px] uppercase tracking-eyebrow text-muted md:text-[10px]">{s.meta}</span>
+                          <span
+                            className="text-[9.5px] uppercase leading-[1.5] tracking-eyebrow text-muted md:text-[10.5px]"
+                            style={{ fontFamily: MONO }}
+                          >
+                            {s.meta}
+                          </span>
                         ) : null}
                         {s.linkUrl ? <ReadMoreLink href={s.linkUrl} label={s.linkLabel} /> : null}
                       </div>
                     )}
-                  </div>
-                  <div
-                    className={`relative max-h-[22svh] w-full justify-self-end overflow-hidden rounded-2xl text-ink/80 md:max-h-[54svh] ${
-                      on ? "bg-ink/[0.05]" : ""
-                    }`}
-                    style={{
-                      aspectRatio: "616 / 486",
-                      transform: on ? "none" : "scale(.98)",
-                      transition: on ? `transform .6s ${EASE} 60ms` : `transform .2s ${EASE}`,
-                    }}
-                  >
-                    <StepArt
-                      art={ART[i % ART.length]}
-                      state={on ? "on" : leaving === i ? "out" : "off"}
-                      uid={`${uid}-${i}`}
-                    />
                   </div>
                 </article>
               );

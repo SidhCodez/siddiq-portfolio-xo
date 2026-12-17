@@ -146,17 +146,25 @@ export const blogPostInputSchema = z.object({
   coverImage: optionalHttpUrl,
 });
 
+const calendarDate = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD")
+  .refine((value) => {
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return (
+      !Number.isNaN(parsed.getTime()) &&
+      parsed.toISOString().slice(0, 10) === value
+    );
+  }, "date must be a real calendar date");
+
 export const buildEventSchema = z.object({
   id: idSchema,
   title: safeText(200),
   description: safeText(2000),
   category: safeText(100),
   status: z.enum(["Completed", "Ongoing", "Upcoming"]),
-  year: z
-    .string()
-    .trim()
-    .regex(/^\d{4}$/, "year must be a four-digit year"),
-  quarter: z.enum(["Q1", "Q2", "Q3", "Q4"]),
+  date: calendarDate,
   linkUrl: optionalSiteOrHttpUrl,
   linkLabel: optionalText(80),
   order: orderNumber,
