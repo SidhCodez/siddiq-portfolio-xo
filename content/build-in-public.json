@@ -34,15 +34,5 @@
     "linkUrl": "/projects/alchemy-docs",
     "linkLabel": "Read the case study",
     "order": 1
-  },
-  {
-    "id": "next-hackathon",
-    "title": "Next hackathon build",
-    "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
-    "category": "Next up",
-    "status": "Upcoming",
-    "year": "2026",
-    "quarter": "Q4",
-    "order": 1
   }
 ]
