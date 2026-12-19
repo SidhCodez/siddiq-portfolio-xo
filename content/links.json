@@ -748,6 +748,14 @@
         "description": "An agentic skills framework & software development methodology that works.",
         "keyword": "repository",
         "order": 21
+      },
+      {
+        "id": "link-1797692255351-608",
+        "url": "https://github.com/vercel-labs/skills.git",
+        "title": "Skills for Skills",
+        "description": "Skill for Finding A skill",
+        "keyword": "repository",
+        "order": 22
       }
     ]
   },
