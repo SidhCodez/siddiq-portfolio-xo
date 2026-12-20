@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BuildInPublicTimeline } from "@/components/build-in-public-timeline";
 import {
-  BUILD_EVENTS_CHRONOLOGICAL,
+  BUILD_EVENTS_BY_ORDER,
   getBuildEventCount,
 } from "@/data/build-in-public";
 
@@ -32,7 +32,7 @@ export default function BuildInPublicPage() {
       <h1 className="sr-only">
         Build in Public — hackathons, events, and the work between them
       </h1>
-      <BuildInPublicTimeline events={BUILD_EVENTS_CHRONOLOGICAL} />
+      <BuildInPublicTimeline events={BUILD_EVENTS_BY_ORDER} />
     </>
   );
 }

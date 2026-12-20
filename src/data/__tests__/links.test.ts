@@ -7,9 +7,14 @@ import {
 } from "@/data/links";
 
 describe("links content layer", () => {
-  it("sorts collections newest first", () => {
-    const dates = getSortedCollections().map((collection) => collection.createdAt);
-    expect(dates).toEqual([...dates].sort().reverse());
+  it("sorts collections and links by their explicit order", () => {
+    const collections = getSortedCollections();
+    const order = collections.map((collection) => collection.order);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    for (const collection of collections) {
+      const linkOrder = collection.links.map((link) => link.order);
+      expect(linkOrder).toEqual([...linkOrder].sort((a, b) => a - b));
+    }
     expect(getLinkCount()).toBe(
       LINK_COLLECTIONS.reduce(
         (total, collection) => total + collection.links.length,

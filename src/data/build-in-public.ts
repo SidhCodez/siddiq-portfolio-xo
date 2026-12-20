@@ -1,19 +1,19 @@
 import buildEventsData from "../../content/build-in-public.json";
 
-export type BuildEventStatus = "Completed" | "Ongoing" | "Upcoming";
-
 export interface BuildEvent {
   id: string;
   title: string;
   description: string;
   category: string;
-  status: BuildEventStatus;
+  /** Short event tags such as "AI", "Hackathon" or the host city. */
+  tags: string[];
   /** ISO calendar date, e.g. "2026-12-14". Shown on the site as DD-MM-YYYY. */
   date: string;
   /** Optional http(s) URL or site path opened by the card's read-more link. */
   linkUrl?: string;
   /** Optional label for the read-more link; defaults to "Read more". */
   linkLabel?: string;
+  /** Display order set in Content Studio (drag to reorder). */
   order: number;
 }
 
@@ -23,12 +23,12 @@ export function formatBuildEventDate(date: string): string {
   return match ? `${match[3]}-${match[2]}-${match[1]}` : date;
 }
 
-/** Oldest date first; explicit order breaks ties on the same date. */
-export function getBuildEventsChronological(
+/** Explicit order first; dates break ties. Drag reordering in admin updates `order`. */
+export function getBuildEventsOrdered(
   events: BuildEvent[] = BUILD_EVENTS
 ): BuildEvent[] {
   return [...events].sort(
-    (a, b) => a.date.localeCompare(b.date) || a.order - b.order
+    (a, b) => a.order - b.order || a.date.localeCompare(b.date)
   );
 }
 
@@ -38,12 +38,8 @@ export function getBuildEventsChronological(
  */
 export const BUILD_EVENTS: BuildEvent[] = buildEventsData as BuildEvent[];
 
-/** Chronological order used by the admin editor. */
-export const BUILD_EVENTS_BY_ORDER = getBuildEventsChronological(BUILD_EVENTS);
-
-/** Oldest first: the order the scroll-driven build journey tells the story in. */
-export const BUILD_EVENTS_CHRONOLOGICAL: BuildEvent[] =
-  getBuildEventsChronological();
+/** Order used on /build-in-public and in Content Studio. */
+export const BUILD_EVENTS_BY_ORDER: BuildEvent[] = getBuildEventsOrdered(BUILD_EVENTS);
 
 export function getBuildEventCount(events: BuildEvent[] = BUILD_EVENTS): number {
   return events.length;

@@ -116,7 +116,7 @@ export function LinksDirectory() {
               {String(collections.length).padStart(2, "0")} collections ·{" "}
               {String(totalLinks).padStart(2, "0")} links
             </span>
-            <span className="hidden sm:block">Newest first</span>
+            <span className="hidden sm:block">Curated order</span>
           </div>
 
           {collections.length === 0 ? (

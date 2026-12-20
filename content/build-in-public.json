@@ -1,55 +1,73 @@
 [
   {
-    "id": "hackerrak-orchrestate",
-    "title": "Hackerrank-Holiday-Edition",
-    "description": "The challenge was to build an AI agent that helps marketing agencies make smarter advertising budget allocation decisions.\nWorking with data from 30 client campaigns, the goal was to analyze ad performance, evaluate campaign objectives, identify high-performing advertisements, and recommend how the remaining budget should be distributed.",
-    "category": "Hackathon",
-    "status": "Completed",
-    "linkUrl": "https://lnkd.in/p/gtq2q6_J",
-    "linkLabel": "Read",
-    "order": 1,
-    "date": "2026-12-14"
+    "id": "brain-dot-build",
+    "title": "Brain Dot — Zero-server capture",
+    "description": "Turned a Telegram message into a timestamped Obsidian note through a Cloudflare Worker and the GitHub API — no servers, no paid tier.",
+    "category": "AI Build",
+    "tags": [
+      "AI",
+      "Obsidian",
+      "Cloudflare Workers"
+    ],
+    "date": "2026-09-23",
+    "linkUrl": "/projects/brain-dev",
+    "linkLabel": "Read the case study",
+    "order": 1
+  },
+  {
+    "id": "build-in-public-journal",
+    "title": "Build-in-public journal",
+    "description": "Publishing hackathon work, event notes, and the build log as it happens — one entry at a time.",
+    "category": "Journal",
+    "tags": [
+      "Journal",
+      "GitHub"
+    ],
+    "date": "2026-10-01",
+    "linkUrl": "https://github.com/SidhCodez",
+    "linkLabel": "Follow the build",
+    "order": 2
   },
   {
     "id": "walking-club",
     "title": "Curious-Walking-Club",
     "description": "I attended the Screate Labs Curious Walking Club in Bengaluru with a friend Rohan Kumar , and honestly, it was a refreshing experience.\nNo formal introductions, no pitching, no awkward networking sessions. Just a bunch of curious people walking, talking, and sharing ideas.",
     "category": "Meet-Up",
-    "status": "Completed",
+    "tags": [
+      "Meet-up",
+      "Bengaluru",
+      "Community"
+    ],
+    "date": "2026-11-27",
     "linkUrl": "https://lnkd.in/p/gjRVTjCV",
     "linkLabel": "Read",
-    "order": 1,
-    "date": "2026-11-27"
+    "order": 3
+  },
+  {
+    "id": "hackerrak-orchrestate",
+    "title": "Hackerrank-Holiday-Edition",
+    "description": "The challenge was to build an AI agent that helps marketing agencies make smarter advertising budget allocation decisions.\nWorking with data from 30 client campaigns, the goal was to analyze ad performance, evaluate campaign objectives, identify high-performing advertisements, and recommend how the remaining budget should be distributed.",
+    "category": "Hackathon",
+    "tags": [
+      "Hackathon",
+      "AI",
+      "Marketing"
+    ],
+    "date": "2026-12-14",
+    "linkUrl": "https://lnkd.in/p/gtq2q6_J",
+    "linkLabel": "Read",
+    "order": 4
   },
   {
     "id": "next-hackathon",
     "title": "Next hackathon build",
     "description": "Planning the next event. The write-up, stack notes, and links will land here when it ships.",
     "category": "Next up",
-    "status": "Upcoming",
-    "order": 1,
-    "date": "2026-12-31"
-  },
-  {
-    "id": "brain-dot-build",
-    "title": "Brain Dot — Zero-server capture",
-    "description": "Turned a Telegram message into a timestamped Obsidian note through a Cloudflare Worker and the GitHub API — no servers, no paid tier.",
-    "category": "AI Build",
-    "status": "Completed",
-    "linkUrl": "/projects/brain-dev",
-    "linkLabel": "Read the case study",
-    "order": 2,
-    "date": "2026-09-23"
-  },
-  {
-    "id": "build-in-public-journal",
-    "title": "Build-in-public journal",
-    "description": "Publishing hackathon work, event notes, and the build log as it happens — one quarter at a time.",
-    "category": "Journal",
-    "status": "Ongoing",
-    "linkUrl": "https://github.com/SidhCodez",
-    "linkLabel": "Follow the build",
-    "order": 2,
-    "date": "2026-10-01"
+    "tags": [
+      "Hackathon",
+      "Planning"
+    ],
+    "date": "2026-12-31",
+    "order": 5
   }
 ]

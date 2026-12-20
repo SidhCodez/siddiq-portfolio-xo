@@ -3,7 +3,7 @@
     "id": "collection-1796832318214",
     "title": "Open-Source-projects",
     "description": "Collection of crazy Open Source Stuffs over the internet that actually feels illegal to know",
-    "order": 9,
+    "order": 1,
     "createdAt": "2026-12-09",
     "links": [
       {
@@ -92,7 +92,7 @@
     "id": "collection-1796751952215",
     "title": "Communities/Jobs",
     "description": "The Collection of some IT Industry Community where you can join",
-    "order": 8,
+    "order": 2,
     "createdAt": "2026-12-08",
     "links": [
       {
@@ -261,7 +261,7 @@
     "id": "collection-1796453683067",
     "title": "UI/UX-Design",
     "description": "Collection of AI Slop Breakout for your designs",
-    "order": 7,
+    "order": 3,
     "createdAt": "2026-12-05",
     "links": [
       {
@@ -446,7 +446,7 @@
     "id": "collection-1796304474390",
     "title": "Guides /Resources",
     "description": "Some open to have guides that contain prompts , roadmap & tips.",
-    "order": 1,
+    "order": 4,
     "createdAt": "2026-12-03",
     "links": [
       {
@@ -479,7 +479,7 @@
     "id": "collection-1796299198046",
     "title": "Security and SEO",
     "description": "Securtiy based audit or privacy collection for the web",
-    "order": 4,
+    "order": 5,
     "createdAt": "2026-12-03",
     "links": [
       {
@@ -553,7 +553,7 @@
     "id": "collection-1796112250998",
     "title": "Operating Systems",
     "description": "Best Resources for OS",
-    "order": 3,
+    "order": 7,
     "createdAt": "2026-12-01",
     "links": [
       {
@@ -578,7 +578,7 @@
     "id": "collection-1795975955967",
     "title": "Skills/Plugins",
     "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
-    "order": 2,
+    "order": 8,
     "createdAt": "2026-11-29",
     "links": [
       {
@@ -763,7 +763,7 @@
     "id": "collection-1795864173910",
     "title": "Cloud & DevOps",
     "description": "All the curated links to the cloud based services and much more towards cloud community including DevOps",
-    "order": 1,
+    "order": 9,
     "createdAt": "2026-11-28",
     "links": [
       {

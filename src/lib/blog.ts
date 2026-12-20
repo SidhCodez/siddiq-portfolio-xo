@@ -22,6 +22,7 @@ const frontmatterSchema = z.object({
     (value) => (value === "" ? undefined : value),
     z.url().refine((value) => /^https?:\/\//i.test(value), "coverImage must be http(s)").optional()
   ),
+  order: z.number().int().min(0).optional(),
 });
 
 export interface BlogPostMeta {
@@ -37,6 +38,8 @@ export interface BlogPostMeta {
   excerpt: string;
   tags: string[];
   coverImage?: string;
+  /** Curated display order set in Content Studio (drag to reorder). */
+  order?: number;
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -88,15 +91,19 @@ export function getAllPosts(): BlogPost[] {
     .readdirSync(BLOG_DIR)
     .filter((file) => /\.mdx?$/.test(file))
     .map(readPostFile)
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      const orderA = a.order ?? Number.MAX_SAFE_INTEGER;
+      const orderB = b.order ?? Number.MAX_SAFE_INTEGER;
+      return (
+        orderA - orderB ||
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-    );
+      );
+    });
 }
 
 export function getAllPostMeta(): BlogPostMeta[] {
   return getAllPosts().map(
-    ({ slug, title, subtitle, publishedAt, displayDate, readTime, category, excerpt, tags, coverImage }) => ({
+    ({ slug, title, subtitle, publishedAt, displayDate, readTime, category, excerpt, tags, coverImage, order }) => ({
       slug,
       title,
       subtitle,
@@ -107,6 +114,7 @@ export function getAllPostMeta(): BlogPostMeta[] {
       excerpt,
       tags,
       coverImage,
+      order,
     })
   );
 }

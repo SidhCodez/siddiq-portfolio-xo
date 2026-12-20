@@ -8,7 +8,7 @@ import {
   isSameOrigin,
 } from "@/lib/admin/auth";
 import { blogPostInputSchema } from "@/lib/content/schemas";
-import { contentFileExists, deleteContentFile, writeContentFile } from "@/lib/content/store";
+import { contentFileExists, deleteContentFile, readContentFile, writeContentFile } from "@/lib/content/store";
 
 export const runtime = "nodejs";
 
@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     post?: unknown;
     slug?: unknown;
     originalSlug?: unknown;
+    slugs?: unknown;
   } | null;
 
   try {
@@ -55,6 +56,48 @@ export async function POST(request: NextRequest) {
         `content/blog/${body.slug}.mdx`,
         `content(blog): delete ${body.slug}`
       );
+      revalidatePath("/blog");
+      revalidatePath("/blog/[slug]", "page");
+      revalidatePath("/sitemap.xml");
+      return NextResponse.json({ ok: true });
+    }
+
+    if (body?.action === "reorder") {
+      const slugs = body.slugs;
+      if (
+        !Array.isArray(slugs) ||
+        slugs.length === 0 ||
+        slugs.length > 500 ||
+        !slugs.every((slug): slug is string => typeof slug === "string" && SLUG_PATTERN.test(slug))
+      ) {
+        return NextResponse.json(
+          { ok: false, error: "Invalid post order." },
+          { status: 400 }
+        );
+      }
+
+      for (const [index, slug] of slugs.entries()) {
+        const relativePath = `content/blog/${slug}.mdx`;
+        if (!(await contentFileExists(relativePath))) {
+          return NextResponse.json(
+            { ok: false, error: `Blog post "${slug}" no longer exists.` },
+            { status: 404 }
+          );
+        }
+        const raw = await readContentFile(relativePath);
+        const parsedFile = matter(raw);
+        const nextFile = matter.stringify(parsedFile.content, {
+          ...parsedFile.data,
+          order: index + 1,
+        });
+        await writeContentFile(
+          relativePath,
+          nextFile,
+          `content(blog): reorder ${slug}`
+        );
+      }
+
+      revalidatePath("/");
       revalidatePath("/blog");
       revalidatePath("/blog/[slug]", "page");
       revalidatePath("/sitemap.xml");

@@ -56,6 +56,28 @@ async function getRemoteSha(relativePath: string): Promise<string | null> {
   return data.sha ?? null;
 }
 
+/** Reads a content file: from GitHub when publishing is configured, else local FS. */
+export async function readContentFile(relativePath: string): Promise<string> {
+  assertContentPath(relativePath);
+
+  if (!isGitPublishingConfigured()) {
+    return fs.readFile(path.join(process.cwd(), relativePath), "utf8");
+  }
+
+  const response = await fetch(githubUrl(relativePath), {
+    headers: githubHeaders(),
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub read failed (${response.status}).`);
+  }
+  const data = (await response.json()) as { content?: string; encoding?: string };
+  if (!data.content) throw new Error("Content file is empty or unreadable.");
+  return data.encoding === "base64"
+    ? Buffer.from(data.content.replace(/\n/g, ""), "base64").toString("utf8")
+    : data.content;
+}
+
 export async function contentFileExists(relativePath: string): Promise<boolean> {
   assertContentPath(relativePath);
   if (isGitPublishingConfigured()) return Boolean(await getRemoteSha(relativePath));

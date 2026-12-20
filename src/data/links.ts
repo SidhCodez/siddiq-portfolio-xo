@@ -17,7 +17,7 @@ export interface LinkCollection {
   title: string;
   description: string;
   order: number;
-  /** ISO date — the catalogue lists newest collections first. */
+  /** ISO date the collection was created. */
   createdAt: string;
   links: CuratedLink[];
 }
@@ -33,14 +33,19 @@ export interface LinkSearchResult {
  */
 export const LINK_COLLECTIONS: LinkCollection[] = linksData as LinkCollection[];
 
-/** Newest collections first, then the explicit `order` field as tie-break. */
+/** Curated order set in Content Studio (drag to reorder), then newest first. */
 export function getSortedCollections(
   collections: LinkCollection[] = LINK_COLLECTIONS
 ): LinkCollection[] {
-  return [...collections].sort(
-    (a, b) =>
-      b.createdAt.localeCompare(a.createdAt) || a.order - b.order
-  );
+  return collections
+    .map((collection) => ({
+      ...collection,
+      links: [...collection.links].sort((a, b) => a.order - b.order),
+    }))
+    .sort(
+      (a, b) =>
+        a.order - b.order || b.createdAt.localeCompare(a.createdAt)
+    );
 }
 
 export function getLinkCount(

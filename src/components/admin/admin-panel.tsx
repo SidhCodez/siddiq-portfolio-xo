@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import {
   ArrowSquareOut,
   CaretDown,
+  CaretUp,
+  DotsSixVertical,
   FloppyDisk,
   Plus,
   SignOut,
@@ -130,16 +132,19 @@ const CERTIFICATION_FIELDS: FieldDef[] = [
   { key: "description", label: "Description", type: "textarea", full: true },
 ];
 
-const BUILD_STATUSES = ["Completed", "Ongoing", "Upcoming"] as const;
-
 const BUILD_EVENT_FIELDS: FieldDef[] = [
   { key: "title", label: "Event title" },
   { key: "id", label: "ID (lowercase, hyphens)" },
   { key: "category", label: "Category" },
-  { key: "status", label: "Status", type: "select", options: BUILD_STATUSES },
   { key: "date", label: "Date (shown as DD-MM-YYYY)", type: "date" },
   { key: "order", label: "Order", type: "number" },
   { key: "linkLabel", label: "Read-more label (optional)" },
+  {
+    key: "tags",
+    label: "Tags (one per line)",
+    type: "list",
+    full: true,
+  },
   {
     key: "linkUrl",
     label: "Read-more URL (http(s) or /path)",
@@ -287,6 +292,7 @@ function EntryWorkspace({
   selectedIndex,
   onSelect,
   onAdd,
+  onReorder,
   addLabel,
   children,
 }: {
@@ -296,13 +302,22 @@ function EntryWorkspace({
   selectedIndex: number;
   onSelect: (index: number) => void;
   onAdd: () => void;
+  onReorder?: (from: number, to: number) => void | Promise<void>;
   addLabel: string;
   children: React.ReactNode;
 }) {
   const [query, setQuery] = React.useState("");
+  const [draggingIndex, setDraggingIndex] = React.useState<number | null>(null);
+  const [overIndex, setOverIndex] = React.useState<number | null>(null);
   const matches = entries
     .map((entry, index) => ({ ...entry, index }))
     .filter((entry) => `${entry.title} ${entry.meta}`.toLowerCase().includes(query.toLowerCase()));
+  const canReorder = Boolean(onReorder) && query.trim() === "";
+
+  const move = (from: number, to: number) => {
+    if (!onReorder || from === to || to < 0 || to >= entries.length) return;
+    void onReorder(from, to);
+  };
 
   return (
     <section className="space-y-3">
@@ -332,21 +347,101 @@ function EntryWorkspace({
             />
           </div>
           <div className="max-h-[300px] space-y-1 overflow-y-auto p-2 lg:max-h-[620px]">
-            {matches.map((entry) => (
-              <button
-                type="button"
-                key={entry.index}
-                onClick={() => onSelect(entry.index)}
-                aria-current={selectedIndex === entry.index ? "true" : undefined}
-                className={`w-full rounded-md border px-3 py-2.5 text-left transition-colors ${selectedIndex === entry.index ? "border-accent/50 bg-accent/10" : "border-transparent hover:border-border-surface hover:bg-surface"}`}
-              >
-                <span className="block truncate font-inter text-xs font-semibold text-ink">{entry.title}</span>
-                <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-wider text-muted">{entry.meta}</span>
-              </button>
-            ))}
+            {matches.map((entry) => {
+              const selected = selectedIndex === entry.index;
+              const isDragging = draggingIndex === entry.index;
+              const isOver = overIndex === entry.index && draggingIndex !== null && draggingIndex !== entry.index;
+              return (
+                <div
+                  key={entry.index}
+                  draggable={canReorder}
+                  onDragStart={(event) => {
+                    if (!canReorder) {
+                      event.preventDefault();
+                      return;
+                    }
+                    setDraggingIndex(entry.index);
+                    event.dataTransfer.effectAllowed = "move";
+                    event.dataTransfer.setData("text/plain", String(entry.index));
+                  }}
+                  onDragOver={(event) => {
+                    if (!canReorder || draggingIndex === null || draggingIndex === entry.index) return;
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = "move";
+                    if (overIndex !== entry.index) setOverIndex(entry.index);
+                  }}
+                  onDrop={(event) => {
+                    if (!canReorder) return;
+                    event.preventDefault();
+                    const raw = draggingIndex ?? Number(event.dataTransfer.getData("text/plain"));
+                    setDraggingIndex(null);
+                    setOverIndex(null);
+                    if (Number.isInteger(raw) && raw !== entry.index) move(raw, entry.index);
+                  }}
+                  onDragEnd={() => {
+                    setDraggingIndex(null);
+                    setOverIndex(null);
+                  }}
+                  className={`group flex items-stretch gap-0.5 rounded-md border transition-colors ${
+                    selected
+                      ? "border-accent/50 bg-accent/10"
+                      : "border-transparent hover:border-border-surface hover:bg-surface"
+                  } ${isDragging ? "opacity-40" : ""} ${
+                    isOver ? "border-accent ring-1 ring-accent/40" : ""
+                  }`}
+                >
+                  {canReorder && (
+                    <span
+                      aria-hidden="true"
+                      title="Drag to reorder"
+                      className="flex shrink-0 cursor-grab items-center pl-1.5 text-muted/50 group-hover:text-muted active:cursor-grabbing"
+                    >
+                      <DotsSixVertical size={14} weight="bold" />
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelect(entry.index)}
+                    aria-current={selected ? "true" : undefined}
+                    className="min-w-0 flex-1 px-2 py-2.5 text-left"
+                  >
+                    <span className="block truncate font-inter text-xs font-semibold text-ink">{entry.title}</span>
+                    <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-wider text-muted">{entry.meta}</span>
+                  </button>
+                  {canReorder && (
+                    <span className="flex shrink-0 flex-col items-center justify-center gap-0.5 pr-1">
+                      <button
+                        type="button"
+                        onClick={() => move(entry.index, entry.index - 1)}
+                        disabled={entry.index === 0}
+                        aria-label={`Move ${entry.title} up`}
+                        title="Move up"
+                        className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+                      >
+                        <CaretUp size={9} weight="bold" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => move(entry.index, entry.index + 1)}
+                        disabled={entry.index === entries.length - 1}
+                        aria-label={`Move ${entry.title} down`}
+                        title="Move down"
+                        className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+                      >
+                        <CaretDown size={9} weight="bold" aria-hidden="true" />
+                      </button>
+                    </span>
+                  )}
+                </div>
+              );
+            })}
             {matches.length === 0 && <p className="px-3 py-5 font-inter text-xs text-muted">{entries.length ? "No matches." : `No ${title.toLowerCase()} yet.`}</p>}
           </div>
-          {entries.length > 5 && <div className="mt-auto border-t border-border-surface px-3 py-2 font-mono text-[9px] uppercase tracking-wider text-muted">{entries.length} entries · select one to edit</div>}
+          {entries.length > 0 && (
+            <div className="mt-auto border-t border-border-surface px-3 py-2 font-mono text-[9px] uppercase tracking-wider text-muted">
+              {canReorder ? "Drag to reorder · order saves automatically" : `${entries.length} entries · select one to edit`}
+            </div>
+          )}
         </aside>
         <div className="min-w-0 p-3 sm:p-5">{children}</div>
       </div>
@@ -443,16 +538,31 @@ function TrajectoryTab({
     }
   };
 
+  const reorder = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= items.length) return;
+    const selectedId = items[selectedIndex]?.id;
+    const next = [...items];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
+    if (await publish("trajectory", ordered)) {
+      setItems(ordered);
+      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
   const selectedItem = items[selectedIndex];
 
   return (
     <EntryWorkspace
         title="Trajectory"
-        description="Experience entries shown on the homepage timeline."
+        description="Experience entries shown on the homepage timeline, in this order."
         entries={items.map((item) => ({ title: item.role || "Untitled entry", meta: item.organization || "Not published yet" }))}
         selectedIndex={selectedIndex}
         onSelect={setSelectedIndex}
         onAdd={add}
+        onReorder={reorder}
         addLabel="ADD ENTRY"
       >
       {selectedItem ? (
@@ -524,16 +634,31 @@ function ProjectsTab({
     }
   };
 
+  const reorder = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= items.length) return;
+    const selectedSlug = items[selectedIndex]?.slug;
+    const next = [...items];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((item, index) => ({ ...item, displayOrder: index + 1 }));
+    if (await publish("projects", ordered)) {
+      setItems(ordered);
+      const nextSelected = ordered.findIndex((item) => item.slug === selectedSlug);
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
   const selectedItem = items[selectedIndex];
 
   return (
     <EntryWorkspace
         title="Projects"
-        description="Case studies shown on the homepage and /projects."
+        description="Case studies shown on the homepage and /projects, in this order."
         entries={items.map((item) => ({ title: item.title || "Untitled project", meta: item.slug || "Not published yet" }))}
         selectedIndex={selectedIndex}
         onSelect={setSelectedIndex}
         onAdd={add}
+        onReorder={reorder}
         addLabel="ADD PROJECT"
       >
       {selectedItem ? (
@@ -600,6 +725,20 @@ function CertificationsTab({
     }
   };
 
+  const reorder = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= items.length) return;
+    const selectedId = items[selectedIndex]?.id;
+    const next = [...items];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
+    if (await publish("certifications", ordered)) {
+      setItems(ordered);
+      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
   const upload = async (file: File) => {
     setUploading(true);
     setUploadError("");
@@ -628,7 +767,7 @@ function CertificationsTab({
   return (
     <EntryWorkspace
       title="Certifications"
-      description="Certificate cards shown on /certifications."
+      description="Certificate cards shown on /certifications, in this order."
       entries={items.map((item) => ({
         title: item.title || "Untitled certificate",
         meta: item.issuer || "Not published yet",
@@ -636,6 +775,7 @@ function CertificationsTab({
       selectedIndex={selectedIndex}
       onSelect={setSelectedIndex}
       onAdd={add}
+      onReorder={reorder}
       addLabel="ADD CERTIFICATE"
     >
       {selectedItem ? (
@@ -749,6 +889,42 @@ function LinksTab({
   const [importDraft, setImportDraft] = React.useState<BatchImportDraft | null>(null);
   const [importBusy, setImportBusy] = React.useState(false);
   const [importMessage, setImportMessage] = React.useState("");
+  const [draggingLink, setDraggingLink] = React.useState<number | null>(null);
+  const [overLink, setOverLink] = React.useState<number | null>(null);
+
+  const reorderCollections = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= collections.length) return;
+    const selectedId = collections[selectedIndex]?.id;
+    const next = [...collections];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((collection, index) => ({
+      ...collection,
+      order: index + 1,
+    }));
+    if (await publish("links", ordered)) {
+      setCollections(ordered);
+      const nextSelected = ordered.findIndex((collection) => collection.id === selectedId);
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
+  const reorderLinks = async (collectionIndex: number, from: number, to: number) => {
+    const collection = collections[collectionIndex];
+    if (!collection || from === to || to < 0 || to >= collection.links.length) return;
+    const links = [...collection.links];
+    const [moved] = links.splice(from, 1);
+    links.splice(to, 0, moved);
+    const orderedLinks = links.map((link, index) => ({ ...link, order: index + 1 }));
+    const next = collections.map((item, i) =>
+      i === collectionIndex ? { ...item, links: orderedLinks } : item
+    );
+    if (await publish("links", next)) {
+      setCollections(next);
+      setSelectedLinkIndex(to);
+    }
+  };
+
   const addCollection = () => {
     setSelectedIndex(collections.length);
     setSelectedLinkIndex(0);
@@ -958,6 +1134,7 @@ function LinksTab({
         selectedIndex={selectedIndex}
         onSelect={(index) => { setSelectedIndex(index); setSelectedLinkIndex(0); }}
         onAdd={addCollection}
+        onReorder={reorderCollections}
         addLabel="ADD COLLECTION"
       >
       {collections[selectedIndex] ? (() => {
@@ -980,16 +1157,66 @@ function LinksTab({
           <div className="space-y-3 border-t border-border-surface pt-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Collection links · {collection.links.length}</h3>
-              <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Select one to edit</span>
+              <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Drag to reorder · select to edit</span>
             </div>
             <div className="grid gap-3 lg:grid-cols-[190px_minmax(0,1fr)]">
               <aside className="max-h-[65vh] space-y-2 overflow-y-auto overscroll-contain rounded-md border border-border-surface bg-bg/35 p-2">
-                {collection.links.map((link, linkIndex) => (
-                  <button key={link.id} type="button" onClick={() => setSelectedLinkIndex(linkIndex)} aria-pressed={selectedLinkIndex === linkIndex} className={`w-full rounded-md border px-2.5 py-2 text-left ${selectedLinkIndex === linkIndex ? "border-accent/50 bg-accent/10" : "border-transparent hover:border-border-surface hover:bg-surface"}`}>
-                    <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
-                    <span className="mt-0.5 block truncate font-mono text-[9px] text-muted">{link.url || "URL missing"}</span>
-                  </button>
-                ))}
+                {collection.links.map((link, linkIndex) => {
+                  const isDragging = draggingLink === linkIndex;
+                  const isOver = overLink === linkIndex && draggingLink !== null && draggingLink !== linkIndex;
+                  return (
+                  <div
+                    key={link.id}
+                    draggable
+                    onDragStart={(event) => {
+                      setDraggingLink(linkIndex);
+                      event.dataTransfer.effectAllowed = "move";
+                      event.dataTransfer.setData("text/plain", String(linkIndex));
+                    }}
+                    onDragOver={(event) => {
+                      if (draggingLink === null || draggingLink === linkIndex) return;
+                      event.preventDefault();
+                      event.dataTransfer.dropEffect = "move";
+                      if (overLink !== linkIndex) setOverLink(linkIndex);
+                    }}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      const raw = draggingLink ?? Number(event.dataTransfer.getData("text/plain"));
+                      setDraggingLink(null);
+                      setOverLink(null);
+                      if (Number.isInteger(raw) && raw !== linkIndex) {
+                        void reorderLinks(collectionIndex, raw, linkIndex);
+                      }
+                    }}
+                    onDragEnd={() => {
+                      setDraggingLink(null);
+                      setOverLink(null);
+                    }}
+                    className={`group flex items-stretch rounded-md border transition-colors ${
+                      selectedLinkIndex === linkIndex
+                        ? "border-accent/50 bg-accent/10"
+                        : "border-transparent hover:border-border-surface hover:bg-surface"
+                    } ${isDragging ? "opacity-40" : ""} ${isOver ? "border-accent ring-1 ring-accent/40" : ""}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      title="Drag to reorder"
+                      className="flex shrink-0 cursor-grab items-center pl-1 text-muted/50 group-hover:text-muted active:cursor-grabbing"
+                    >
+                      <DotsSixVertical size={12} weight="bold" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedLinkIndex(linkIndex)}
+                      aria-pressed={selectedLinkIndex === linkIndex}
+                      className="min-w-0 flex-1 px-1.5 py-2 text-left"
+                    >
+                      <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
+                      <span className="mt-0.5 block truncate font-mono text-[9px] text-muted">{link.url || "URL missing"}</span>
+                    </button>
+                  </div>
+                  );
+                })}
                 <button type="button" onClick={() => addLink(collectionIndex)} disabled={busy} className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border-surface px-2 py-2 font-inter text-[9px] font-bold uppercase tracking-wider text-muted hover:border-accent hover:text-ink disabled:opacity-50"><Plus size={11} weight="bold" />ADD LINK</button>
               </aside>
               {collection.links[selectedLinkIndex] ? (() => {
@@ -1016,7 +1243,7 @@ function newBuildEvent(order: number): BuildEvent {
     title: "",
     description: "",
     category: "",
-    status: "Upcoming",
+    tags: [],
     date: today(),
     linkUrl: "",
     linkLabel: "",
@@ -1050,25 +1277,40 @@ function BuildInPublicTab({
     }
   };
 
+  const reorder = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= items.length) return;
+    const selectedId = items[selectedIndex]?.id;
+    const next = [...items];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
+    if (await publish("buildInPublic", ordered)) {
+      setItems(ordered);
+      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
   const selectedItem = items[selectedIndex];
 
   return (
     <EntryWorkspace
       title="Build in Public"
-      description="Hackathons, events, and build notes shown on /build-in-public."
+      description="Events and hackathons shown on /build-in-public, in this order."
       entries={items.map((item) => ({
         title: item.title || "Untitled event",
-        meta: `${formatBuildEventDate(item.date)} · ${item.status}`,
+        meta: `${formatBuildEventDate(item.date)} · ${item.category || "Uncategorized"}`,
       }))}
       selectedIndex={selectedIndex}
       onSelect={setSelectedIndex}
       onAdd={add}
+      onReorder={reorder}
       addLabel="ADD EVENT"
     >
       {selectedItem ? (
         <EntryCard
           title={selectedItem.title || "Untitled event"}
-          meta={`${formatBuildEventDate(selectedItem.date)} · ${selectedItem.status}`}
+          meta={`${formatBuildEventDate(selectedItem.date)} · ${selectedItem.category || "Uncategorized"}`}
           busy={busy}
           onSave={() => void publish("buildInPublic", items)}
           onDelete={() => remove(selectedIndex)}
@@ -1080,10 +1322,12 @@ function BuildInPublicTab({
           />
 
           <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
-            Dates are entered as a calendar date and shown on the timeline as
-            DD-MM-YYYY. The read-more link accepts an external URL or an
-            internal path such as <code>/projects/skillbridge</code>. Leave it
-            empty to hide the link on that step.
+            Dates are entered as a calendar date and shown on the site as
+            DD-MM-YYYY. Tags appear as chips on each entry. Drag entries in the
+            list (or use the arrows) to set the order shown on{" "}
+            <code>/build-in-public</code>; changes publish automatically. The
+            read-more link accepts an external URL or an internal path such as{" "}
+            <code>/projects/skillbridge</code>.
           </p>
         </EntryCard>
       ) : (
@@ -1107,12 +1351,14 @@ function BlogsTab({
   busy,
   savePost,
   deletePost,
+  reorderPosts,
 }: {
   posts: AdminPost[];
   setPosts: React.Dispatch<React.SetStateAction<AdminPost[]>>;
   busy: boolean;
   savePost: (post: BlogPostInput, originalSlug?: string) => Promise<boolean>;
   deletePost: (slug: string) => Promise<boolean>;
+  reorderPosts: (slugs: string[]) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
@@ -1129,6 +1375,7 @@ function BlogsTab({
         excerpt: "",
         tags: [],
         content: "",
+        order: 0,
         isNew: true,
       },
       ...posts,
@@ -1147,6 +1394,7 @@ function BlogsTab({
       tags: post.tags,
       content: post.content,
       coverImage: post.coverImage,
+      order: post.order,
     }, post.isNew ? undefined : post.slug);
 
     if (ok) {
@@ -1166,16 +1414,42 @@ function BlogsTab({
     }
   };
 
+  const reorder = async (from: number, to: number) => {
+    if (from === to || to < 0 || to >= posts.length) return;
+    const selectedSlug = posts[selectedIndex]?.isNew
+      ? null
+      : posts[selectedIndex]?.slug;
+    const next = [...posts];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    const ordered = next.map((post, index) => ({ ...post, order: index + 1 }));
+    const publishedSlugs = ordered
+      .filter((post) => !post.isNew && post.slug)
+      .map((post) => post.slug);
+    if (publishedSlugs.length === 0) {
+      setPosts(ordered);
+      return;
+    }
+    if (await reorderPosts(publishedSlugs)) {
+      setPosts(ordered);
+      const nextSelected = selectedSlug
+        ? ordered.findIndex((post) => post.slug === selectedSlug)
+        : to;
+      if (nextSelected >= 0) setSelectedIndex(nextSelected);
+    }
+  };
+
   const selectedPost = posts[selectedIndex];
 
   return (
     <EntryWorkspace
         title="Blogs"
-        description="MDX articles rendered at /blog/[slug]."
+        description="MDX articles rendered at /blog/[slug], in this order."
         entries={posts.map((post) => ({ title: post.title || "Untitled post", meta: post.isNew ? "New · not published" : post.slug }))}
         selectedIndex={selectedIndex}
         onSelect={setSelectedIndex}
         onAdd={add}
+        onReorder={reorder}
         addLabel="ADD POST"
       >
 
@@ -1315,6 +1589,11 @@ export function AdminPanel({
     [send]
   );
 
+  const reorderPosts = React.useCallback(
+    (slugs: string[]) => send("/api/admin/blog", { action: "reorder", slugs }),
+    [send]
+  );
+
   const saveAll = async () => {
     if (tab === "trajectory") return void (await publish("trajectory", trajectory));
     if (tab === "projects") return void (await publish("projects", projects));
@@ -1336,6 +1615,7 @@ export function AdminPanel({
         tags: post.tags,
         content: post.content,
         coverImage: post.coverImage,
+        order: post.order,
       }, post.isNew ? undefined : post.slug);
       if (!ok) return;
       setPosts((current) => current.map((item, currentIndex) =>
@@ -1456,6 +1736,7 @@ export function AdminPanel({
               busy={busy}
               savePost={savePost}
               deletePost={deletePost}
+              reorderPosts={reorderPosts}
             />
           )}
           {tab === "projects" && (

@@ -144,6 +144,7 @@ export const blogPostInputSchema = z.object({
   tags: stringList,
   content: z.string().trim().min(1, "content is required").max(200_000),
   coverImage: optionalHttpUrl,
+  order: z.number().int().min(0).max(100_000).optional(),
 });
 
 const calendarDate = z
@@ -163,7 +164,7 @@ export const buildEventSchema = z.object({
   title: safeText(200),
   description: safeText(2000),
   category: safeText(100),
-  status: z.enum(["Completed", "Ongoing", "Upcoming"]),
+  tags: stringList,
   date: calendarDate,
   linkUrl: optionalSiteOrHttpUrl,
   linkLabel: optionalText(80),
