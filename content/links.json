@@ -476,51 +476,10 @@
     ]
   },
   {
-    "id": "collection-1796299198046",
-    "title": "Security and SEO",
-    "description": "Securtiy based audit or privacy collection for the web",
-    "order": 5,
-    "createdAt": "2026-12-03",
-    "links": [
-      {
-        "id": "link-1796299198047-185",
-        "url": "https://github.com/cloudflare/security-audit-skill",
-        "title": "Cloudflare Security Audit Skill",
-        "description": "GitHub repository containing code for a security audit skill developed by Cloudflare.",
-        "keyword": "Repository",
-        "order": 1
-      },
-      {
-        "id": "link-1796299258359-446",
-        "url": "https://github.com/OpenLabs-so/openanalytics",
-        "title": "OpenAnalytics",
-        "description": "Repository for the OpenAnalytics project hosted on GitHub by OpenLabs-so.",
-        "keyword": "software",
-        "order": 2
-      },
-      {
-        "id": "link-1796299374424-172",
-        "url": "https://app.openseo.so/",
-        "title": "OpenSEO",
-        "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
-        "keyword": "SEO",
-        "order": 3
-      },
-      {
-        "id": "link-1796327573976-54",
-        "url": "https://checkvibe.dev/",
-        "title": "CheckVibe",
-        "description": "A web service that gets done a security check for your products",
-        "keyword": "Security",
-        "order": 4
-      }
-    ]
-  },
-  {
     "id": "collection-1795975955967",
     "title": "Skills/Plugins",
     "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
-    "order": 6,
+    "order": 5,
     "createdAt": "2026-11-29",
     "links": [
       {
@@ -698,6 +657,47 @@
         "description": "Skill for Finding A skill",
         "keyword": "repository",
         "order": 22
+      }
+    ]
+  },
+  {
+    "id": "collection-1796299198046",
+    "title": "Security and SEO",
+    "description": "Securtiy based audit or privacy collection for the web",
+    "order": 6,
+    "createdAt": "2026-12-03",
+    "links": [
+      {
+        "id": "link-1796299198047-185",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "title": "Cloudflare Security Audit Skill",
+        "description": "GitHub repository containing code for a security audit skill developed by Cloudflare.",
+        "keyword": "Repository",
+        "order": 1
+      },
+      {
+        "id": "link-1796299258359-446",
+        "url": "https://github.com/OpenLabs-so/openanalytics",
+        "title": "OpenAnalytics",
+        "description": "Repository for the OpenAnalytics project hosted on GitHub by OpenLabs-so.",
+        "keyword": "software",
+        "order": 2
+      },
+      {
+        "id": "link-1796299374424-172",
+        "url": "https://app.openseo.so/",
+        "title": "OpenSEO",
+        "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
+        "keyword": "SEO",
+        "order": 3
+      },
+      {
+        "id": "link-1796327573976-54",
+        "url": "https://checkvibe.dev/",
+        "title": "CheckVibe",
+        "description": "A web service that gets done a security check for your products",
+        "keyword": "Security",
+        "order": 4
       }
     ]
   },
