@@ -517,43 +517,10 @@
     ]
   },
   {
-    "id": "collection-1796327425507",
-    "title": "AI Resources",
-    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
-    "order": 6,
-    "createdAt": "2026-12-03",
-    "links": [
-      {
-        "id": "link-1796327425507-670",
-        "url": "https://agenticskills.io",
-        "title": "Agentic Skills",
-        "description": "A website focused on resources and training for developing agentic skills.",
-        "keyword": "Skills",
-        "order": 1
-      },
-      {
-        "id": "link-1796453635946-589",
-        "url": "https://nod.n8n.io/",
-        "title": "nod.n8n.io",
-        "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials. On your machine, with your approval.",
-        "keyword": "automation",
-        "order": 2
-      },
-      {
-        "id": "link-1796454165066-568",
-        "url": "https://www.agentation.com/",
-        "title": "Agentation",
-        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
-        "keyword": "real-estate",
-        "order": 3
-      }
-    ]
-  },
-  {
     "id": "collection-1795975955967",
     "title": "Skills/Plugins",
     "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
-    "order": 7,
+    "order": 6,
     "createdAt": "2026-11-29",
     "links": [
       {
@@ -731,6 +698,39 @@
         "description": "Skill for Finding A skill",
         "keyword": "repository",
         "order": 22
+      }
+    ]
+  },
+  {
+    "id": "collection-1796327425507",
+    "title": "AI Resources",
+    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
+    "order": 7,
+    "createdAt": "2026-12-03",
+    "links": [
+      {
+        "id": "link-1796327425507-670",
+        "url": "https://agenticskills.io",
+        "title": "Agentic Skills",
+        "description": "A website focused on resources and training for developing agentic skills.",
+        "keyword": "Skills",
+        "order": 1
+      },
+      {
+        "id": "link-1796453635946-589",
+        "url": "https://nod.n8n.io/",
+        "title": "nod.n8n.io",
+        "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials. On your machine, with your approval.",
+        "keyword": "automation",
+        "order": 2
+      },
+      {
+        "id": "link-1796454165066-568",
+        "url": "https://www.agentation.com/",
+        "title": "Agentation",
+        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
+        "keyword": "real-estate",
+        "order": 3
       }
     ]
   },
