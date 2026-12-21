@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Siddiq Links",
+  "version": "1.0.0",
+  "description": "Save the current page or bookmarks in a chosen folder straight to the portfolio's Links section.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmtHFBXN+yac7cCJIpAgNjoOzM3GhTcuYnRNkl9lp83stcYlkvYzBnIgYatjsVBhKVcT2d/ucsbU7XW1S7zFXS2W4Jem6ho0hltFzHiSLm+/eipOHunzjAA8/GSn7c/dbumfu9m5e9i9ZGf+gRWEcKmT6dp4BNsCpmc49T9CDqdpNL7zHUZVgZtmfTpd9NTvzgrw49N9s9CMsyP/rBGs5mjxd6nO+/lJFaKeoQh7P8LNDw3qvyANoJ1EjHJpqLvK/4xkAocVJ/qQGQgwMW4vNh777rX7854oc72fHNH0BDSOZYtEOS7E7qEop52bnBk7YGD98feFWChs2yFmHJjtjRQIDAQAB",
+  "permissions": ["activeTab", "storage", "bookmarks"],
+  "action": {
+    "default_title": "Save to Siddiq Links",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

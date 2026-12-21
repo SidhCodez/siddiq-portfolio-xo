@@ -12,6 +12,8 @@ export type FolderFile = {
   href?: string;
   description?: string;
   iconUrl?: string;
+  notes?: string;
+  tags?: string[];
 };
 
 export type GlassFolderProps = {
@@ -163,10 +165,21 @@ export default function GlassFolder({
                           <span className="gf-file-copy">
                             <span className="gf-file-name">{file.name}</span>
                             {file.description ? <span className="gf-file-description">{file.description}</span> : null}
-                            {file.meta ? <span className="gf-file-meta">{file.meta}</span> : null}
+                            {file.meta ? (
+                              <span className="gf-file-meta">
+                                {file.meta}
+                                {file.tags?.length ? ` · ${file.tags.slice(0, 4).join(" · ")}` : ""}
+                              </span>
+                            ) : null}
                           </span>
                           <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                         </a>
+                        {file.notes ? (
+                          <details className="gf-file-notes">
+                            <summary>Saved note</summary>
+                            <pre>{file.notes}</pre>
+                          </details>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -223,6 +236,9 @@ export default function GlassFolder({
         .gf-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px var(--font-cabinet), sans-serif; }
         .gf-file-description { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px/1.4 var(--font-cabinet), sans-serif; color: var(--muted); }
         .gf-file-meta { font: 9px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .gf-file-notes { padding: 0 24px 12px 67px; color: var(--muted); font: 11px/1.45 ui-monospace, monospace; }
+        .gf-file-notes summary { cursor: pointer; width: fit-content; letter-spacing: .06em; text-transform: uppercase; font-size: 9px; color: var(--accent); user-select: none; }
+        .gf-file-notes pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--border-surface); border-radius: 4px; background: color-mix(in srgb, var(--bg) 75%, transparent); color: var(--ink); white-space: pre-wrap; word-break: break-word; font: 11.5px/1.5 ui-monospace, monospace; }
         @media (max-width: 520px) { .gf-visual { height: 220px; } .gf-face { padding: 19px; } .gf-modal-backdrop { padding: 10px; } .gf-dialog { max-height: 88svh; border-radius: 6px; } .gf-dialog-header { padding: 18px 16px 14px; } .gf-modal-content a { padding-inline: 16px; } }
         @media (prefers-reduced-motion: reduce) { .gf-card *, .gf-card *::before, .gf-card *::after, .gf-modal-backdrop, .gf-dialog { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
       `}</style>

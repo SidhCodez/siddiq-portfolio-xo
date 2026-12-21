@@ -54,13 +54,23 @@ export async function stateGet(key: string): Promise<string | null> {
 export async function stateSet(
   key: string,
   value: string,
-  ttlSeconds: number
+  ttlSeconds?: number
 ): Promise<void> {
   if (kvConfig()) {
-    await command("SET", key, value, "EX", ttlSeconds);
+    if (typeof ttlSeconds === "number" && ttlSeconds > 0) {
+      await command("SET", key, value, "EX", ttlSeconds);
+    } else {
+      await command("SET", key, value);
+    }
     return;
   }
-  localState.values.set(key, { value, expiresAt: Date.now() + ttlSeconds * 1000 });
+  localState.values.set(key, {
+    value,
+    expiresAt:
+      typeof ttlSeconds === "number" && ttlSeconds > 0
+        ? Date.now() + ttlSeconds * 1000
+        : Number.POSITIVE_INFINITY,
+  });
 }
 
 export async function stateDelete(key: string): Promise<void> {

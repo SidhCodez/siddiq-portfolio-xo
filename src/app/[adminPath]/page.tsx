@@ -7,7 +7,7 @@ import {
   getPageSession,
   isAdminConfigured,
 } from "@/lib/admin/auth";
-import { getSortedCollections } from "@/data/links";
+import { getLiveLinkCollections } from "@/lib/links/store";
 import { CERTIFICATIONS_BY_ORDER } from "@/data/certifications";
 import { BUILD_EVENTS_BY_ORDER } from "@/data/build-in-public";
 import { PROJECTS_BY_ORDER } from "@/data/projects";
@@ -71,12 +71,14 @@ ADMIN_SESSION_SECRET=<random 32+ chars>`}
     return <AdminLogin />;
   }
 
+  const liveLinks = await getLiveLinkCollections();
+
   return (
     <AdminPanel
       csrf={session.csrf}
       trajectory={TRAJECTORY_BY_ORDER}
       projects={PROJECTS_BY_ORDER}
-      links={getSortedCollections()}
+      links={liveLinks}
       posts={getAllPosts()}
       certifications={CERTIFICATIONS_BY_ORDER}
       buildInPublic={BUILD_EVENTS_BY_ORDER}

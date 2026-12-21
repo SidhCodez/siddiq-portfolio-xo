@@ -103,6 +103,13 @@ export const curatedLinkSchema = z.object({
   description: safeText(2000),
   keyword: safeText(100),
   iconUrl: optionalHttpUrl,
+  notes: optionalText(20_000),
+  tags: z
+    .array(z.string().trim().min(1).max(60))
+    .max(20)
+    .optional(),
+  source: optionalText(80),
+  savedAt: optionalText(64),
   order: orderNumber,
 });
 

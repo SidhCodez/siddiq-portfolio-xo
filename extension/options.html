@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siddiq Links — Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="options">
+    <main class="sheet">
+      <header class="masthead">
+        <span class="masthead__mark" aria-hidden="true"></span>
+        <span class="eyebrow">Siddiq · Links</span>
+      </header>
+
+      <h1 class="sheet__title">Extension settings</h1>
+      <p class="sheet__lede">Connect the extension to your portfolio's link ingestion API.</p>
+
+      <form id="options-form" class="form">
+        <label class="label" for="apiBaseUrl">Portfolio URL</label>
+        <input id="apiBaseUrl" class="field field--mono" type="url" required placeholder="https://sidh.runs-on.dev" />
+
+        <label class="label" for="apiToken">API token <span class="label__hint">LINK_INGEST_TOKEN</span></label>
+        <input id="apiToken" class="field field--mono" type="password" required autocomplete="off" placeholder="Paste your secret token" />
+
+        <div class="row">
+          <div>
+            <div class="label-row">
+              <label class="label" for="defaultCollection">Default collection</label>
+              <button id="refreshCollections" class="refresh-btn" type="button" title="Sync collections from portfolio" aria-label="Sync collections">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                  <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="select-wrap">
+              <select id="defaultCollection" class="field"></select>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="autoSyncFolder">Bookmark sync folder</label>
+            <input id="autoSyncFolder" class="field" type="text" placeholder="Portfolio" />
+          </div>
+        </div>
+
+        <label class="check" for="autoSyncEnabled">
+          <input id="autoSyncEnabled" type="checkbox" />
+          <span>Auto-sync bookmarks saved inside that folder</span>
+        </label>
+        <p class="hint">
+          Only bookmarks inside <strong id="folder-echo">Portfolio</strong> sync automatically —
+          everything else stays private. A sub-folder such as
+          <span class="mono">Portfolio/UI-UX-Design</span> files links into a collection of that name;
+          a bookmark directly in the folder goes to your default collection.
+        </p>
+
+        <hr class="rule" />
+
+        <p class="label">Extension origin <span class="label__hint">add to ALLOWED_EXTENSION_ORIGINS</span></p>
+        <div id="extension-origin" class="origin-box"></div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">
+            <span>Save settings</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button id="test-btn" type="button" class="btn-secondary">Test connection</button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

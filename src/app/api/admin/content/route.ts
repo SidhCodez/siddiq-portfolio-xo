@@ -12,6 +12,7 @@ import {
   type LinkCollectionInput,
 } from "@/lib/content/schemas";
 import { writeContentFile } from "@/lib/content/store";
+import { syncLinksCache } from "@/lib/links/store";
 
 export const runtime = "nodejs";
 
@@ -101,6 +102,9 @@ export async function POST(request: NextRequest) {
       `${JSON.stringify(parsed.data, null, 2)}\n`,
       `content(${body.section}): publish from admin`
     );
+    if (body.section === "links") {
+      await syncLinksCache(parsed.data as LinkCollectionInput[]);
+    }
     const paths: Record<ContentSection, string[]> = {
       trajectory: ["/"],
       projects: ["/", "/projects", "/projects/[slug]", "/sitemap.xml"],

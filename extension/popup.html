@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siddiq · Links</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup">
+    <header class="masthead">
+      <span class="masthead__mark" aria-hidden="true"></span>
+      <span class="eyebrow">Siddiq · Links</span>
+      <button id="openSettings" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main id="connectView" class="connect" hidden>
+      <p class="eyebrow">Not connected</p>
+      <p class="connect__title">Paste your API token to start saving links.</p>
+      <button id="openOptions" class="btn-primary" type="button">
+        <span>Open settings</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </main>
+
+    <main id="saveView">
+      <section class="page" aria-label="Current page">
+        <img id="favicon" class="page__favicon" alt="" width="30" height="30" hidden />
+        <div class="page__text">
+          <p id="pageTitle" class="page__title">Reading page…</p>
+          <p id="pageHost" class="page__host"></p>
+        </div>
+      </section>
+
+      <div class="form">
+        <label class="label" for="title">Title</label>
+        <input id="title" class="field" type="text" maxlength="200" placeholder="Link title" />
+
+        <div class="label-row">
+          <label class="label" for="collection">Collection</label>
+          <div class="sync-meta">
+            <span id="syncState" class="sync-pill" aria-live="polite">Syncing…</span>
+            <button id="refreshCollections" class="refresh-btn" type="button" title="Refresh collections from portfolio" aria-label="Refresh collections">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="select-wrap">
+          <select id="collection" class="field"></select>
+        </div>
+        <div id="newCollectionWrap" class="new-col-wrap" hidden>
+          <input id="newCollection" class="field" type="text" maxlength="200" placeholder="New collection name…" />
+        </div>
+
+        <label class="label" for="note">Note <span class="label__hint">optional · markdown</span></label>
+        <textarea id="note" class="field" rows="3" maxlength="20000" placeholder="Why it's worth keeping…"></textarea>
+
+        <button id="save" class="btn-primary" type="button">
+          <span id="saveLabel">Save to Links</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <footer class="last" id="last" hidden>
+      <span class="label">Last bookmark</span>
+      <span id="lastText" class="last__text"></span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

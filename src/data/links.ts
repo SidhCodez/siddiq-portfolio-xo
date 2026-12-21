@@ -9,6 +9,14 @@ export interface CuratedLink {
   keyword: string;
   /** Optional custom icon; falls back to the site favicon, then the title initial. */
   iconUrl?: string;
+  /** Optional Markdown notes captured from the browser extension. */
+  notes?: string;
+  /** Optional metadata tags captured on ingest. */
+  tags?: string[];
+  /** Optional origin label (e.g. "chrome-extension"). */
+  source?: string;
+  /** Optional ISO timestamp when the link was saved. */
+  savedAt?: string;
   order: number;
 }
 
@@ -78,7 +86,7 @@ export function searchLinks(
       .filter(
         (link) =>
           collectionMatches ||
-          `${link.keyword} ${link.title} ${link.description}`
+          `${link.keyword} ${link.title} ${link.description} ${(link.tags ?? []).join(" ")} ${link.notes ?? ""}`
             .toLowerCase()
             .includes(search)
       )

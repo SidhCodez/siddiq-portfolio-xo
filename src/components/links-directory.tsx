@@ -14,6 +14,7 @@ import {
   getLinkCount,
   getSortedCollections,
   searchLinks,
+  type LinkCollection,
 } from "@/data/links";
 
 function isTypingTarget(target: EventTarget | null) {
@@ -24,10 +25,14 @@ function isTypingTarget(target: EventTarget | null) {
   );
 }
 
-export function LinksDirectory() {
-  // Read the current module data on render. An empty-dependency memo kept
-  // stale collections after an admin publish during the dev HMR refresh.
-  const collections = getSortedCollections();
+interface LinksDirectoryProps {
+  collections?: LinkCollection[];
+}
+
+export function LinksDirectory({ collections: propCollections }: LinksDirectoryProps = {}) {
+  // Prefer live server-fetched collections when provided; fall back to the
+  // bundled JSON so local dev and tests continue to work without Redis.
+  const collections = propCollections ?? getSortedCollections();
   const totalLinks = getLinkCount(collections);
 
   const [open, setOpen] = React.useState(false);
@@ -144,6 +149,8 @@ export function LinksDirectory() {
                     description: link.description,
                     href: link.url,
                     iconUrl: link.iconUrl,
+                    notes: link.notes,
+                    tags: link.tags,
                   }))}
                 />
               </ScrollReveal>
