@@ -799,5 +799,22 @@
         "order": 3
       }
     ]
+  },
+  {
+    "id": "collection-1797865079462",
+    "title": "Videos to Watch",
+    "description": "A collection of must-watch videos over the internet",
+    "order": 10,
+    "createdAt": "2026-12-21",
+    "links": [
+      {
+        "id": "link-1797865079462-526",
+        "url": "https://youtu.be/eJZFUEQebbI",
+        "title": "China's Gen'z escape 9-5",
+        "description": "No Boss, No Money: The Raw Reality of China’s Gen-Z Freelancers",
+        "keyword": "video",
+        "order": 1
+      }
+    ]
   }
 ]
