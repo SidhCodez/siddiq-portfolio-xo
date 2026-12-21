@@ -254,6 +254,14 @@
         "description": "Professional groups for networking and industry discussions.",
         "keyword": "networking",
         "order": 20
+      },
+      {
+        "id": "link-1797864953566-12",
+        "url": "https://github.com/career-ops-hq/career-ops.git",
+        "title": "career-ops",
+        "description": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies.",
+        "keyword": "github",
+        "order": 21
       }
     ]
   },
