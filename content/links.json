@@ -85,6 +85,16 @@
         "description": "A blog post on RexxU Labs about setting up agency agents.",
         "keyword": "blog",
         "order": 10
+      },
+      {
+        "id": "link-walidboulanouar-freefall-the-1-open-sour-mxxhsr1k-o5ae",
+        "url": "https://github.com/walidboulanouar/freefall",
+        "title": "freefall:",
+        "description": "Saved resource from github.com.",
+        "keyword": "repository",
+        "source": "popup",
+        "savedAt": "2026-12-21T16:31:45.896Z",
+        "order": 11
       }
     ]
   },
@@ -254,14 +264,6 @@
         "description": "Professional groups for networking and industry discussions.",
         "keyword": "networking",
         "order": 20
-      },
-      {
-        "id": "link-1797864953566-12",
-        "url": "https://github.com/career-ops-hq/career-ops.git",
-        "title": "career-ops",
-        "description": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies.",
-        "keyword": "github",
-        "order": 21
       }
     ]
   },
@@ -484,10 +486,109 @@
     ]
   },
   {
+    "id": "collection-1796299198046",
+    "title": "Security and SEO",
+    "description": "Securtiy based audit or privacy collection for the web",
+    "order": 5,
+    "createdAt": "2026-12-03",
+    "links": [
+      {
+        "id": "link-1796299198047-185",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "title": "Cloudflare Security Audit Skill",
+        "description": "GitHub repository containing code for a security audit skill developed by Cloudflare.",
+        "keyword": "Repository",
+        "order": 1
+      },
+      {
+        "id": "link-1796299258359-446",
+        "url": "https://github.com/OpenLabs-so/openanalytics",
+        "title": "OpenAnalytics",
+        "description": "Repository for the OpenAnalytics project hosted on GitHub by OpenLabs-so.",
+        "keyword": "software",
+        "order": 2
+      },
+      {
+        "id": "link-1796299374424-172",
+        "url": "https://app.openseo.so/",
+        "title": "OpenSEO",
+        "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
+        "keyword": "SEO",
+        "order": 3
+      },
+      {
+        "id": "link-1796327573976-54",
+        "url": "https://checkvibe.dev/",
+        "title": "CheckVibe",
+        "description": "A web service that gets done a security check for your products",
+        "keyword": "Security",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "collection-1796327425507",
+    "title": "AI Resources",
+    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
+    "order": 6,
+    "createdAt": "2026-12-03",
+    "links": [
+      {
+        "id": "link-1796327425507-670",
+        "url": "https://agenticskills.io",
+        "title": "Agentic Skills",
+        "description": "A website focused on resources and training for developing agentic skills.",
+        "keyword": "Skills",
+        "order": 1
+      },
+      {
+        "id": "link-1796453635946-589",
+        "url": "https://nod.n8n.io/",
+        "title": "nod.n8n.io",
+        "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials. On your machine, with your approval.",
+        "keyword": "automation",
+        "order": 2
+      },
+      {
+        "id": "link-1796454165066-568",
+        "url": "https://www.agentation.com/",
+        "title": "Agentation",
+        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
+        "keyword": "real-estate",
+        "order": 3
+      }
+    ]
+  },
+  {
+    "id": "collection-1796112250998",
+    "title": "Operating Systems",
+    "description": "Best Resources for OS",
+    "order": 7,
+    "createdAt": "2026-12-01",
+    "links": [
+      {
+        "id": "link-1796112250998-254",
+        "url": "https://lunariaos.com/",
+        "title": "Lunaria OS",
+        "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
+        "keyword": "operating system",
+        "order": 1
+      },
+      {
+        "id": "link-1796657839846-610",
+        "url": "https://cheipstudio-cmyk.github.io/cheip-os/index.html",
+        "title": "Cheip OS",
+        "description": "A new system for the phones and tablets their makers stopped updating: old Lumias and Android devices with an unlockable bootloader. Fast on 1 GB, private, updated over the air.",
+        "keyword": "OS",
+        "order": 2
+      }
+    ]
+  },
+  {
     "id": "collection-1795975955967",
     "title": "Skills/Plugins",
     "description": "Sorted by the job they do. Pick one row, add one plugin, and read the repo before you install.",
-    "order": 5,
+    "order": 8,
     "createdAt": "2026-11-29",
     "links": [
       {
@@ -669,105 +770,6 @@
     ]
   },
   {
-    "id": "collection-1796299198046",
-    "title": "Security and SEO",
-    "description": "Securtiy based audit or privacy collection for the web",
-    "order": 6,
-    "createdAt": "2026-12-03",
-    "links": [
-      {
-        "id": "link-1796299198047-185",
-        "url": "https://github.com/cloudflare/security-audit-skill",
-        "title": "Cloudflare Security Audit Skill",
-        "description": "GitHub repository containing code for a security audit skill developed by Cloudflare.",
-        "keyword": "Repository",
-        "order": 1
-      },
-      {
-        "id": "link-1796299258359-446",
-        "url": "https://github.com/OpenLabs-so/openanalytics",
-        "title": "OpenAnalytics",
-        "description": "Repository for the OpenAnalytics project hosted on GitHub by OpenLabs-so.",
-        "keyword": "software",
-        "order": 2
-      },
-      {
-        "id": "link-1796299374424-172",
-        "url": "https://app.openseo.so/",
-        "title": "OpenSEO",
-        "description": "OpenSEO is a web-based platform that helps users optimize their websites for search engines.",
-        "keyword": "SEO",
-        "order": 3
-      },
-      {
-        "id": "link-1796327573976-54",
-        "url": "https://checkvibe.dev/",
-        "title": "CheckVibe",
-        "description": "A web service that gets done a security check for your products",
-        "keyword": "Security",
-        "order": 4
-      }
-    ]
-  },
-  {
-    "id": "collection-1796327425507",
-    "title": "AI Resources",
-    "description": "Collection of sites or more about what can you do with your ai find stuffs on the internet that helps you out",
-    "order": 7,
-    "createdAt": "2026-12-03",
-    "links": [
-      {
-        "id": "link-1796327425507-670",
-        "url": "https://agenticskills.io",
-        "title": "Agentic Skills",
-        "description": "A website focused on resources and training for developing agentic skills.",
-        "keyword": "Skills",
-        "order": 1
-      },
-      {
-        "id": "link-1796453635946-589",
-        "url": "https://nod.n8n.io/",
-        "title": "nod.n8n.io",
-        "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials. On your machine, with your approval.",
-        "keyword": "automation",
-        "order": 2
-      },
-      {
-        "id": "link-1796454165066-568",
-        "url": "https://www.agentation.com/",
-        "title": "Agentation",
-        "description": "gentation turns UI annotations into structured context that AI coding agents can understand and act on. Click any element, add a note, and paste the output into Claude Code, Codex, Grok, or any AI tool.",
-        "keyword": "real-estate",
-        "order": 3
-      }
-    ]
-  },
-  {
-    "id": "collection-1796112250998",
-    "title": "Operating Systems",
-    "description": "Best Resources for OS",
-    "order": 8,
-    "createdAt": "2026-12-01",
-    "links": [
-      {
-        "id": "link-1796112250998-254",
-        "url": "https://lunariaos.com/",
-        "title": "Lunaria OS",
-        "description": "Lunaria OS offers an operating system platform. RELEASING SOON",
-        "keyword": "operating system",
-        "order": 1
-      },
-      {
-        "id": "link-1796657839846-610",
-        "url": "https://cheipstudio-cmyk.github.io/cheip-os/index.html",
-        "title": "Cheip OS",
-        "description": "A new system for the phones and tablets their makers stopped updating: old Lumias and Android devices with an unlockable bootloader. Fast on 1 GB, private, updated over the air.",
-        "keyword": "OS",
-        "order": 2
-      }
-    ]
-  },
-  {
     "id": "collection-1795864173910",
     "title": "Cloud & DevOps",
     "description": "All the curated links to the cloud based services and much more towards cloud community including DevOps",
@@ -797,23 +799,6 @@
         "description": "A detailed roadmap for devops roles",
         "keyword": "guide",
         "order": 3
-      }
-    ]
-  },
-  {
-    "id": "collection-1797865079462",
-    "title": "Videos to Watch",
-    "description": "A collection of must-watch videos over the internet",
-    "order": 10,
-    "createdAt": "2026-12-21",
-    "links": [
-      {
-        "id": "link-1797865079462-526",
-        "url": "https://youtu.be/eJZFUEQebbI",
-        "title": "China's Gen'z escape 9-5",
-        "description": "No Boss, No Money: The Raw Reality of China’s Gen-Z Freelancers",
-        "keyword": "video",
-        "order": 1
       }
     ]
   }
