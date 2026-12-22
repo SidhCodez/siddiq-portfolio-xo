@@ -240,5 +240,29 @@
       "· Data Portability: Implemented a custom JSON parser and generator, allowing users to share complex 90-day roadmaps via text files, bypassing the need for a complex template marketplace.",
       "· Built-in Virality: The Public Roadmap feature (a read-only, unauthenticated route) allows users to share their progress, serving as a passive, scalable marketing engine for the open-source project."
     ]
+  },
+  {
+    "slug": "notype",
+    "title": "Notype-for-linux",
+    "subtitle": "Native Rust + GTK4 application,",
+    "category": "UI ARCHITECTURE",
+    "year": "2026",
+    "role": "Open-Source-Contribution",
+    "clientOrOrg": "Contribution",
+    "displayOrder": 8,
+    "description": "Notype turns your voice into clean, punctuated text in whatever app you're in: Slack, Gmail, Cursor, Claude Code, your terminal, your notes. Hold Fn, talk, let go. The \"um\"s are gone, the names are spelled right, and the text is already there.",
+    "longDescription": "Typing is the slowest part of working on a computer. You speak about three times faster than you type, but most dictation either writes down every \"uh\" you say or charges a monthly fee to clean it up.\n\nNotype is small and honest. It's a native Mac app, not a web wrapper. It uses your own API key, so there is no Notype server. And it works with any OpenAI-compatible model, including one running on your own machine.\n\nInstallation (30-second setup)\n1. Get the app\nmacOS (Apple Silicon + Intel, macOS 13+)\n🔁 Launch week: I hope you reposted! As soon as we hit 500 reposts, I'll DM you the download link.\n\nOpen Notype.dmg, drag Notype into Applications, then right-click it and choose Open the first time.\n\nOr build it from source:\n\ngit clone https://github.com/nishant-Tiwari24/notype && cd notype\nmake run\nLinux (development preview, Rust + GTK4)\nWindows (development preview, Python)\n2. Add a free API key\nGet a free key from Groq and paste it into Notype's setup window. That's the only account you need.\n\n3. Bam, you're ready to go.\nHold  Fn              → talk, let go, it's typed\nTap   Command + Fn    → start a long dictation, tap again to stop\nSelect text + hold Fn → \"make this shorter\", and it's rewritten\nOn Windows, hold Ctrl + Shift + Space instead. On Linux, use the shortcut you approved in Notype's settings.\n\nWhy Notype Exists\nI built Notype to fix the ways typing and dictation get in the way of thinking.\n\n#1: Your Thoughts Outrun Your Fingers\n\"Writing is thinking on paper.\"\n\nWilliam Zinsser\n\nThe Problem: You know exactly what you want to say. Then you spend two minutes typing a Slack reply, a commit message or a prompt for your coding agent, and lose the thread halfway through.\n\nThe Fix is a key you hold:\n\nHold to talk: hold Fn, speak, let go. Text lands in the field you're in, in any app.\nTap to toggle: Command-Fn for long dictations, with a recording banner in the notch so you always know it's listening.\nCustom shortcuts: change both, double-tap to lock recording, or start in hold mode and add a modifier to latch into toggle mode without stopping.",
+    "tags": [
+      "notype",
+      "AI",
+      "Speech",
+      "text",
+      "transcribe"
+    ],
+    "metrics": "Background operation, native recording banners, a StatusNotifier indicator and opt-in AT-SPI insertion are implemented.",
+    "githubUrl": "https://github.com/nishant-Tiwari24/notype.git",
+    "featured": false,
+    "architectureNotes": [],
+    "keyOutcomes": []
   }
 ]
