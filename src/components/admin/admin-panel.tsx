@@ -66,7 +66,7 @@ interface FieldDef {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-[8px] border border-border-surface bg-bg px-3 py-2 font-inter text-sm text-ink outline-none focus:border-accent read-only:opacity-60";
+  "w-full rounded-[2px] border border-border-surface bg-bg px-3 py-2 font-inter text-sm text-ink outline-none focus:border-accent read-only:opacity-60";
 
 const TRAJECTORY_FIELDS: FieldDef[] = [
   { key: "period", label: "Period" },
@@ -374,7 +374,7 @@ function SortableEntry({
             disabled={entry.index === 0}
             aria-label={`Move ${entry.title} up`}
             title="Move up"
-            className="grid h-4 w-6 place-items-center rounded-[8px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+            className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
           >
             <CaretUp size={9} weight="bold" aria-hidden="true" />
           </button>
@@ -384,7 +384,7 @@ function SortableEntry({
             disabled={entry.index === lastIndex}
             aria-label={`Move ${entry.title} down`}
             title="Move down"
-            className="grid h-4 w-6 place-items-center rounded-[8px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+            className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
           >
             <CaretDown size={9} weight="bold" aria-hidden="true" />
           </button>
@@ -886,7 +886,7 @@ function CertificationsTab({
                   event.target.value = "";
                   if (file) void upload(file);
                 }}
-                className="font-inter text-xs text-muted file:mr-3 file:rounded-[8px] file:border file:border-border-surface file:bg-surface file:px-3 file:py-2 file:font-inter file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-ink"
+                className="font-inter text-xs text-muted file:mr-3 file:rounded-[2px] file:border file:border-border-surface file:bg-surface file:px-3 file:py-2 file:font-inter file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-ink"
               />
               {uploading && (
                 <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
@@ -908,7 +908,7 @@ function CertificationsTab({
               <img
                 src={selectedItem.image}
                 alt=""
-                className="h-28 max-w-[240px] rounded-[8px] border border-border-surface bg-bone object-contain p-1"
+                className="h-28 max-w-[240px] rounded-[2px] border border-border-surface bg-bone object-contain p-1"
               />
             )}
           </div>

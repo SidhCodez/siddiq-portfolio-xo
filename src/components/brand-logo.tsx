@@ -10,37 +10,39 @@ export function BrandLogo({ className = "", showWordmark = true }: BrandLogoProp
   return (
     <Link
       href="/"
-      className={`group flex items-center gap-2 focus:outline-none ${className}`}
+      className={`group flex items-center gap-4 focus:outline-none ${className}`}
       aria-label="Siddiq — Home"
     >
-      {showWordmark ? (
-        <span className="flex items-baseline gap-1.5 leading-none">
-          <span className="font-fraunces text-[30px] font-semibold italic leading-none tracking-[-0.055em] text-current transition-colors duration-300 group-hover:text-accent">
-            Siddiq
-          </span>
-          <span
-            aria-hidden="true"
-            className="mb-0.5 inline-block h-2 w-2 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125"
-          />
-        </span>
-      ) : (
+      {/* 
+        Brand Kit Mark:
+        Rotated square (diamond) outline, 1.4px stroke, with a solid centre dot.
+        Minimum size 20px. Clear space: mark height on every side minimum.
+      */}
+      <div className="relative flex items-center justify-center p-2 flex-shrink-0">
         <svg
-          width="24"
-          height="24"
+          width="22"
+          height="22"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="text-accent transition-transform duration-300 group-hover:scale-105"
-          aria-hidden="true"
         >
+          {/* Diamond outline */}
           <path
             d="M 12 2.5 L 21.5 12 L 12 21.5 L 2.5 12 Z"
             stroke="currentColor"
             strokeWidth="1.4"
             strokeLinejoin="round"
           />
+          {/* Centre solid dot */}
           <circle cx="12" cy="12" r="2.2" fill="currentColor" />
         </svg>
+      </div>
+
+      {showWordmark && (
+        <span className="font-fraunces font-medium italic text-[21px] text-ink leading-none tracking-tight transition-colors">
+          Siddiq
+        </span>
       )}
     </Link>
   );

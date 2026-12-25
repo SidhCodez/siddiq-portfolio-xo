@@ -1,122 +1,113 @@
-# DESIGN.md — Siddiq Portfolio (Editorial Night & Paper)
+# DESIGN.md — Siddiq Portfolio
 
-This visual system was reshaped from a `dembrandt` extraction of
-[guiferreira.com/en](https://guiferreira.com/en/) (v0.44.0, 2026-12-24).
-Raw evidence lives in `design-reference/guiferreira/` (`DESIGN.md`,
-`theme.css`, `shadcn.css`, `dembrandt-tokens.json`, `screenshot.png`).
-The implementation lives in `src/app/globals.css`, `tailwind.config.ts`,
-`src/components/sections/`, and `src/app/layout.tsx`.
+The visual system this site actually ships, recorded so the next change belongs with the rest.
+Written against the implementation in `src/app/globals.css`, `tailwind.config.ts` and `src/components/sections/`, following the [Impeccable](https://impeccable.style) `document`/`harden` practice.
 
 ## 1. Identity
 
-Folio-front editorial: deep-night covers alternating with warm paper
-interiors. Oversized Bricolage Grotesque headlines mix with light Fraunces
-serif phrases in vermilion. Hairline grids and crosshairs sit behind the
-content; rounding is soft (8–19px) and buttons are compact, uppercase, and
-tracked.
+Editorial, restrained, architectural. Charcoal-black and saffron, hairline rules, one display face, one utility face, no rounded-pill shapes, no drop shadows beyond a 1px lift, no gradients except the hero bloom.
+
+The page should read like a printed folio: a masthead line, a numbered index, generous margins, and type doing most of the work.
 
 ## 2. Colour
 
-Tokens are CSS variables on `:root` (paper, default) and overridden under
-`[data-theme="dark"]`. `.night-surface` opts a subtree into the night tokens
-(the hero, footer, and mobile drawer use it regardless of page theme).
+All colour is a CSS variable on `:root` and overridden under `[data-theme="light"]`.
 
-| Token | Paper (default) | Night | Use |
+| Token | Dark (default) | Light | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#F2EDE4` | `#0E0D12` | Page ground / cover |
-| `--surface` | `#EBE4D8` | `#16141B` | Raised cards, inputs |
-| `--ink` | `#16141B` | `#F2EDE4` | Primary text |
-| `--accent` | `#FF4F2B` | `#FF4F2B` | Vermilion: rules, accents, CTAs |
-| `--accent-strong` | `#D94325` | `#FF6B4A` | Hover / active accent |
-| `--accent-ink` | `#16141B` | `#16141B` | Text on vermilion fills |
-| `--secondary` | `#B3A596` | `#B3A596` | Supporting tags, bust tones |
-| `--muted` | `#625D55` | `#AAA49D` | Secondary copy, labels |
-| `--border-subtle` | `rgba(22,20,27,.09)` | `rgba(242,237,228,.1)` | Micro hairlines |
-| `--border-surface` | `#D8CDC0` | `rgba(242,237,228,.16)` | Structural rules |
-| `--border-strong` | `rgba(255,79,43,.45)` | `rgba(255,79,43,.5)` | Emphasis borders |
-| `--paper` / `--night` | `#F2EDE4` / `#0E0D12` | fixed | Cover/paper pair |
+| `--bg` | `#0B0A07` | `#FAF5EA` | Page ground |
+| `--surface` | `#16130D` | `#F0E7D6` | Raised cards, nav glass fill |
+| `--ink` | `#F4EDDF` | `#1C1710` | Primary text |
+| `--accent` | `#E0A24A` | `#A45E10` | Saffron: rules of emphasis, links, focus |
+| `--accent-strong` | `#F2C26F` | `#743F05` | Hover and active accent states |
+| `--secondary` | `#8EA582` | `#4F6B52` | Sage: supporting tags and highlights |
+| `--muted` | `#B8AC98` | `#6F6252` | Secondary text, labels |
+| `--border-subtle` | `rgba(244,237,223,.07)` | `rgba(28,23,16,.08)` | Micro hairlines |
+| `--border-surface` | `#2A241A` | `#E3D6C2` | Structural rules |
+| `--border-strong` | `rgba(224,162,74,.4)` | `rgba(164,94,16,.4)` | Outlined numerals, emphasis borders |
+| `--success` | `oklch(0.765 0.177 163.223)` | `oklch(0.432 0.095 166.913)` | Completed status text only |
+| `--warning` | `oklch(0.828 0.189 84.429)` | `oklch(0.473 0.137 46.201)` | Ongoing / in-progress status text only |
+
+Tailwind exposes them as `bg-bg`, `text-ink`, `text-muted`, `text-accent`, `text-secondary`, `text-success`, `text-warning`, `border-border-surface`, `border-border-subtle`.
 
 Rules
-- Vermilion is a signal, never a large fill except the primary CTA and the
-  accent phrase inside a headline. Text on vermilion is always `#16141B`.
-- The hero and footer are always night surfaces; body sections follow the
-  active theme (paper by default, night when toggled).
-- Contrast: paper/ink is 15.66:1 (AAA); ink/vermilion is 5.57:1 (AA).
+- Accent is an exception, never a fill for large areas. One accent element per viewport band.
+- Never tint text with a colour the eye must work to read: secondary copy is `--muted`, not `--accent`.
+- The hero follows the active theme. It carries its own ground (`--bg`) and is the one place the full saffron ramp appears.
 
 ## 3. Typography
 
-Both faces are self-hosted WOFF2 in `src/app/fonts/` and loaded via
-`next/font/local` in `src/app/layout.tsx`.
-
-- **Bricolage Grotesque Variable** (`--font-bricolage`, Tailwind `font-display`,
-  `font-inter` legacy alias): weights 200–800. Used for uppercase display
-  headlines (`font-extrabold`, tracking `-0.045em`, leading `0.90`), UI
-  labels, and body copy.
-- **Fraunces Variable** (`--font-fraunces`, Tailwind `font-fraunces` /
-  `font-serif`): normal + italic. Used at light 300 for the vermilion accent
-  phrases inside headlines (`.serif-accent`, `normal-case`) and for editorial
-  lead paragraphs and large numerals.
-- Utility labels: uppercase, `text-[10px]`–`text-[11px]`, `font-bold`,
-  `tracking-eyebrow` (`0.16em`).
-- Body: `text-sm`–`text-base`, `leading-relaxed`, max width `54–58ch`.
+- `font-fraunces` and `font-inter` both resolve to the self-hosted **Cabinet Grotesk variable** face (`--font-cabinet`). The naming is historical; treat `font-fraunces` as "display" and `font-inter` as "utility".
+- Display: `font-medium`, tracking from `-0.04em` (h2) to `-0.08em` (hero h1), `leading-[0.86]`.
+- Utility/labels: uppercase, `text-[9px]`–`text-xs`, `font-bold`, `tracking-eyebrow` (`0.18em`).
+- Body: `text-sm`–`text-lg`, `leading-relaxed`, `max-w-[45ch]`–`[46ch]`.
 
 Rules
-- Headlines are two-tone: grotesque uppercase in ink/paper + one Fraunces
-  light phrase in vermilion (`SectionHeading`, `HeroSection`, footer).
-- Fluid sizes use `clamp()`; minimums must fit a 320px viewport.
-- Never set `whitespace-nowrap` on a headline; use `text-balance`.
-- `--font-cabinet` is kept as an alias of `--font-bricolage` for legacy
-  component CSS (`fan-deck`, `glass-folder`, `process-stepper`).
+- Fluid sizes use `clamp(min, vw, max)`; minimums must survive a 320px viewport.
+- Never set `whitespace-nowrap` on a headline line. Long names, translations and 200% zoom must wrap, not overflow.
+- Use `text-balance` on headlines of two lines or fewer.
 
 ## 4. Layout
 
-- Content width: `max-w-[1360px]` (nav `1500px`), inset `px-4 sm:px-6 lg:px-8`.
-- Sections: `py-24 md:py-36`, separated by hairline `border-border-surface`.
-- Background: fixed `180px` folio grid (`GridVignetteBackground`) plus
-  crosshair marks (`folio-crosshairs`); hero/footer carry their own grid and
-  orbital arcs.
-- Radii: cards `19.2px` (`rounded-[19px]`), controls/buttons `10px`,
-  small tags `8px`, pills/steps `999px` only where circular.
+- Content width: `max-w-[1360px]`, inset by `px-4 sm:px-6 lg:px-8`.
+- Section rhythm: hairline rule + generous vertical space; sections are separated by borders, not by background changes.
+- Radii: `rounded-btn`/`rounded-card` = 2–3px. Nothing is pill-shaped.
 - Grids degrade 4 → 2 → 1.
 
 ## 5. Motion
 
-- Curve: `cubic-bezier(0.16, 1, 0.3, 1)` (`ease-editorial`); durations
-  0.2s–0.7s.
-- Hero content enters via CSS keyframes (`.hero-enter`), so the resting copy
-  is server-rendered readable. `KineticGrid` provides cursor-reactive
-  linework and renders a static frame under reduced motion.
-- Every animation must respect `prefers-reduced-motion`.
+- Curve is `cubic-bezier(0.16, 1, 0.3, 1)` (`ease-editorial`), durations 0.2s (micro) to 0.7s (entrance).
+- Entrances: opacity + 12–18px travel, staggered by 0.08–0.2s. Never bounce, never spring on layout.
+- Hero entrances are CSS keyframes (`.hero-enter` + `--up`/`--right`), not JS-set initial styles: the server sends the resting, readable state, so the copy survives a failed or blocked hydration. Do not reintroduce `initial={{ opacity: 0 }}` on above-the-fold content.
+- Every animation must pass `prefers-reduced-motion`: entrances collapse to a static state, looping/`requestAnimationFrame` work does not run.
+- Continuous work (the hero gradient) pauses when the section is off-screen or the tab is hidden.
 
 ## 6. Components
 
-- `.btn-primary` — vermilion fill, `#16141B` label, 46px min height, 10px
-  radius, uppercase `11.5px` bold tracked, slight lift + glow on hover.
-- `.btn-secondary` — transparent, ink-tinted border, 10px radius, fills with
-  6% ink on hover.
-- `.nav-glass` — fixed top bar; transparent over the night hero, frosted
-  surface once scrolled.
-- `.night-surface` — token scope for night covers (background `#0E0D12`).
-- `SectionHeading` — vermilion rule + kicker, display headline with
-  `serif-accent`, optional lead; centered or left aligned.
-- Focus ring: `2px solid var(--accent)` with 2px offset on `:focus-visible`.
-- Skip link, command palette (`cmdk`), PWA install prompt inherit the tokens.
+- `.btn-primary` — saffron fill, `--bg` label, 44px min height, 2px radius, 1px lift on hover.
+- `.btn-secondary` — transparent, `--muted` border that darkens to `--ink` on hover.
+- `.nav-glass` — fixed, translucent `--surface`, hairline border, blur.
+- `.skip-link` — visible on focus only.
+- Focus ring: global `outline: 2px solid var(--accent); outline-offset: 2px` on `:focus-visible`.
+- Eyebrow/kicker: uppercase utility text with a short accent rule where it introduces a large block.
 
-## 7. Hero & footer contracts
+## 7. Hero contract (`src/components/sections/hero-section.tsx`)
 
-- **Hero** (`src/components/sections/hero-section.tsx`): `#hero` is a
-  `.night-surface` containing `KineticGrid` (canvas + interactive grid),
-  folio grid/crosshairs, orbital SVG arcs, centered kicker, two-line mixed
-  headline (“Quiet Luxury, Engineered / Beyond the Obvious.”), Fraunces
-  lead, primary/secondary CTAs, three-item meta strip, and a bottom status
-  rule.
-- **Footer** (`src/components/footer.tsx`): `.night-surface` folio grid,
-  mixed display CTA (“Let’s build something deliberate.”), email/copy
-  actions, directory + channels columns, status chip, and bottom bar with
-  brand, edition line, install prompt, and back-to-top.
-- **Navigation** (`src/components/navigation.tsx`): fixed full-width bar;
-  on the cover routes before scroll it borrows `.night-surface` tokens with a
-  transparent background, then switches to `nav-glass`. Center column holds
-  the uppercase index with a tracked tagline; right side holds search, theme
-  toggle, handle, résumé, and the vermilion Contact CTA. Mobile opens a
-  full-screen night drawer with indexed Fraunces links and focus trapping.
+Layer order, bottom to top. Do not reorder; each layer exists for a reason.
+
+1. `z-0` — `AnimatedGradientBackground`: saffron-on-charcoal radial ramp, breathing at 0.05%/frame, 7-point range, screened over the charcoal ground, gently parallaxed on scroll.
+2. `z-[1]` — SVG `feTurbulence` grain at 4.5% opacity, `mix-blend-overlay`. Stops the gradient reading as a plastic wash.
+3. `z-[2]` — radial scrim from transparent (22%) to `#0B0A07` (100%). Guarantees text contrast at the edges.
+4. `z-10` — content: masthead, headline, sub-copy, CTAs, meta rail, spec aside, footer strip.
+5. `z-10` — 1px scroll-progress hairline pinned to the section's bottom edge.
+
+Content rules
+- Headline: two blocks, second block optional at very small widths; wraps freely. Its size is capped by viewport height (`min(8.4vw, 12svh)`) and the shell's top padding is `clamp(6.5rem,12.5svh,8rem)`, so the whole hero still fits a 700px-tall laptop instead of scrolling the footer strip away.
+- The shell's top padding also keeps the masthead clear of the fixed nav at every height; never drop it below `6.5rem`.
+- The meta rail (Focus / Stack / Timezone) is `md` and up only.
+- The spec aside (index row, principle, two stats) is `lg` and up only, and stretches to the full height of its grid row so its hairline rule anchors the column. No outlined numerals or other ornament behind its copy.
+- Status dot pulses; `motion-reduce:animate-none`.
+- Availability copy is honest: "Available for select work". Do not invent slots, rates or client names.
+
+## 8. Accessibility floors
+
+- Contrast: body copy ≥ 4.5:1 against its real backdrop; the hero scrim exists to keep this true over the bloom.
+- Targets: 44px minimum on all interactive elements.
+- Everything decorative is `aria-hidden="true"` and `pointer-events-none`.
+- Keyboard: skip link first, visible focus everywhere, no keyboard traps in the mobile drawer.
+
+## 9. Harden checklist for any hero/section change
+
+- 320px wide, 200% zoom, 1000px tall — does anything overflow horizontally? (Check `overflow-x` on `body`.)
+- Long translated strings in the masthead and CTA labels — do they wrap or truncate deliberately?
+- Reduced motion on — is anything still looping?
+- Background tab for a minute — is the rAF loop idling?
+- Gradient/WebGL failure — is there a solid ground underneath?
+- Screen reader order: masthead → headline → sub-copy → CTAs → meta rail → aside.
+
+## 10. Do not
+
+- No purple-to-blue gradients, no glassmorphism cards nested in cards, no rounded-square icon above every heading.
+- No more than two typefaces, no more than one accent hue (sage is a supporting neutral, not a second accent).
+- No shadow stacks to fake depth; use hairlines and space.
+- No new colour token without adding it to both themes and to this file.

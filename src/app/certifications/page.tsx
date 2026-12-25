@@ -68,14 +68,17 @@ export default function CertificationsPage() {
         <ScrollReveal yOffset={16}>
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
-              <span className="h-px w-7 shrink-0 bg-accent" aria-hidden="true" />
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
               <span className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
                 CREDENTIALS · {String(total).padStart(2, "0")} VERIFIED
               </span>
             </div>
 
-            <h1 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
-              Proof, <span className="serif-accent normal-case">on the record.</span>
+            <h1 className="font-fraunces text-4xl font-semibold leading-[1.06] text-ink sm:text-5xl md:text-6xl">
+              Proof, <span className="italic text-accent">on the record.</span>
             </h1>
 
             <p className="max-w-[54ch] font-inter text-base leading-relaxed text-muted sm:text-lg">

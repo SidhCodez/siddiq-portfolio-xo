@@ -13,9 +13,9 @@ export default function OfflinePage() {
     <section className="relative flex min-h-[70dvh] items-center justify-center px-4 py-24 sm:px-6 lg:px-8">
       <div className="pointer-events-none absolute inset-0 editorial-grid-lines opacity-40" />
 
-      <div className="relative w-full max-w-xl rounded-[8px] border border-border-surface bg-surface/60 p-8 backdrop-blur-sm sm:p-12">
+      <div className="relative w-full max-w-xl rounded-[2px] border border-border-surface bg-surface/60 p-8 backdrop-blur-sm sm:p-12">
         <div className="mb-8 flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-[8px] border border-border-strong bg-bg text-accent">
+          <span className="flex h-12 w-12 items-center justify-center rounded-[2px] border border-border-strong bg-bg text-accent">
             <WifiSlash size={22} weight="regular" aria-hidden="true" />
           </span>
           <div className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">

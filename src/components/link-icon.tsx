@@ -46,7 +46,7 @@ export function LinkIcon({
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[8px] border border-border-surface bg-bg font-mono text-[10px] text-muted ${className}`}
+        className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-border-surface bg-bg font-mono text-[10px] text-muted ${className}`}
       >
         {title.trim().charAt(0).toUpperCase() || "•"}
       </span>
@@ -64,7 +64,7 @@ export function LinkIcon({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`h-5 w-5 shrink-0 rounded-[8px] border border-border-surface bg-bg object-contain p-0.5 ${className}`}
+      className={`h-5 w-5 shrink-0 rounded-[2px] border border-border-surface bg-bg object-contain p-0.5 ${className}`}
     />
   );
 }

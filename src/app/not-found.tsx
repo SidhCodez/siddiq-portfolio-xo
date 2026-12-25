@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="absolute inset-0 editorial-grid-lines opacity-30 pointer-events-none" />
 
       <div className="relative max-w-[860px] mx-auto w-full">
-        <div className="rounded-[19px] border border-border-surface bg-surface p-8 sm:p-12 md:p-16 space-y-10">
+        <div className="rounded-[3px] border border-border-surface bg-surface p-8 sm:p-12 md:p-16 space-y-10">
           <div className="flex items-center justify-between border-b border-border-surface pb-5">
             <span className="inline-flex items-center gap-2 font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
               <Compass size={15} />

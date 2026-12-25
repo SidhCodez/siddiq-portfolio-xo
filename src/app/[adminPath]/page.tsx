@@ -40,14 +40,14 @@ export default async function AdminPage({ params }: AdminPageProps) {
 
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
-        <div className="w-full max-w-lg space-y-4 rounded-[19px] border border-border-surface bg-surface p-8">
+        <div className="w-full max-w-lg space-y-4 rounded-[3px] border border-border-surface bg-surface p-8">
           <h1 className="font-fraunces text-2xl font-semibold text-ink">
             Admin is not configured
           </h1>
           <p className="font-inter text-sm text-muted">
             Add these to <code>.env.local</code>, then restart the dev server:
           </p>
-          <pre className="overflow-x-auto rounded-[8px] bg-bg p-4 font-mono text-[11px] leading-relaxed text-ink">
+          <pre className="overflow-x-auto rounded-[2px] bg-bg p-4 font-mono text-[11px] leading-relaxed text-ink">
 {`ADMIN_PATH=<a-long-random-path>
 ADMIN_ALLOWLIST=you@example.com
 ADMIN_PASSWORD_HASH=<npm run admin:hash -- "your password">

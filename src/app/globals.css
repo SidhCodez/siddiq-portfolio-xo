@@ -2,94 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Design tokens — updated from the dembrandt extraction of guiferreira.com.
- * See DESIGN.md and design-reference/guiferreira/ for the raw evidence.
- *
- * The site's native posture is paper (warm cream) with deep-night ink and a
- * single vermilion accent. The hero and footer opt into the night palette via
- * `.night-surface`, so the page alternates between dark folio covers and
- * paper interior spreads.
- */
 :root {
-  /* Paper (default) */
-  --bg: #f2ede4;
-  --paper: #f2ede4;
-  --night: #0e0d12;
-  --surface: #ebe4d8;
-  --surface-strong: #e2d9ca;
-  --ink: #16141b;
-  --accent: #ff4f2b;
-  --accent-strong: #d94325;
-  --accent-ink: #16141b;
-  --secondary: #b3a596;
-  --muted: #625d55;
-  --muted-soft: #8a8379;
+  /* Default: Dark Mode (Ink & Saffron) */
+  --bg: #0B0A07;
+  --surface: #16130D;
+  --ink: #F4EDDF;
+  --accent: #E0A24A;
+  --accent-strong: #F2C26F;
+  --secondary: #8EA582;
+  --muted: #B8AC98;
 
-  --border-subtle: rgba(22, 20, 27, 0.09);
-  --border-surface: #d8cdc0;
-  --border-strong: rgba(255, 79, 43, 0.45);
-  --muted-foreground: rgba(22, 20, 27, 0.08);
-  --success: #1f7a5a;
-  --warning: #b45309;
+  --border-subtle: rgba(244, 237, 223, 0.07);
+  --border-surface: #2A241A;
+  --border-strong: rgba(224, 162, 74, 0.4);
+  --muted-foreground: rgba(244, 237, 223, 0.08);
+  --success: oklch(0.765 0.177 163.223);
+  --warning: oklch(0.828 0.189 84.429);
 
-  --selection-bg: #ff4f2b;
-  --selection-text: #16141b;
-
-  /* Legacy alias: components still reference --font-cabinet. */
-  --font-cabinet: var(--font-bricolage);
+  --selection-bg: #E0A24A;
+  --selection-text: #0B0A07;
 }
 
-[data-theme="dark"],
-.dark {
-  /* Night */
-  --bg: #0e0d12;
-  --paper: #f2ede4;
-  --night: #0e0d12;
-  --surface: #16141b;
-  --surface-strong: #1e1c25;
-  --ink: #f2ede4;
-  --accent: #ff4f2b;
-  --accent-strong: #ff6b4a;
-  --accent-ink: #16141b;
-  --secondary: #b3a596;
-  --muted: #aaa49d;
-  --muted-soft: #7f7a74;
+[data-theme="light"],
+.light {
+  /* Light Mode (Bone & Burnt Saffron) */
+  --bg: #FAF5EA;
+  --surface: #F0E7D6;
+  --ink: #1C1710;
+  --accent: #A45E10;
+  --accent-strong: #743F05;
+  --secondary: #4F6B52;
+  --muted: #6F6252;
 
-  --border-subtle: rgba(242, 237, 228, 0.1);
-  --border-surface: rgba(242, 237, 228, 0.16);
-  --border-strong: rgba(255, 79, 43, 0.5);
-  --muted-foreground: rgba(242, 237, 228, 0.08);
-  --success: #5fd3a5;
-  --warning: #f2c26f;
+  --border-subtle: rgba(28, 23, 16, 0.08);
+  --border-surface: #E3D6C2;
+  --border-strong: rgba(164, 94, 16, 0.4);
+  --muted-foreground: rgba(28, 23, 16, 0.08);
+  --success: oklch(0.432 0.095 166.913);
+  --warning: oklch(0.473 0.137 46.201);
 
-  --selection-bg: #ff4f2b;
-  --selection-text: #16141b;
-}
-
-/* Night cover scope: used by the hero, footer, and mobile drawer regardless of
-   the active page theme. */
-.night-surface {
-  --bg: #0e0d12;
-  --paper: #f2ede4;
-  --night: #0e0d12;
-  --surface: #16141b;
-  --surface-strong: #1e1c25;
-  --ink: #f2ede4;
-  --accent: #ff4f2b;
-  --accent-strong: #ff6b4a;
-  --accent-ink: #16141b;
-  --secondary: #b3a596;
-  --muted: #aaa49d;
-  --muted-soft: #7f7a74;
-  --border-subtle: rgba(242, 237, 228, 0.1);
-  --border-surface: rgba(242, 237, 228, 0.16);
-  --border-strong: rgba(255, 79, 43, 0.5);
-  --muted-foreground: rgba(242, 237, 228, 0.08);
-  --selection-bg: #ff4f2b;
-  --selection-text: #16141b;
-  background-color: var(--bg);
-  color: var(--ink);
+  --selection-bg: #A45E10;
+  --selection-text: #FAF5EA;
 }
 
 * {
@@ -106,13 +59,11 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-bricolage), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  font-family: var(--font-cabinet), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100dvh;
   margin: 0;
   padding: 0;
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-x: hidden;
 }
 
@@ -121,6 +72,7 @@ body {
   color: var(--selection-text);
 }
 
+/* Subtle architectural scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -130,39 +82,22 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-surface);
-  border-radius: 999px;
+  background: var(--surface);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--muted);
 }
 
-/* Architectural hairline grid — paper and night inherit the right line tone. */
+/* Clean architectural hairline grid */
 .editorial-grid-lines {
   background-size: 72px 72px;
   background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+                    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
 }
 
-/* Large folio grid used behind the hero and main sections. */
-.folio-grid {
-  background-size: 180px 180px;
-  background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-}
-
-/* Plus marks at grid intersections, echoing the reference site's crosshairs. */
-.folio-crosshairs {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M90 83v14M83 90h14' stroke='%2316141b' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-.night-surface .folio-crosshairs {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M90 83v14M83 90h14' stroke='%23f2ede4' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E");
-}
-
-/* Kinetic hero canvas — fades the grid into the page edges. */
+/* Kinetic hero canvas — fades the grid into the page edges */
 .kinetic-grid-canvas {
   -webkit-mask-image: radial-gradient(125% 105% at 50% 38%, #000 42%, transparent 100%);
   mask-image: radial-gradient(125% 105% at 50% 38%, #000 42%, transparent 100%);
@@ -198,19 +133,6 @@ body {
   .hero-enter {
     animation: none;
   }
-}
-
-/* Serif display helper: Fraunces light italic mixed into grotesque headlines. */
-.serif-accent {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: -0.035em;
-  color: var(--accent);
-}
-
-.serif-accent--italic {
-  font-style: italic;
 }
 
 /* First-load brand intro */
@@ -279,36 +201,32 @@ body {
   }
 }
 
-/* Design System Buttons — vermilion fill, 10px radius, uppercase tracked label. */
+/* Design System Buttons */
 .btn-primary {
   background: var(--accent);
-  color: #16141b;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  min-height: 46px;
-  padding: 0 22px;
-  font-family: var(--font-bricolage), sans-serif;
+  color: var(--bg);
+  border: 0;
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0 26px;
+  font-family: var(--font-cabinet), sans-serif;
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 16px 34px -18px rgba(255, 79, 43, 0.9);
 }
 
 .btn-primary:active {
@@ -318,31 +236,28 @@ body {
 .btn-secondary {
   background: transparent;
   color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  border-radius: 10px;
-  min-height: 46px;
-  padding: 0 22px;
-  font-family: var(--font-bricolage), sans-serif;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0 26px;
+  font-family: var(--font-cabinet), sans-serif;
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
 }
 
 .btn-secondary:hover {
   border-color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  background: var(--surface);
   transform: translateY(-1px);
 }
 
@@ -351,17 +266,29 @@ body {
 }
 
 .nav-glass {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  border-color: var(--border-surface);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 14px 44px -28px rgba(0, 0, 0, 0.55);
+  position: fixed;
+  z-index: 50;
+  top: 0.75rem;
+  left: 50%;
+  width: calc(100% - 1.5rem);
+  max-width: 1440px;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.3);
   transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
 
+@media (min-width: 640px) {
+  .nav-glass { top: 1rem; width: calc(100% - 2.5rem); }
+}
+
 .nav-glass--scrolled {
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  border-color: var(--border-surface);
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 44px rgba(0, 0, 0, 0.38);
 }
 
 /* Keyboard accessibility — skip link */
@@ -372,13 +299,13 @@ body {
   z-index: 200;
   transform: translateY(-200%);
   background: var(--accent);
-  color: #16141b;
+  color: var(--bg);
   padding: 10px 16px;
-  border-radius: 10px;
-  font-family: var(--font-bricolage), sans-serif;
+  border-radius: 2px;
+  font-family: var(--font-cabinet), sans-serif;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.2s ease;
@@ -398,10 +325,10 @@ body {
 /* Command palette (cmdk) */
 [cmdk-group-heading] {
   padding: 12px 12px 6px;
-  font-family: var(--font-bricolage), sans-serif;
+  font-family: var(--font-cabinet), sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -411,7 +338,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: 2px;
   border: 1px solid transparent;
   cursor: pointer;
   user-select: none;
@@ -493,7 +420,7 @@ body {
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--fd-line);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--fd-surface);
   color: var(--fd-ink);
   text-align: left;
@@ -563,7 +490,7 @@ body {
 }
 
 .fd__meta {
-  font-family: var(--font-bricolage), sans-serif;
+  font-family: var(--font-cabinet), sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -572,7 +499,7 @@ body {
 }
 
 .fd__title {
-  font-family: var(--font-bricolage), sans-serif;
+  font-family: var(--font-cabinet), sans-serif;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.2;

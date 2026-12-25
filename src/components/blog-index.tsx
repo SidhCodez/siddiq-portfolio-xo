@@ -84,15 +84,12 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
         {/* Page Header */}
         <ScrollReveal yOffset={16}>
           <div className="space-y-4 max-w-3xl">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-7 shrink-0 bg-accent" aria-hidden="true" />
-              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-                TALK/RESOURCES · {posts.length} PUBLICATIONS
-              </div>
+            <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
+              TALK/RESOURCES · {posts.length} PUBLICATIONS
             </div>
-            <h1 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
-              Talks &amp; resources on{" "}
-              <span className="serif-accent normal-case">software, design, and speed.</span>
+            <h1 className="font-fraunces text-4xl sm:text-5xl md:text-6xl text-ink font-semibold leading-[1.08]">
+              Talks & resources on software, <br />
+              <span className="italic text-accent">design, and speed.</span>
             </h1>
             <p className="font-inter text-base sm:text-lg text-muted max-w-[54ch] leading-relaxed">
               In-depth investigations into digital product architecture, quiet luxury design
@@ -103,7 +100,7 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
 
         {/* Categories & Filter Bar */}
         <ScrollReveal delay={0.1} yOffset={16}>
-          <div className="p-4 rounded-[19px] border border-border-surface bg-surface flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-[3px] border border-border-surface bg-surface flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {categoryOptions.map((cat) => {
                 const isSelected = selectedCategory === cat;
@@ -113,9 +110,9 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
                     aria-pressed={isSelected}
-                    className={`px-3.5 py-1.5 rounded-[8px] font-inter text-[11px] font-bold tracking-eyebrow uppercase transition-all ${
+                    className={`px-3.5 py-1.5 rounded-[2px] font-inter text-[11px] font-bold tracking-eyebrow uppercase transition-all ${
                       isSelected
-                        ? "bg-accent text-accent-ink"
+                        ? "bg-accent text-bg"
                         : "bg-bg text-muted hover:text-ink border border-border-surface"
                     }`}
                   >
@@ -140,7 +137,7 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search talks & resources..."
-                className="w-full pl-9 pr-4 py-2 rounded-[8px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-xs transition-colors focus:outline-none focus:border-accent"
+                className="w-full pl-9 pr-4 py-2 rounded-[2px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-xs transition-colors focus:outline-none focus:border-accent"
               />
             </div>
           </div>
@@ -149,16 +146,16 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
         {/* Blog Post List */}
         <div className="space-y-6">
           {filteredBlogs.length === 0 ? (
-            <p className="rounded-[19px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+            <p className="rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
               No articles match this search yet.
             </p>
           ) : null}
           {filteredBlogs.map((post, idx) => (
             <ScrollReveal key={post.slug} delay={0.06 * idx} yOffset={18}>
-              <article className="group rounded-[19px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 p-7 sm:p-9 space-y-6">
+              <article className="group rounded-[3px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 p-7 sm:p-9 space-y-6">
                 {post.coverImage ? (
                   // eslint-disable-next-line @next/next/no-img-element -- optional CMS image URLs are validated as http(s)
-                  <img src={post.coverImage} alt={post.title} loading="lazy" className="max-h-72 w-full rounded-[8px] border border-border-surface object-cover" />
+                  <img src={post.coverImage} alt={post.title} loading="lazy" className="max-h-72 w-full rounded-[2px] border border-border-surface object-cover" />
                 ) : null}
                 {/* Meta Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-surface pb-4">
@@ -183,7 +180,7 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
                     type="button"
                     onClick={(e) => handleShare(post, e)}
                     aria-label={`Share ${post.title}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-border-surface bg-bg text-muted hover:text-ink hover:border-accent transition-all text-xs font-inter font-medium active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-border-surface bg-bg text-muted hover:text-ink hover:border-accent transition-all text-xs font-inter font-medium active:scale-95"
                   >
                     {copiedSlug === post.slug ? (
                       <>
@@ -201,7 +198,7 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
 
                 {/* Article Headline & Summary */}
                 <div className="space-y-3">
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+                  <h2 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="group-hover:text-accent transition-colors block"
@@ -225,7 +222,7 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-[8px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
+                        className="px-2 py-0.5 rounded-[2px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
                       >
                         #{tag}
                       </span>
@@ -247,8 +244,8 @@ export function BlogIndex({ posts, categories }: BlogIndexProps) {
 
         {/* Empty State */}
         {filteredBlogs.length === 0 && (
-          <div className="p-12 text-center rounded-[19px] border border-border-surface bg-surface space-y-3">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
+          <div className="p-12 text-center rounded-[3px] border border-border-surface bg-surface space-y-3">
+            <h2 className="font-fraunces text-2xl text-ink font-semibold">
               No talks or resources match your query
             </h2>
             <p className="font-inter text-sm text-muted">

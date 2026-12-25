@@ -80,7 +80,7 @@ export function ServiceWorkerRegister() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-4 right-4 z-[70] mx-auto flex max-w-md items-center justify-between gap-4 rounded-[8px] border border-border-surface bg-surface px-4 py-3 shadow-2xl sm:left-auto sm:right-6"
+      className="fixed bottom-4 left-4 right-4 z-[70] mx-auto flex max-w-md items-center justify-between gap-4 rounded-[2px] border border-border-surface bg-surface px-4 py-3 shadow-2xl sm:left-auto sm:right-6"
     >
       <p className="font-inter text-xs font-medium text-ink">
         A new version is available.
@@ -92,7 +92,7 @@ export function ServiceWorkerRegister() {
             setUpdateReady(false);
             window.location.reload();
           }}
-          className="rounded-[8px] border border-border-strong bg-accent px-3 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent-ink transition-opacity hover:opacity-90"
+          className="rounded-[2px] border border-border-strong bg-accent px-3 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-bg transition-opacity hover:opacity-90"
         >
           Refresh
         </button>
@@ -100,7 +100,7 @@ export function ServiceWorkerRegister() {
           type="button"
           onClick={() => setUpdateReady(false)}
           aria-label="Dismiss update notice"
-          className="rounded-[8px] border border-border-surface bg-bg px-2.5 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted transition-colors hover:text-ink"
+          className="rounded-[2px] border border-border-surface bg-bg px-2.5 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted transition-colors hover:text-ink"
         >
           Later
         </button>

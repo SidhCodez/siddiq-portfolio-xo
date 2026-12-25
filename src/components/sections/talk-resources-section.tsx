@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import type { BlogPostMeta } from "@/lib/blog";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { SectionHeading } from "@/components/section-heading";
 import {
   ArrowUpRight,
   BookOpen,
@@ -30,16 +29,24 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
       <div className="max-w-[1360px] mx-auto space-y-16">
         {/* Section Header */}
         <ScrollReveal yOffset={16}>
-          <div className="flex flex-col items-center gap-8 text-center">
-            <SectionHeading
-              align="center"
-              eyebrow="06 — Talk / Resources"
-              title="Ideas worth"
-              accent="keeping."
-              description="Talks, notes, and reference material on frontend architecture, design systems, and the craft of building for the web."
-            />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-4 max-w-2xl">
+              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
+                06 — TALK/RESOURCES
+              </div>
+              <h2 className="font-fraunces text-3xl sm:text-4xl text-ink font-semibold">
+                Ideas worth keeping.
+              </h2>
+              <p className="font-inter text-sm sm:text-base text-muted leading-relaxed">
+                Talks, notes, and reference material on frontend architecture,
+                design systems, and the craft of building for the web.
+              </p>
+            </div>
 
-            <Link href="/blog" className="btn-secondary text-[11px]">
+            <Link
+              href="/blog"
+              className="btn-secondary self-start md:self-auto text-[11px]"
+            >
               <span>BROWSE ALL {total} RESOURCES</span>
               <ArrowUpRight size={13} weight="bold" />
             </Link>
@@ -55,7 +62,7 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
             yOffset={24}
             duration={0.7}
           >
-            <article className="group relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-[19px] border border-border-surface bg-surface p-8 sm:p-10 hover:border-accent transition-colors">
+            <article className="group relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-[3px] border border-border-surface bg-surface p-8 sm:p-10 hover:border-accent transition-colors">
               {/* Architectural ordinal watermark */}
               <span
                 aria-hidden="true"
@@ -74,7 +81,7 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl md:text-[44px]">
+                  <h3 className="font-fraunces text-3xl sm:text-4xl md:text-[44px] text-ink font-semibold leading-[1.1]">
                     <Link
                       href={`/blog/${featured.slug}`}
                       className="hover:text-accent transition-colors"
@@ -94,7 +101,7 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
                   {featured.tags.slice(0, 4).map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-[8px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
+                      className="px-2 py-0.5 rounded-[2px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
                     >
                       #{tag}
                     </span>
@@ -134,7 +141,7 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
                 delay={0.16 + idx * 0.07}
                 yOffset={18}
               >
-                <article className="group flex h-full items-start gap-5 rounded-[19px] border border-border-surface bg-surface p-6 hover:border-accent hover:bg-bg/40 transition-colors">
+                <article className="group flex h-full items-start gap-5 rounded-[3px] border border-border-surface bg-surface p-6 hover:border-accent hover:bg-bg/40 transition-colors">
                   <span className="font-fraunces text-2xl font-medium text-accent/60 tabular-nums">
                     {String(idx + 2).padStart(2, "0")}
                   </span>
@@ -147,7 +154,7 @@ export function TalkResourcesSection({ posts }: TalkResourcesSectionProps) {
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold leading-snug tracking-[-0.02em] text-ink">
+                    <h3 className="font-fraunces text-xl text-ink font-semibold leading-snug">
                       <Link
                         href={`/blog/${post.slug}`}
                         className="group-hover:text-accent transition-colors"

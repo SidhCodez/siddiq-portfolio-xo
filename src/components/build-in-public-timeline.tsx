@@ -81,13 +81,13 @@ function TagList({
       {visible.map((tag) => (
         <li
           key={tag}
-          className="rounded-[8px] border border-border-surface bg-bg/50 px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted transition-colors group-hover/card:border-border-strong group-hover/card:text-ink"
+          className="rounded-[2px] border border-border-surface bg-bg/50 px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted transition-colors group-hover/card:border-border-strong group-hover/card:text-ink"
         >
           {tag}
         </li>
       ))}
       {remaining > 0 ? (
-        <li className="rounded-[8px] border border-border-subtle px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted/60">
+        <li className="rounded-[2px] border border-border-subtle px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted/60">
           +{remaining}
         </li>
       ) : null}
@@ -217,7 +217,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
             </div>
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[8px] border border-border-surface bg-border-surface sm:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-border-surface bg-border-surface sm:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="bg-surface px-4 py-4 md:px-5 md:py-5">
                 <dt className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">
@@ -310,7 +310,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                   {tags.map(([tag, tagCount]) => (
                     <li
                       key={tag}
-                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-border-surface bg-surface px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-surface bg-surface px-2 py-1 font-mono text-[9px] uppercase leading-none tracking-eyebrow text-muted"
                     >
                       {tag}
                       <span className="text-muted/45">{pad(tagCount)}</span>
@@ -348,7 +348,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                       ref={(node) => {
                         entryRefs.current[index] = node;
                       }}
-                      className="group/card scroll-mt-28 overflow-hidden rounded-[19px] border border-border-surface bg-surface transition-colors duration-300 hover:border-border-strong md:scroll-mt-32"
+                      className="group/card scroll-mt-28 overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors duration-300 hover:border-border-strong md:scroll-mt-32"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-surface bg-bg/40 px-5 py-3.5 sm:px-6">
                         <div className="flex items-center gap-3">
@@ -424,7 +424,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                         </div>
 
                         {embedUrl ? (
-                          <div className="flex justify-center overflow-hidden rounded-[12px] border border-border-surface bg-bg xl:justify-end">
+                          <div className="flex justify-center overflow-hidden rounded-[3px] border border-border-surface bg-bg xl:justify-end">
                             <iframe
                               title={`LinkedIn post: ${event.title}`}
                               src={embedUrl}
@@ -445,7 +445,7 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
             </div>
 
             <div className="mt-12 md:mt-16">
-              <div className="relative overflow-hidden rounded-[19px] border border-border-surface bg-surface">
+              <div className="relative overflow-hidden rounded-[3px] border border-border-surface bg-surface">
                 <div
                   aria-hidden="true"
                   className="editorial-grid-lines pointer-events-none absolute inset-0 opacity-20"

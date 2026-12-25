@@ -54,7 +54,7 @@ export function BlogShareBar({ postTitle, postSlug }: BlogShareBarProps) {
       <button
         type="button"
         onClick={handleCopyLink}
-        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-border-surface bg-surface text-ink hover:border-accent transition-colors text-xs font-inter font-medium active:scale-95"
+        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[2px] border border-border-surface bg-surface text-ink hover:border-accent transition-colors text-xs font-inter font-medium active:scale-95"
       >
         {copied ? (
           <>
@@ -74,7 +74,7 @@ export function BlogShareBar({ postTitle, postSlug }: BlogShareBarProps) {
         type="button"
         onClick={handleNativeShare}
         aria-label="Share article"
-        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors text-xs font-inter font-medium active:scale-95"
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors text-xs font-inter font-medium active:scale-95"
       >
         <ShareNetwork size={14} />
         <span>SHARE</span>
@@ -86,7 +86,7 @@ export function BlogShareBar({ postTitle, postSlug }: BlogShareBarProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share this resource on X"
-        className="p-2 rounded-[8px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors"
+        className="p-2 rounded-[2px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors"
       >
         <XLogo size={14} />
       </a>
@@ -97,7 +97,7 @@ export function BlogShareBar({ postTitle, postSlug }: BlogShareBarProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share this resource on LinkedIn"
-        className="p-2 rounded-[8px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors"
+        className="p-2 rounded-[2px] border border-border-surface bg-surface text-muted hover:text-ink hover:border-accent transition-colors"
       >
         <LinkedinLogo size={14} />
       </a>

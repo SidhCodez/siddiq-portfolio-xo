@@ -87,7 +87,7 @@ const MONTH_NAMES = [
  * remain available for standalone use.
  */
 const SURFACE = [
-  "relative max-w-full overflow-hidden rounded-[19px] border border-border-surface bg-surface p-4 font-inter shadow-lg select-none",
+  "relative max-w-full overflow-hidden rounded-[3px] border border-border-surface bg-surface p-4 font-inter shadow-lg select-none",
   "sm:p-5",
 ].join(" ");
 
@@ -483,7 +483,7 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[19px] bg-ink/[.12]"
+                className="shrink-0 rounded-[3px] bg-ink/[.12]"
                 style={{ width: cellSize, height: cellSize }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -493,7 +493,7 @@ const ContributionGrid = ({
                 }}
               >
                 <div
-                  className="h-full w-full rounded-[19px]"
+                  className="h-full w-full rounded-[3px]"
                   style={scale[day.level] ?? scale[0]}
                 />
               </motion.div>
@@ -552,7 +552,7 @@ const RepoRow = ({
   transition: Transition;
 }) => {
   const className =
-    "mx-2 flex items-center gap-3 rounded-[19px] px-2 py-2 transition-colors hover:bg-bg";
+    "mx-2 flex items-center gap-3 rounded-[3px] px-2 py-2 transition-colors hover:bg-bg";
 
   const content = (
     <>
@@ -740,7 +740,7 @@ const GitHubActivity = ({
             data-state={open ? "open" : "closed"}
             className={cn(
               // sits well below the glass window, so the drawer reads as its own layer
-              "absolute inset-x-2 bottom-2 overflow-hidden rounded-[19px] border border-border-surface bg-surface/95 shadow-lg backdrop-blur-xl",
+              "absolute inset-x-2 bottom-2 overflow-hidden rounded-[3px] border border-border-surface bg-surface/95 shadow-lg backdrop-blur-xl",
               open && "top-2",
             )}
             transition={transition}
@@ -777,7 +777,7 @@ const GitHubActivity = ({
                   aria-label={
                     open ? "Hide top repositories" : "Show top repositories"
                   }
-                  className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[19px] border border-border-surface bg-bg text-ink transition-colors hover:text-accent"
+                  className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[3px] border border-border-surface bg-bg text-ink transition-colors hover:text-accent"
                 >
                   <Chevron open={open} transition={transition} />
                 </button>

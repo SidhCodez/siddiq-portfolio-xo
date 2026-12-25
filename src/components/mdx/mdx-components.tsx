@@ -19,7 +19,7 @@ function CodeBlock({ children }: { children?: React.ReactNode }) {
   }
 
   return (
-    <div className="my-8 rounded-[8px] border border-border-surface bg-bg overflow-hidden">
+    <div className="my-8 rounded-[2px] border border-border-surface bg-bg overflow-hidden">
       <div className="px-4 py-2 border-b border-border-surface bg-surface flex items-center justify-between text-xs font-mono text-muted">
         <span>{language.toUpperCase()}</span>
         <span>ARCHITECTURE</span>
@@ -49,7 +49,7 @@ function InlineCode({
 
   return (
     <code
-      className="px-1.5 py-0.5 rounded-[8px] border border-border-surface bg-surface text-[0.85em] font-mono text-ink"
+      className="px-1.5 py-0.5 rounded-[2px] border border-border-surface bg-surface text-[0.85em] font-mono text-ink"
       {...props}
     >
       {children}
@@ -140,7 +140,7 @@ export const mdxComponents: MDXComponents = {
     </li>
   ),
   blockquote: ({ children, ...props }) => (
-    <figure className="my-8 p-6 rounded-[8px] border-l-2 border-accent bg-surface space-y-2 [&>p]:m-0 [&>p]:text-ink">
+    <figure className="my-8 p-6 rounded-[2px] border-l-2 border-accent bg-surface space-y-2 [&>p]:m-0 [&>p]:text-ink">
       <Quotes size={22} weight="fill" className="text-accent opacity-80" />
       <blockquote
         className="font-fraunces text-xl text-ink italic leading-snug"
@@ -154,7 +154,7 @@ export const mdxComponents: MDXComponents = {
   code: InlineCode,
   hr: () => <hr className="my-10 border-0 border-t border-border-surface" />,
   table: ({ children, ...props }) => (
-    <div className="my-8 overflow-x-auto rounded-[8px] border border-border-surface">
+    <div className="my-8 overflow-x-auto rounded-[2px] border border-border-surface">
       <table className="w-full text-left text-sm font-inter" {...props}>
         {children}
       </table>

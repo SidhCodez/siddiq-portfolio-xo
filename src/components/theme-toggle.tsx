@@ -13,7 +13,7 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="h-10 w-10 rounded-[10px] border border-transparent" />;
+    return <div className="w-11 h-11 rounded-[2px] border border-transparent" />;
   }
 
   const isDark = theme === "dark";
@@ -22,14 +22,14 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={`Switch to ${isDark ? "Paper mode" : "Night mode"}`}
-      className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border-surface text-current/75 transition-all duration-200 hover:border-accent hover:text-accent active:scale-95 focus:outline-none focus:ring-1 focus:ring-accent"
+      aria-label={`Switch to ${isDark ? "Light mode (Bone)" : "Dark mode (Ink)"}`}
+      className="flex items-center justify-center w-11 h-11 rounded-[2px] border border-border-surface bg-surface/60 text-ink hover:border-muted hover:text-accent transition-all duration-200 active:scale-95 focus:outline-none focus:ring-1 focus:ring-accent"
     >
       <span className="sr-only">Toggle Theme</span>
       {isDark ? (
-        <Sun size={17} weight="regular" />
+        <Sun size={18} weight="regular" className="text-muted hover:text-accent transition-colors" />
       ) : (
-        <Moon size={17} weight="regular" />
+        <Moon size={18} weight="regular" className="text-muted hover:text-accent transition-colors" />
       )}
     </button>
   );

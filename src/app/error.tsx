@@ -25,7 +25,7 @@ export default function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
       <div className="relative max-w-[860px] mx-auto w-full">
         <div
           role="alert"
-          className="rounded-[19px] border border-red-500/40 bg-surface p-8 sm:p-12 md:p-16 space-y-10"
+          className="rounded-[3px] border border-red-500/40 bg-surface p-8 sm:p-12 md:p-16 space-y-10"
         >
           <div className="flex items-center justify-between border-b border-border-surface pb-5">
             <span className="inline-flex items-center gap-2 font-inter text-[11px] font-bold uppercase tracking-eyebrow text-red-400">

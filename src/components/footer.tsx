@@ -16,7 +16,7 @@ import {
 
 const NAV_DIRECTORY = [
   { label: "ALL PROJECTS", href: "/projects" },
-  { label: "BLOG", href: "/blog" },
+  { label: "BLOGS", href: "/blog" },
   { label: "BUILD LOG", href: "/build-in-public" },
   { label: "LINK CATALOGUE", href: "/links" },
   { label: "CERTIFICATIONS", href: "/certifications" },
@@ -52,51 +52,32 @@ export function Footer() {
   };
 
   return (
-    <footer className="night-surface relative mt-0 overflow-hidden border-t border-white/10">
-      {/* Folio grid, crosshairs, and orbital arc */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 folio-grid opacity-60"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 folio-crosshairs opacity-50"
-      />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 600"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
-      >
-        <circle cx="1080" cy="360" r="420" stroke="#F2EDE4" strokeWidth="1" />
-        <circle cx="1080" cy="360" r="600" stroke="#FF4F2B" strokeWidth="1" />
-      </svg>
+    <footer className="relative mt-24 md:mt-36 border-t border-border-surface bg-surface/30">
+      {/* Background Architectural Grid Lines */}
+      <div className="absolute inset-0 editorial-grid-lines opacity-30 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-[1360px] px-4 pb-10 pt-20 sm:px-6 md:pt-28 lg:px-8">
-        {/* Top call to action */}
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 md:pb-20 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-7 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-7 bg-accent" aria-hidden="true" />
-              <span className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-                Collaboration &amp; inquiries
-              </span>
+      <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+        {/* Top Call to Action Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 md:pb-24 border-b border-border-surface">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
+              COLLABORATION & INQUIRIES
             </div>
 
-            <h2 className="text-balance font-display text-[clamp(2.5rem,5.6vw,5.25rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-paper">
-              Let&apos;s build{" "}
-              <span className="serif-accent normal-case">something deliberate.</span>
+            <h2 className="font-fraunces text-4xl sm:text-5xl md:text-6xl text-ink font-normal leading-[1.08]">
+              Deliberate code. <br />
+              <span className="italic text-accent">Quiet luxury.</span>
             </h2>
 
-            <p className="max-w-[54ch] font-fraunces text-[clamp(1.05rem,1.5vw,1.35rem)] font-light leading-relaxed text-paper/70">
-              Available for full-time engineering appointments, high-assurance
-              design system initiatives, and select digital product commissions.
+            <p className="font-inter text-sm sm:text-base text-muted max-w-[54ch] leading-relaxed">
+              Available for full-time engineering appointments, high-assurance design system
+              initiatives, and select digital product commissions.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            {/* Actions using exact component button styles */}
+            <div className="flex flex-wrap items-center gap-4 pt-3">
               <a href={`mailto:${email}`} className="btn-primary">
-                <span>Send direct message</span>
+                <span>SEND DIRECT MESSAGE</span>
                 <ArrowUpRight size={14} weight="bold" />
               </a>
 
@@ -108,30 +89,31 @@ export function Footer() {
                 {copied ? (
                   <>
                     <Check size={14} weight="bold" className="text-accent" />
-                    <span>Copied to clipboard</span>
+                    <span>COPIED TO CLIPBOARD</span>
                   </>
                 ) : (
                   <>
                     <Copy size={14} weight="regular" />
-                    <span>Copy email ({email})</span>
+                    <span>COPY EMAIL ({email})</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          {/* Directory & channels */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-5">
+          {/* Right Column: Directory & Channels */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {/* Sitemap Navigation */}
             <div className="space-y-4">
-              <div className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-paper/45">
-                Directory
+              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted">
+                DIRECTORY
               </div>
-              <ul className="space-y-1 border-t border-white/10 pt-3">
+              <ul className="space-y-2">
                 {NAV_DIRECTORY.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="block py-1.5 font-inter text-[11px] font-semibold uppercase tracking-[0.08em] text-paper/65 transition-colors hover:text-accent"
+                      className="font-inter text-xs text-muted hover:text-ink transition-colors block py-1 font-medium"
                     >
                       {item.label}
                     </Link>
@@ -140,12 +122,13 @@ export function Footer() {
               </ul>
             </div>
 
+            {/* Social Channels & Specs */}
             <div className="space-y-6">
               <div className="space-y-3">
-                <div className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-paper/45">
-                  Channels
+                <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-muted">
+                  CHANNELS
                 </div>
-                <ul className="space-y-1 border-t border-white/10 pt-2">
+                <ul className="space-y-1">
                   {SOCIAL_LINKS.map((link) => {
                     const Icon = link.icon;
                     return (
@@ -154,15 +137,15 @@ export function Footer() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center justify-between border-b border-white/10 py-2.5 text-paper/80 transition-colors hover:text-accent"
+                          className="group flex items-center justify-between py-1.5 border-b border-border-surface text-ink hover:text-accent transition-colors"
                         >
-                          <span className="flex items-center gap-2.5 font-inter text-[11px] font-semibold tracking-[0.1em]">
+                          <span className="flex items-center gap-2.5 font-inter text-xs font-semibold tracking-wider">
                             <Icon size={14} />
                             <span>{link.label}</span>
                           </span>
                           <ArrowUpRight
                             size={12}
-                            className="opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                            className="opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                           />
                         </a>
                       </li>
@@ -171,11 +154,12 @@ export function Footer() {
                 </ul>
               </div>
 
-              <div className="space-y-1.5 rounded-[19px] border border-white/10 bg-white/[0.03] p-4">
-                <div className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-paper/45">
-                  Current status
+              {/* Status Spec */}
+              <div className="p-3.5 rounded-[2px] border border-border-surface bg-surface space-y-1">
+                <div className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">
+                  CURRENT STATUS
                 </div>
-                <div className="flex justify-between font-inter text-xs text-paper">
+                <div className="font-inter text-xs text-ink flex justify-between">
                   <span>CAPACITY</span>
                   <span className="font-mono text-accent">OPEN FOR ROLES</span>
                 </div>
@@ -184,13 +168,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-6 pt-9 sm:flex-row">
-          <BrandLogo showWordmark={true} />
+        {/* Bottom Bar: Copyright & Back to Top */}
+        <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <BrandLogo showWordmark={true} />
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-            <span className="font-inter text-[10px] uppercase tracking-[0.12em] text-paper/45">
-              Edition 01 · © {new Date().getFullYear()} All rights reserved
+            <span className="font-inter text-xs text-muted">
+              EDITION 01 · © {new Date().getFullYear()} ALL RIGHTS RESERVED
             </span>
 
             <InstallPrompt />
@@ -199,11 +185,9 @@ export function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll back to top"
-              className="flex items-center gap-2 rounded-[10px] border border-white/20 px-3.5 py-2 text-paper transition-colors hover:border-accent hover:text-accent active:scale-95"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-[2px] border border-border-surface bg-surface hover:border-muted text-ink text-xs transition-all active:scale-95"
             >
-              <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow">
-                Top
-              </span>
+              <span className="font-inter text-[10px] font-bold tracking-eyebrow uppercase">TOP</span>
               <ArrowUp size={12} weight="bold" />
             </button>
           </div>

@@ -14,13 +14,13 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 
 const NAV_LINKS = [
-  { label: "ABOUT", href: "/#about" },
   { label: "PROJECTS", href: "/projects" },
+  { label: "ABOUT", href: "/#about" },
   { label: "SKILLS", href: "/#skills" },
-  { label: "BLOG", href: "/blog" },
+  { label: "BLOGS", href: "/blog" },
   { label: "BUILD LOG", href: "/build-in-public" },
   { label: "LINKS", href: "/links" },
-  { label: "CERTS", href: "/certifications" },
+  { label: "CERTIFICATIONS", href: "/certifications" },
   { label: "CONTACT", href: "/#contact" },
 ];
 
@@ -37,14 +37,10 @@ export function Navigation() {
   const menuTriggerRef = React.useRef<HTMLButtonElement>(null);
   const previouslyFocusedRef = React.useRef<HTMLElement | null>(null);
 
-  const isCoverRoute = pathname === "/" || pathname.startsWith("/hero-preview");
-  const onNight = isCoverRoute && !scrolled;
-
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
     };
-    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -119,105 +115,86 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
-          onNight ? "night-surface !bg-transparent" : ""
-        } ${
+        className={`nav-glass rounded-full border transition-all duration-300 ${
           scrolled
-            ? "nav-glass py-0"
-            : "border-transparent bg-transparent py-1"
+            ? "nav-glass--scrolled py-1"
+            : "py-1.5"
         }`}
       >
-        <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Main Navigation"
-            className="flex h-20 items-center justify-between gap-4 md:h-[92px]"
+            className="flex items-center justify-between h-14 md:h-16"
           >
-            {/* Left: script wordmark */}
-            <div className="flex shrink-0 items-center">
+            {/* Left: Brand Logotype with Diamond Mark */}
+            <div className="flex items-center gap-8">
               <BrandLogo />
             </div>
 
-            {/* Center: uppercase index + tagline */}
-            <div className="hidden min-w-0 flex-col items-center gap-1.5 lg:flex">
-              <div className="flex items-center gap-4 xl:gap-6">
-                {NAV_LINKS.map((link) => {
-                  const isActive =
-                    link.href === "/"
-                      ? pathname === "/"
-                      : link.href.startsWith("/#")
-                      ? false
-                      : pathname.startsWith(link.href);
+            {/* Center: Desktop Navigation Links */}
+            <div className="hidden xl:flex items-center gap-4 xl:gap-6">
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : link.href.startsWith("/#")
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
 
-                  return (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`whitespace-nowrap font-inter text-[10px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 xl:text-[11px] ${
-                        isActive
-                          ? "text-accent"
-                          : "text-current opacity-70 hover:text-accent hover:opacity-100"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </div>
-              <p className="font-inter text-[8.5px] font-semibold uppercase tracking-[0.24em] opacity-40 xl:text-[9px]">
-                Companies come to me for my ability to ship quiet, deliberate systems
-              </p>
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`font-inter text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-200 xl:text-[12px] ${
+                      isActive ? "text-accent" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
 
-            {/* Right: search, theme, handle, contact */}
-            <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            {/* Right: Actions (Search, Theme Toggle & Secondary Button Resume) */}
+            <div className="hidden xl:flex items-center gap-3">
               <button
                 type="button"
                 onClick={openCommandPalette}
                 aria-label="Open global search"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border-surface text-current/70 transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 h-11 px-3 rounded-[2px] border border-border-surface bg-surface/60 text-muted hover:text-ink hover:border-muted transition-colors"
               >
-                <MagnifyingGlass size={16} aria-hidden="true" />
+                <MagnifyingGlass size={15} aria-hidden="true" />
+                <span className="font-inter text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  Search
+                </span>
+                <kbd className="rounded-[2px] border border-border-surface bg-bg px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted">
+                  ⌘K
+                </kbd>
               </button>
 
               <ThemeToggle />
 
               <a
-                href="https://github.com/SidhCodez"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden font-inter text-[11px] font-semibold tracking-[0.04em] text-current/80 transition-colors hover:text-accent xl:inline"
-              >
-                @siddiq
-              </a>
-
-              <a
                 href="/siddiq-resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden font-inter text-[10px] font-bold uppercase tracking-[0.12em] text-current/70 transition-colors hover:text-accent lg:inline"
+                className="btn-secondary text-[11px]"
               >
-                Résumé
+                <span>RESUME</span>
+                <ArrowUpRight size={13} weight="bold" />
               </a>
-
-              <Link
-                href="/#contact"
-                className="btn-primary !min-h-[40px] !px-5 !text-[10.5px]"
-              >
-                <span>Contact</span>
-                <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
-              </Link>
             </div>
 
-            {/* Mobile actions */}
-            <div className="flex items-center gap-2 sm:hidden">
+            {/* Mobile Navigation Trigger */}
+            <div className="flex xl:hidden items-center gap-3">
               <button
                 type="button"
                 onClick={openCommandPalette}
                 aria-label="Open global search"
-                className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border-surface text-current"
+                className="w-11 h-11 rounded-[2px] border border-border-surface bg-surface flex items-center justify-center text-ink"
               >
-                <MagnifyingGlass size={17} aria-hidden="true" />
+                <MagnifyingGlass size={18} aria-hidden="true" />
               </button>
 
               <ThemeToggle />
@@ -229,9 +206,9 @@ export function Navigation() {
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-navigation"
-                className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border-surface text-current"
+                className="w-11 h-11 rounded-[2px] border border-border-surface bg-surface flex items-center justify-center text-ink"
               >
-                {mobileMenuOpen ? <X size={19} /> : <List size={19} />}
+                {mobileMenuOpen ? <X size={20} /> : <List size={20} />}
               </button>
             </div>
           </nav>
@@ -252,32 +229,22 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="night-surface fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto px-6 pb-10 pt-28 focus:outline-none lg:hidden"
+            className="fixed inset-0 z-40 xl:hidden bg-bg pt-28 px-6 pb-10 flex flex-col justify-between focus:outline-none"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 folio-grid opacity-50"
-            />
-            <div className="relative space-y-8">
-              <div className="flex items-center gap-3 border-b border-border-surface pb-3">
-                <span className="h-px w-6 bg-accent" aria-hidden="true" />
-                <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent">
-                  Index
-                </span>
+            <div className="space-y-8">
+              <div className="font-inter text-[11px] font-bold tracking-eyebrow uppercase text-muted border-b border-border-surface pb-3">
+                NAVIGATION
               </div>
 
-              <div className="flex flex-col gap-4">
-                {NAV_LINKS.map((link, idx) => (
+              <div className="flex flex-col space-y-5">
+                {NAV_LINKS.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="group flex items-baseline gap-4 font-fraunces text-[2rem] font-light leading-none text-paper transition-colors hover:text-accent"
+                    className="font-fraunces text-3xl text-ink hover:text-accent italic transition-colors"
                   >
-                    <span className="font-inter text-[10px] font-bold tracking-[0.14em] text-accent/70">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span>{link.label}</span>
+                    {link.label}
                   </Link>
                 ))}
 
@@ -287,15 +254,15 @@ export function Navigation() {
                     setMobileMenuOpen(false);
                     openCommandPalette();
                   }}
-                  className="mt-2 inline-flex items-center gap-3 self-start font-fraunces text-[2rem] font-light leading-none text-paper transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-2 font-fraunces text-3xl text-ink hover:text-accent italic transition-colors text-left"
                 >
                   <MagnifyingGlass size={22} aria-hidden="true" />
-                  <span>Search</span>
+                  <span>SEARCH</span>
                 </button>
               </div>
             </div>
 
-            <div className="relative mt-10 space-y-4 border-t border-border-surface pt-6">
+            <div className="space-y-4 pt-6 border-t border-border-surface">
               <a
                 href="/siddiq-resume.pdf"
                 target="_blank"
@@ -303,11 +270,11 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-primary w-full"
               >
-                <span>Download résumé</span>
+                <span>DOWNLOAD RESUME</span>
                 <ArrowUpRight size={14} weight="bold" />
               </a>
-              <div className="text-center font-inter text-[10px] uppercase tracking-[0.22em] text-paper/50">
-                Siddiq · Edition 01
+              <div className="text-center font-inter text-[12px] text-muted tracking-wider">
+                SIDDIQ · EDITION 01
               </div>
             </div>
           </motion.div>
