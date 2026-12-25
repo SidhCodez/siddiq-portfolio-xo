@@ -54,6 +54,19 @@ describe("LinkedIn build-in-public helpers", () => {
     );
   });
 
+  it("normalizes share iframes, including the exact embed snippet LinkedIn gives", () => {
+    const shareEmbed =
+      "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1";
+    const iframe =
+      '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1" height="540" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>';
+
+    expect(toLinkedInEmbedUrl(iframe)).toBe(shareEmbed);
+    expect(isLinkedInEmbedUrl(shareEmbed)).toBe(true);
+    expect(getLinkedInPostUrl(shareEmbed)).toBe(
+      "https://www.linkedin.com/feed/update/urn:li:share:7539975899526656000/"
+    );
+  });
+
   it("returns a public LinkedIn link from an embed URL", () => {
     expect(getLinkedInPostUrl(EXAMPLE_EMBED)).toBe(EXAMPLE_POST);
     expect(getLinkedInPostUrl("https://evil.example/embed")).toBeUndefined();

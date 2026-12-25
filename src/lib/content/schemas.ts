@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { isLinkedInEmbedUrl } from "@/lib/build-in-public";
+import {
+  isLinkedInEmbedUrl,
+  toLinkedInEmbedUrl,
+} from "@/lib/build-in-public";
 
 /** Only http(s) URLs are allowed in content — never javascript: or data: URIs. */
 const httpUrl = z
@@ -175,7 +178,13 @@ export const buildEventSchema = z.object({
   tags: stringList,
   date: calendarDate,
   embedUrl: z.preprocess(
-    (value) => (value === "" ? undefined : value),
+    (value) => {
+      if (value === "" || value === undefined || value === null) return undefined;
+      if (typeof value !== "string") return value;
+      const trimmed = value.trim();
+      if (!trimmed) return undefined;
+      return toLinkedInEmbedUrl(trimmed) ?? trimmed;
+    },
     z
       .string()
       .trim()

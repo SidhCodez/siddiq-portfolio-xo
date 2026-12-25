@@ -22,6 +22,30 @@ describe("published content files", () => {
     expect(parsed.success).toBe(true);
   });
 
+  it("normalizes LinkedIn embed iframes on the server schema", () => {
+    const parsed = CONTENT_SCHEMAS.buildInPublic.safeParse([
+      {
+        id: "share-test",
+        title: "Share test",
+        description: "Short caption",
+        category: "Meet-up",
+        tags: [],
+        date: "2026-09-19",
+        embedUrl:
+          '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1" height="540" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>',
+        order: 1,
+      },
+    ]);
+
+    expect(parsed.error?.issues ?? []).toEqual([]);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data[0].embedUrl).toBe(
+        "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1"
+      );
+    }
+  });
+
   it("uses unique project slugs and collection ids", () => {
     const projects = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), FILES.projects), "utf8")
