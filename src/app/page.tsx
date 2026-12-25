@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ColdEmailCrowdHero } from "@/components/ui/cold-email-crowd-hero";
+import { HeroSection } from "@/components/sections/hero-section";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
@@ -37,19 +37,23 @@ export default function Home() {
 
   return (
     <div className="relative flex flex-col w-full overflow-visible">
-      {/* 01: Signal-led crowd hero */}
-      <ColdEmailCrowdHero className="-mt-20 md:-mt-24" />
+      {/* 01: Night-cover editorial hero */}
+      <HeroSection />
 
       {/* Sections 02 through 08 with Vignette Grid Background */}
       <div className="relative isolate w-full">
         <GridVignetteBackground
-          className="absolute inset-0 z-0 pointer-events-none opacity-60"
-          size={52}
+          className="absolute inset-0 z-0 pointer-events-none opacity-50"
+          size={180}
           x={50}
           y={50}
           horizontalVignetteSize={100}
           verticalVignetteSize={100}
           intensity={0}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0 pointer-events-none folio-crosshairs opacity-40"
         />
 
         {/* 02: About & Philosophy Section */}

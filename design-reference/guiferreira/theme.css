@@ -1,0 +1,84 @@
+/*
+ * Tailwind v4 theme extracted from https://guiferreira.com/en/ on 2026-12-24T05:39:45.460Z
+ * dembrandt v0.44.0
+ *
+ * Observed values only. Every token below was measured on the page; no
+ * shades, states or scale steps were generated. Tailwind defaults still
+ * apply for anything not listed here, so extend rather than replace.
+ *
+ * This is a draft to check, not a source of truth. Each token carries the
+ * evidence behind it; read down the counts and drop what the page only did
+ * once before you build on this file.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #f2ede4;  /* semantic */
+  --color-text: #16141b;        /* semantic */
+  --color-primary: #ff4f2b;     /* semantic */
+
+  /* Typography */
+  --font-bricolage-grotesque-variable: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui;  /* display */
+  --font-fraunces-variable: "Fraunces Variable", Fraunces, Georgia;                                       /* display */
+  --text-display: 324px;                                                                                  /* display */
+  --text-display--line-height: 1;
+  --text-heading-2: 112px;                                                                                /* heading-2 */
+  --text-heading-2--line-height: 0.88;
+  --text-link: 57.6px;                                                                                    /* link */
+  --text-link--line-height: 1.05;
+  --text-text: 52.8px;                                                                                    /* text */
+  --text-text--line-height: 0.98;
+  --text-heading-3: 44.8px;                                                                               /* heading-3 */
+  --text-heading-3--line-height: 0.95;
+  --text-ui: 43.2px;                                                                                      /* ui */
+  --text-ui--line-height: 0.96;
+  --text-body: 18.4px;                                                                                    /* body */
+  --text-body--line-height: 1.55;
+  --text-heading-1: 17.6px;                                                                               /* heading-1 */
+  --text-heading-1--line-height: 1.45;
+  --text-caption: 12px;                                                                                   /* caption */
+  --text-caption--line-height: 1.45;
+  --font-weight-extrabold: 800;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --tracking-display: -9.72px;                                                                            /* display */
+  --tracking-heading-2: -1.408px;                                                                         /* heading-2 */
+  --tracking-text: -0.528px;                                                                              /* text */
+  --tracking-heading-3: -0.448px;                                                                         /* heading-3 */
+  --tracking-body: -1.584px;                                                                              /* body */
+  --tracking-ui: 1.024px;                                                                                 /* ui */
+  --tracking-link: 0.9472px;                                                                              /* link */
+  --tracking-caption: 1.6576px;                                                                           /* caption */
+
+  /* Spacing */
+  --spacing-xs: 4.032px;  /* 16x */
+  --spacing-sm: 5.6px;    /* 12x */
+  --spacing-md: 8px;      /* 19x */
+  --spacing-lg: 9.6px;    /* 17x */
+  --spacing-xl: 13.6px;   /* 24x */
+  --spacing-2xl: 14.4px;  /* 17x */
+  --spacing-3xl: 15.2px;  /* 24x */
+  --spacing-4xl: 20.8px;  /* 12x */
+
+  /* Radius */
+  --radius-sm: 8px;      /* 13x */
+  --radius-md: 10px;     /* 21x */
+  --radius-lg: 19.2px;   /* 12x */
+  --radius-xl: 23.76px;  /* 7x */
+
+  /* Shadows */
+  --shadow-sm: rgb(242, 237, 228) 0px 0px 0px 2px;
+  --shadow-md: rgba(14, 13, 18, 0.35) 0px 12.8px 32px 0px;
+  --shadow-lg: rgba(14, 13, 18, 0.5) 0px 16px 41.6px -12.8px;
+  --shadow-xl: rgba(14, 13, 18, 0.45) 0px 19.2px 41.6px -16px;
+
+  /* Breakpoints */
+  --breakpoint-sm: 350px;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 761px;
+  --breakpoint-xl: 900px;
+  --breakpoint-2xl: 901px;
+}

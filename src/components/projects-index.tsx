@@ -45,12 +45,15 @@ export function ProjectsIndex() {
         {/* Page Hero Header */}
         <ScrollReveal yOffset={16}>
           <div className="space-y-4 max-w-4xl">
-            <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-              PORTFOLIO ARCHIVE · {ALL_PROJECTS.length} CASE STUDIES
+            <div className="flex items-center gap-3">
+              <span className="h-px w-7 shrink-0 bg-accent" aria-hidden="true" />
+              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
+                PORTFOLIO ARCHIVE · {ALL_PROJECTS.length} CASE STUDIES
+              </div>
             </div>
-            <h1 className="font-fraunces text-4xl sm:text-5xl md:text-6xl text-ink font-semibold leading-[1.08]">
-              Comprehensive works & <br />
-              <span className="italic text-accent">architectural systems.</span>
+            <h1 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
+              Comprehensive works &amp;{" "}
+              <span className="serif-accent normal-case">architectural systems.</span>
             </h1>
             <p className="font-inter text-base sm:text-lg text-muted max-w-[58ch] leading-relaxed">
               Verified skill platforms, AI forensics pipelines, offline-first products,
@@ -61,7 +64,7 @@ export function ProjectsIndex() {
 
         {/* Filter & Search Bar */}
         <ScrollReveal delay={0.1} yOffset={16}>
-          <div className="p-4 rounded-[3px] border border-border-surface bg-surface flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-[19px] border border-border-surface bg-surface flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Category Pills */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {CATEGORIES.map((cat) => {
@@ -71,9 +74,9 @@ export function ProjectsIndex() {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-[2px] font-inter text-[11px] font-bold tracking-eyebrow uppercase transition-all ${
+                    className={`px-3.5 py-1.5 rounded-[8px] font-inter text-[11px] font-bold tracking-eyebrow uppercase transition-all ${
                       isSelected
-                        ? "bg-accent text-bg"
+                        ? "bg-accent text-accent-ink"
                         : "bg-bg text-muted hover:text-ink border border-border-surface"
                     }`}
                   >
@@ -94,7 +97,7 @@ export function ProjectsIndex() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects or tech..."
-                className="w-full pl-9 pr-4 py-2 rounded-[2px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-xs transition-colors focus:outline-none focus:border-accent"
+                className="w-full pl-9 pr-4 py-2 rounded-[8px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-xs transition-colors focus:outline-none focus:border-accent"
               />
             </div>
           </div>
@@ -103,16 +106,16 @@ export function ProjectsIndex() {
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.length === 0 ? (
-            <p className="col-span-full rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+            <p className="col-span-full rounded-[19px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
               No projects match this search yet.
             </p>
           ) : null}
           {filteredProjects.map((project, idx) => (
             <ScrollReveal key={project.slug} delay={0.06 * idx} yOffset={20}>
-              <div className="group h-full rounded-[3px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 flex flex-col justify-between p-7 sm:p-8 space-y-6">
+              <div className="group h-full rounded-[19px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 flex flex-col justify-between p-7 sm:p-8 space-y-6">
                 {project.image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- optional CMS image URLs are validated as http(s)
-                  <img src={project.image} alt={project.title} loading="lazy" className="h-44 w-full rounded-[2px] border border-border-surface object-cover" />
+                  <img src={project.image} alt={project.title} loading="lazy" className="h-44 w-full rounded-[8px] border border-border-surface object-cover" />
                 ) : null}
                 <div className="space-y-4">
                   {/* Top Meta */}
@@ -129,7 +132,7 @@ export function ProjectsIndex() {
                   <div className="space-y-1">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="font-fraunces text-2xl text-ink font-semibold group-hover:text-accent transition-colors block"
+                      className="block font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent"
                     >
                       {project.title}
                     </Link>
@@ -155,7 +158,7 @@ export function ProjectsIndex() {
                     {project.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-[2px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
+                        className="px-2 py-0.5 rounded-[8px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
                       >
                         {tag}
                       </span>
@@ -203,8 +206,8 @@ export function ProjectsIndex() {
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="p-12 text-center rounded-[3px] border border-border-surface bg-surface space-y-3">
-            <h3 className="font-fraunces text-2xl text-ink font-semibold">
+          <div className="p-12 text-center rounded-[19px] border border-border-surface bg-surface space-y-3">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
               No matching projects found
             </h3>
             <p className="font-inter text-sm text-muted">

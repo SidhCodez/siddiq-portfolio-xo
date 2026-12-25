@@ -19,13 +19,34 @@ import {
 
 // Fonts are self-hosted: the Google Fonts loader fetches CSS at build time, which
 // makes deploys fail whenever that request is blocked or rate-limited.
-const cabinetGrotesk = localFont({
-  src: "./fonts/cabinet-grotesk-variable.woff2",
-  weight: "100 900",
-  variable: "--font-cabinet",
+// Bricolage Grotesque (display/utility) + Fraunces (editorial serif) mirror the
+// dembrandt extraction of guiferreira.com.
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque-latin-var.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
   display: "swap",
   fallback: ["system-ui", "Arial", "sans-serif"],
   adjustFontFallback: "Arial",
+});
+
+const fraunces = localFont({
+  src: [
+    {
+      path: "./fonts/fraunces-latin-var.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/fraunces-latin-var-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -112,10 +133,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark light",
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0A07" },
-    { media: "(prefers-color-scheme: light)", color: "#FAF5EA" },
+    { media: "(prefers-color-scheme: light)", color: "#F2EDE4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0D12" },
   ],
 };
 
@@ -171,9 +192,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cabinetGrotesk.variable}
+      className={`${bricolage.variable} ${fraunces.variable}`}
     >
-      <body className="min-h-screen bg-bg text-ink antialiased selection:bg-accent selection:text-bg transition-colors duration-300">
+      <body className="min-h-screen bg-bg text-ink antialiased selection:bg-accent selection:text-accent-ink transition-colors duration-300">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
@@ -183,7 +204,7 @@ export default function RootLayout({
 
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange={false}
         >

@@ -578,7 +578,7 @@ export function ProcessStepper({
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Step ${i + 1}: ${s.title}`}
-                    className="absolute top-[14px] -ml-3 grid size-6 cursor-pointer place-items-center rounded-full border-0 bg-bg p-0 text-[12px] leading-[1.2] tracking-[.02em] text-muted ring-1 ring-inset ring-border-surface hover:text-ink hover:ring-muted/60 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent [&.is-ahead]:opacity-0 [&.is-covered]:opacity-0 [&.is-here.is-here]:!text-transparent [&.is-past]:!bg-transparent [&.is-past]:!text-bg [&.is-past]:!ring-0"
+                    className="absolute top-[14px] -ml-3 grid size-6 cursor-pointer place-items-center rounded-full border-0 bg-bg p-0 text-[12px] leading-[1.2] tracking-[.02em] text-muted ring-1 ring-inset ring-border-surface hover:text-ink hover:ring-muted/60 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent [&.is-ahead]:opacity-0 [&.is-covered]:opacity-0 [&.is-here.is-here]:!text-transparent [&.is-past]:!bg-transparent [&.is-past]:!text-accent-ink [&.is-past]:!ring-0"
                     style={{
                       fontFamily: MONO,
                       transition: `background-color .28s ${HOVER},box-shadow .28s ${HOVER},color .28s ${HOVER},opacity .16s ${EASE}`,
@@ -593,7 +593,7 @@ export function ProcessStepper({
             <span
               ref={pillRef}
               aria-hidden="true"
-              className="ps-pill pointer-events-none absolute left-0 top-2 h-9 overflow-hidden whitespace-nowrap text-bg"
+              className="ps-pill pointer-events-none absolute left-0 top-2 h-9 overflow-hidden whitespace-nowrap text-accent-ink"
             >
               <span
                 ref={numRef}
@@ -612,7 +612,7 @@ export function ProcessStepper({
             <span
               ref={tipRef}
               aria-hidden="true"
-              className="ps-tip absolute bottom-[calc(100%+16px)] left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-[15px] leading-[1.3] text-bg [.is-compact_&]:block"
+              className="ps-tip absolute bottom-[calc(100%+16px)] left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-[15px] leading-[1.3] text-accent-ink [.is-compact_&]:block"
             />
             <span ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0">
               {list.map((s, i) => (
@@ -627,7 +627,7 @@ export function ProcessStepper({
             </span>
           </div>
 
-          <div aria-live="polite" className="ps-panel mt-3 grid w-full overflow-hidden rounded-[3px] border border-border-surface bg-surface md:mt-4">
+          <div aria-live="polite" className="ps-panel mt-3 grid w-full overflow-hidden rounded-[19px] border border-border-surface bg-surface md:mt-4">
             {list.map((s, i) => {
               const on = i === active;
               const index = pad(i + 1);

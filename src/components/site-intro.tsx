@@ -76,9 +76,9 @@ export function SiteIntro({
   const [ready, setReady] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [palette, setPalette] = React.useState<Palette>({
-    background: "#0B0A07",
-    accent: "#E0A24A",
-    look: "dark",
+    background: "#F2EDE4",
+    accent: "#FF4F2B",
+    look: "light",
   });
 
   // Read the live design tokens so the intro matches the active theme.
@@ -94,7 +94,7 @@ export function SiteIntro({
     if (background) {
       setPalette({
         background,
-        accent: accent || "#E0A24A",
+        accent: accent || "#FF4F2B",
         look: isLightColor(background) ? "light" : "dark",
       });
     }

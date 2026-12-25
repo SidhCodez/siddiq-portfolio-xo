@@ -12,12 +12,30 @@ import {
   Plus,
   SignOut,
 } from "@phosphor-icons/react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  TouchSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
 import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
 import type { BlogPost } from "@/lib/blog";
+import { isLinkedInEmbedUrl, toLinkedInEmbedUrl } from "@/lib/build-in-public";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
 type AdminPost = BlogPost & { isNew?: boolean };
@@ -44,10 +62,11 @@ interface FieldDef {
   rows?: number;
   readOnly?: boolean;
   full?: boolean;
+  normalize?: (value: string) => string;
 }
 
 const INPUT_CLASS =
-  "w-full rounded-[2px] border border-border-surface bg-bg px-3 py-2 font-inter text-sm text-ink outline-none focus:border-accent read-only:opacity-60";
+  "w-full rounded-[8px] border border-border-surface bg-bg px-3 py-2 font-inter text-sm text-ink outline-none focus:border-accent read-only:opacity-60";
 
 const TRAJECTORY_FIELDS: FieldDef[] = [
   { key: "period", label: "Period" },
@@ -138,7 +157,6 @@ const BUILD_EVENT_FIELDS: FieldDef[] = [
   { key: "category", label: "Category" },
   { key: "date", label: "Date (shown as DD-MM-YYYY)", type: "date" },
   { key: "order", label: "Order", type: "number" },
-  { key: "linkLabel", label: "Read-more label (optional)" },
   {
     key: "tags",
     label: "Tags (one per line)",
@@ -146,11 +164,14 @@ const BUILD_EVENT_FIELDS: FieldDef[] = [
     full: true,
   },
   {
-    key: "linkUrl",
-    label: "Read-more URL (http(s) or /path)",
+    key: "embedUrl",
+    label: "LinkedIn embed (iframe or post URL)",
+    type: "textarea",
+    rows: 3,
     full: true,
+    normalize: (value) => toLinkedInEmbedUrl(value) ?? value,
   },
-  { key: "description", label: "Description", type: "textarea", full: true },
+  { key: "description", label: "Short caption", type: "textarea", full: true },
 ];
 
 const BLOG_FIELDS: FieldDef[] = [
@@ -218,13 +239,15 @@ function FieldGrid<T extends object>({
                       ? raw
                       : ""
                 }
-                onChange={(event) =>
-                  set(
+                onChange={(event) => {
+                  const value =
                     field.type === "list"
                       ? event.target.value.split("\n")
-                      : event.target.value
-                  )
-                }
+                      : field.normalize
+                        ? field.normalize(event.target.value)
+                        : event.target.value;
+                  set(value);
+                }}
                 className={INPUT_CLASS}
               />
             ) : field.type === "select" ? (
@@ -285,6 +308,151 @@ function FieldGrid<T extends object>({
   );
 }
 
+function SortableEntry({
+  entry,
+  lastIndex,
+  selected,
+  canReorder,
+  onSelect,
+  onMove,
+}: {
+  entry: { title: string; meta: string; index: number };
+  lastIndex: number;
+  selected: boolean;
+  canReorder: boolean;
+  onSelect: () => void;
+  onMove: (to: number) => void;
+}) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: entry.index, disabled: !canReorder });
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+      }}
+      className={`group relative flex items-stretch gap-0.5 rounded-md border transition-colors ${
+        selected
+          ? "border-accent/50 bg-accent/10"
+          : "border-transparent hover:border-border-surface hover:bg-surface"
+      } ${isDragging ? "z-10 opacity-50" : ""}`}
+    >
+      {canReorder && (
+        <button
+          type="button"
+          {...attributes}
+          {...listeners}
+          aria-label={`Drag ${entry.title} to reorder`}
+          title="Drag to reorder"
+          className="flex shrink-0 cursor-grab touch-none items-center pl-1.5 text-muted/50 outline-none hover:text-muted focus-visible:text-ink active:cursor-grabbing"
+        >
+          <DotsSixVertical size={14} weight="bold" aria-hidden="true" />
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-current={selected ? "true" : undefined}
+        className="min-w-0 flex-1 px-2 py-2.5 text-left"
+      >
+        <span className="block truncate font-inter text-xs font-semibold text-ink">{entry.title}</span>
+        <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-wider text-muted">{entry.meta}</span>
+      </button>
+      {canReorder && (
+        <span className="flex shrink-0 flex-col items-center justify-center gap-0.5 pr-1">
+          <button
+            type="button"
+            onClick={() => onMove(entry.index - 1)}
+            disabled={entry.index === 0}
+            aria-label={`Move ${entry.title} up`}
+            title="Move up"
+            className="grid h-4 w-6 place-items-center rounded-[8px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+          >
+            <CaretUp size={9} weight="bold" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onMove(entry.index + 1)}
+            disabled={entry.index === lastIndex}
+            aria-label={`Move ${entry.title} down`}
+            title="Move down"
+            className="grid h-4 w-6 place-items-center rounded-[8px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
+          >
+            <CaretDown size={9} weight="bold" aria-hidden="true" />
+          </button>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function SortableLinkRow({
+  linkIndex,
+  link,
+  selected,
+  disabled,
+  onSelect,
+}: {
+  linkIndex: number;
+  link: CuratedLink;
+  selected: boolean;
+  disabled: boolean;
+  onSelect: () => void;
+}) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: linkIndex, disabled });
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+      }}
+      className={`group relative flex items-stretch rounded-md border transition-colors ${
+        selected
+          ? "border-accent/50 bg-accent/10"
+          : "border-transparent hover:border-border-surface hover:bg-surface"
+      } ${isDragging ? "z-10 opacity-50" : ""}`}
+    >
+      <button
+        type="button"
+        {...attributes}
+        {...listeners}
+        disabled={disabled}
+        aria-label={`Drag ${link.title || "link"} to reorder`}
+        title="Drag to reorder"
+        className="flex shrink-0 cursor-grab touch-none items-center pl-1 text-muted/50 outline-none hover:text-muted focus-visible:text-ink active:cursor-grabbing"
+      >
+        <DotsSixVertical size={12} weight="bold" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-pressed={selected}
+        className="min-w-0 flex-1 px-1.5 py-2 text-left"
+      >
+        <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
+        <span className="mt-0.5 block truncate font-mono text-[9px] text-muted">{link.url || "URL missing"}</span>
+      </button>
+    </div>
+  );
+}
+
 function EntryWorkspace({
   title,
   description,
@@ -302,13 +470,16 @@ function EntryWorkspace({
   selectedIndex: number;
   onSelect: (index: number) => void;
   onAdd: () => void;
-  onReorder?: (from: number, to: number) => void | Promise<void>;
+  onReorder?: (from: number, to: number) => void;
   addLabel: string;
   children: React.ReactNode;
 }) {
   const [query, setQuery] = React.useState("");
-  const [draggingIndex, setDraggingIndex] = React.useState<number | null>(null);
-  const [overIndex, setOverIndex] = React.useState<number | null>(null);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
   const matches = entries
     .map((entry, index) => ({ ...entry, index }))
     .filter((entry) => `${entry.title} ${entry.meta}`.toLowerCase().includes(query.toLowerCase()));
@@ -316,7 +487,16 @@ function EntryWorkspace({
 
   const move = (from: number, to: number) => {
     if (!onReorder || from === to || to < 0 || to >= entries.length) return;
-    void onReorder(from, to);
+    onReorder(from, to);
+  };
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (!onReorder || event.over == null) return;
+    const from = Number(event.active.id);
+    const to = Number(event.over.id);
+    if (Number.isInteger(from) && Number.isInteger(to) && from !== to) {
+      onReorder(from, to);
+    }
   };
 
   return (
@@ -346,100 +526,34 @@ function EntryWorkspace({
               className="w-full rounded-md border border-border-surface bg-surface px-3 py-2 font-inter text-xs text-ink outline-none placeholder:text-muted focus:border-accent"
             />
           </div>
-          <div className="max-h-[300px] space-y-1 overflow-y-auto p-2 lg:max-h-[620px]">
-            {matches.map((entry) => {
-              const selected = selectedIndex === entry.index;
-              const isDragging = draggingIndex === entry.index;
-              const isOver = overIndex === entry.index && draggingIndex !== null && draggingIndex !== entry.index;
-              return (
-                <div
-                  key={entry.index}
-                  draggable={canReorder}
-                  onDragStart={(event) => {
-                    if (!canReorder) {
-                      event.preventDefault();
-                      return;
-                    }
-                    setDraggingIndex(entry.index);
-                    event.dataTransfer.effectAllowed = "move";
-                    event.dataTransfer.setData("text/plain", String(entry.index));
-                  }}
-                  onDragOver={(event) => {
-                    if (!canReorder || draggingIndex === null || draggingIndex === entry.index) return;
-                    event.preventDefault();
-                    event.dataTransfer.dropEffect = "move";
-                    if (overIndex !== entry.index) setOverIndex(entry.index);
-                  }}
-                  onDrop={(event) => {
-                    if (!canReorder) return;
-                    event.preventDefault();
-                    const raw = draggingIndex ?? Number(event.dataTransfer.getData("text/plain"));
-                    setDraggingIndex(null);
-                    setOverIndex(null);
-                    if (Number.isInteger(raw) && raw !== entry.index) move(raw, entry.index);
-                  }}
-                  onDragEnd={() => {
-                    setDraggingIndex(null);
-                    setOverIndex(null);
-                  }}
-                  className={`group flex items-stretch gap-0.5 rounded-md border transition-colors ${
-                    selected
-                      ? "border-accent/50 bg-accent/10"
-                      : "border-transparent hover:border-border-surface hover:bg-surface"
-                  } ${isDragging ? "opacity-40" : ""} ${
-                    isOver ? "border-accent ring-1 ring-accent/40" : ""
-                  }`}
-                >
-                  {canReorder && (
-                    <span
-                      aria-hidden="true"
-                      title="Drag to reorder"
-                      className="flex shrink-0 cursor-grab items-center pl-1.5 text-muted/50 group-hover:text-muted active:cursor-grabbing"
-                    >
-                      <DotsSixVertical size={14} weight="bold" />
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onSelect(entry.index)}
-                    aria-current={selected ? "true" : undefined}
-                    className="min-w-0 flex-1 px-2 py-2.5 text-left"
-                  >
-                    <span className="block truncate font-inter text-xs font-semibold text-ink">{entry.title}</span>
-                    <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-wider text-muted">{entry.meta}</span>
-                  </button>
-                  {canReorder && (
-                    <span className="flex shrink-0 flex-col items-center justify-center gap-0.5 pr-1">
-                      <button
-                        type="button"
-                        onClick={() => move(entry.index, entry.index - 1)}
-                        disabled={entry.index === 0}
-                        aria-label={`Move ${entry.title} up`}
-                        title="Move up"
-                        className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
-                      >
-                        <CaretUp size={9} weight="bold" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => move(entry.index, entry.index + 1)}
-                        disabled={entry.index === entries.length - 1}
-                        aria-label={`Move ${entry.title} down`}
-                        title="Move down"
-                        className="grid h-4 w-6 place-items-center rounded-[2px] text-muted transition-colors hover:bg-bg hover:text-ink disabled:opacity-25"
-                      >
-                        <CaretDown size={9} weight="bold" aria-hidden="true" />
-                      </button>
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-            {matches.length === 0 && <p className="px-3 py-5 font-inter text-xs text-muted">{entries.length ? "No matches." : `No ${title.toLowerCase()} yet.`}</p>}
-          </div>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <div className="max-h-[300px] space-y-1 overflow-y-auto p-2 lg:max-h-[620px]">
+              <SortableContext
+                items={entries.map((_, index) => index)}
+                strategy={verticalListSortingStrategy}
+              >
+                {matches.map((entry) => (
+                  <SortableEntry
+                    key={entry.index}
+                    entry={entry}
+                    lastIndex={entries.length - 1}
+                    selected={selectedIndex === entry.index}
+                    canReorder={canReorder}
+                    onSelect={() => onSelect(entry.index)}
+                    onMove={(to) => move(entry.index, to)}
+                  />
+                ))}
+              </SortableContext>
+              {matches.length === 0 && <p className="px-3 py-5 font-inter text-xs text-muted">{entries.length ? "No matches." : `No ${title.toLowerCase()} yet.`}</p>}
+            </div>
+          </DndContext>
           {entries.length > 0 && (
             <div className="mt-auto border-t border-border-surface px-3 py-2 font-mono text-[9px] uppercase tracking-wider text-muted">
-              {canReorder ? "Drag to reorder · order saves automatically" : `${entries.length} entries · select one to edit`}
+              {canReorder ? "Drag or use arrows · saves on SAVE ALL CHANGES" : `${entries.length} entries · select one to edit`}
             </div>
           )}
         </aside>
@@ -452,15 +566,11 @@ function EntryWorkspace({
 function EntryCard({
   title,
   meta,
-  busy,
-  onSave,
   onDelete,
   children,
 }: {
   title: string;
   meta?: string;
-  busy: boolean;
-  onSave: () => void;
   onDelete: () => void;
   children: React.ReactNode;
 }) {
@@ -471,26 +581,20 @@ function EntryCard({
           <h3 className="truncate font-inter text-sm font-semibold text-ink">{title}</h3>
           {meta && <p className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-wider text-muted">{meta}</p>}
         </div>
-        <span className="rounded-full border border-border-surface px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted">Editing</span>
+        <span className="rounded-full border border-border-surface px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted">Draft</span>
       </div>
 
       <div className="space-y-5">
         {children}
 
-        <div className="flex flex-wrap gap-2 border-t border-border-surface pt-4">
-          <button
-            type="button"
-            onClick={onSave}
-            disabled={busy}
-            className="btn-primary text-[11px]"
-          >
-            <span>{busy ? "PUBLISHING…" : "SAVE & PUBLISH"}</span>
-          </button>
+        <div className="flex flex-wrap items-center gap-3 border-t border-border-surface pt-4">
+          <p className="font-inter text-[10px] text-muted">
+            Edits stay as drafts until you press <span className="font-bold text-ink">SAVE ALL CHANGES</span>.
+          </p>
           <button
             type="button"
             onClick={onDelete}
-            disabled={busy}
-            className="btn-secondary text-[11px]"
+            className="btn-secondary ml-auto text-[11px]"
           >
             <span>DELETE</span>
           </button>
@@ -503,13 +607,9 @@ function EntryCard({
 function TrajectoryTab({
   items,
   setItems,
-  busy,
-  publish,
 }: {
   items: TrajectoryItem[];
   setItems: React.Dispatch<React.SetStateAction<TrajectoryItem[]>>;
-  busy: boolean;
-  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
@@ -529,27 +629,23 @@ function TrajectoryTab({
     ]);
   };
 
-  const remove = async (index: number) => {
+  const remove = (index: number) => {
     if (!window.confirm("Delete this trajectory entry?")) return;
     const next = items.filter((_, i) => i !== index);
-    if (await publish("trajectory", next)) {
-      setItems(next);
-      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
-    }
+    setItems(next);
+    setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
   };
 
-  const reorder = async (from: number, to: number) => {
+  const reorder = (from: number, to: number) => {
     if (from === to || to < 0 || to >= items.length) return;
     const selectedId = items[selectedIndex]?.id;
     const next = [...items];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
-    if (await publish("trajectory", ordered)) {
-      setItems(ordered);
-      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setItems(ordered);
+    const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+    if (nextSelected >= 0) setSelectedIndex(nextSelected);
   };
 
   const selectedItem = items[selectedIndex];
@@ -569,8 +665,6 @@ function TrajectoryTab({
         <EntryCard
           title={selectedItem.role || "Untitled entry"}
           meta={selectedItem.organization || "Not published yet"}
-          busy={busy}
-          onSave={() => void publish("trajectory", items)}
           onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
@@ -587,13 +681,9 @@ function TrajectoryTab({
 function ProjectsTab({
   items,
   setItems,
-  busy,
-  publish,
 }: {
   items: Project[];
   setItems: React.Dispatch<React.SetStateAction<Project[]>>;
-  busy: boolean;
-  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
@@ -623,29 +713,25 @@ function ProjectsTab({
     ]);
   };
 
-  const remove = async (index: number) => {
+  const remove = (index: number) => {
     if (!window.confirm("Delete this project? This removes its case study page.")) {
       return;
     }
     const next = items.filter((_, i) => i !== index);
-    if (await publish("projects", next)) {
-      setItems(next);
-      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
-    }
+    setItems(next);
+    setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
   };
 
-  const reorder = async (from: number, to: number) => {
+  const reorder = (from: number, to: number) => {
     if (from === to || to < 0 || to >= items.length) return;
     const selectedSlug = items[selectedIndex]?.slug;
     const next = [...items];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     const ordered = next.map((item, index) => ({ ...item, displayOrder: index + 1 }));
-    if (await publish("projects", ordered)) {
-      setItems(ordered);
-      const nextSelected = ordered.findIndex((item) => item.slug === selectedSlug);
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setItems(ordered);
+    const nextSelected = ordered.findIndex((item) => item.slug === selectedSlug);
+    if (nextSelected >= 0) setSelectedIndex(nextSelected);
   };
 
   const selectedItem = items[selectedIndex];
@@ -665,8 +751,6 @@ function ProjectsTab({
         <EntryCard
           title={selectedItem.title || "Untitled project"}
           meta={selectedItem.slug || "Not published yet"}
-          busy={busy}
-          onSave={() => void publish("projects", items)}
           onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
@@ -685,13 +769,11 @@ function CertificationsTab({
   setItems,
   busy,
   csrf,
-  publish,
 }: {
   items: Certification[];
   setItems: React.Dispatch<React.SetStateAction<Certification[]>>;
   busy: boolean;
   csrf: string;
-  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [uploading, setUploading] = React.useState(false);
@@ -716,27 +798,23 @@ function CertificationsTab({
     ]);
   };
 
-  const remove = async (index: number) => {
+  const remove = (index: number) => {
     if (!window.confirm("Delete this certification?")) return;
     const next = items.filter((_, i) => i !== index);
-    if (await publish("certifications", next)) {
-      setItems(next);
-      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
-    }
+    setItems(next);
+    setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
   };
 
-  const reorder = async (from: number, to: number) => {
+  const reorder = (from: number, to: number) => {
     if (from === to || to < 0 || to >= items.length) return;
     const selectedId = items[selectedIndex]?.id;
     const next = [...items];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
-    if (await publish("certifications", ordered)) {
-      setItems(ordered);
-      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setItems(ordered);
+    const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+    if (nextSelected >= 0) setSelectedIndex(nextSelected);
   };
 
   const upload = async (file: File) => {
@@ -782,8 +860,6 @@ function CertificationsTab({
         <EntryCard
           title={selectedItem.title || "Untitled certificate"}
           meta={selectedItem.issuer || "Not published yet"}
-          busy={busy}
-          onSave={() => void publish("certifications", items)}
           onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
@@ -810,7 +886,7 @@ function CertificationsTab({
                   event.target.value = "";
                   if (file) void upload(file);
                 }}
-                className="font-inter text-xs text-muted file:mr-3 file:rounded-[2px] file:border file:border-border-surface file:bg-surface file:px-3 file:py-2 file:font-inter file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-ink"
+                className="font-inter text-xs text-muted file:mr-3 file:rounded-[8px] file:border file:border-border-surface file:bg-surface file:px-3 file:py-2 file:font-inter file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-ink"
               />
               {uploading && (
                 <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
@@ -819,8 +895,8 @@ function CertificationsTab({
               )}
             </div>
             <p className="font-inter text-[10px] leading-4 text-muted">
-              Stored in public/certificates and committed on deploy. The image
-              path above updates — press Save &amp; publish to attach it.
+              Uploaded to public/certificates right away; the image path above
+              updates in your draft — press SAVE ALL CHANGES to publish it.
             </p>
             {uploadError && (
               <p role="alert" className="font-inter text-[11px] text-accent">
@@ -832,7 +908,7 @@ function CertificationsTab({
               <img
                 src={selectedItem.image}
                 alt=""
-                className="h-28 max-w-[240px] rounded-[2px] border border-border-surface bg-bone object-contain p-1"
+                className="h-28 max-w-[240px] rounded-[8px] border border-border-surface bg-bone object-contain p-1"
               />
             )}
           </div>
@@ -872,13 +948,11 @@ function LinksTab({
   setCollections,
   busy,
   csrf,
-  publish,
 }: {
   collections: LinkCollection[];
   setCollections: React.Dispatch<React.SetStateAction<LinkCollection[]>>;
   busy: boolean;
   csrf: string;
-  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [suggesting, setSuggesting] = React.useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -889,10 +963,13 @@ function LinksTab({
   const [importDraft, setImportDraft] = React.useState<BatchImportDraft | null>(null);
   const [importBusy, setImportBusy] = React.useState(false);
   const [importMessage, setImportMessage] = React.useState("");
-  const [draggingLink, setDraggingLink] = React.useState<number | null>(null);
-  const [overLink, setOverLink] = React.useState<number | null>(null);
+  const linkSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
 
-  const reorderCollections = async (from: number, to: number) => {
+  const reorderCollections = (from: number, to: number) => {
     if (from === to || to < 0 || to >= collections.length) return;
     const selectedId = collections[selectedIndex]?.id;
     const next = [...collections];
@@ -902,14 +979,12 @@ function LinksTab({
       ...collection,
       order: index + 1,
     }));
-    if (await publish("links", ordered)) {
-      setCollections(ordered);
-      const nextSelected = ordered.findIndex((collection) => collection.id === selectedId);
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setCollections(ordered);
+    const nextSelected = ordered.findIndex((collection) => collection.id === selectedId);
+    if (nextSelected >= 0) setSelectedIndex(nextSelected);
   };
 
-  const reorderLinks = async (collectionIndex: number, from: number, to: number) => {
+  const reorderLinks = (collectionIndex: number, from: number, to: number) => {
     const collection = collections[collectionIndex];
     if (!collection || from === to || to < 0 || to >= collection.links.length) return;
     const links = [...collection.links];
@@ -919,9 +994,16 @@ function LinksTab({
     const next = collections.map((item, i) =>
       i === collectionIndex ? { ...item, links: orderedLinks } : item
     );
-    if (await publish("links", next)) {
-      setCollections(next);
-      setSelectedLinkIndex(to);
+    setCollections(next);
+    setSelectedLinkIndex(to);
+  };
+
+  const handleLinkDragEnd = (collectionIndex: number, event: DragEndEvent) => {
+    if (event.over == null) return;
+    const from = Number(event.active.id);
+    const to = Number(event.over.id);
+    if (Number.isInteger(from) && Number.isInteger(to) && from !== to) {
+      reorderLinks(collectionIndex, from, to);
     }
   };
 
@@ -983,7 +1065,7 @@ function LinksTab({
     );
   };
 
-  const removeLink = async (collectionIndex: number, linkIndex: number) => {
+  const removeLink = (collectionIndex: number, linkIndex: number) => {
     if (!window.confirm("Delete this link?")) return;
     const next = collections.map((collection, i) =>
       i === collectionIndex
@@ -993,20 +1075,16 @@ function LinksTab({
           }
         : collection
     );
-    if (await publish("links", next)) {
-      setCollections(next);
-      setSelectedLinkIndex(Math.max(0, Math.min(linkIndex, (next[collectionIndex]?.links.length ?? 0) - 1)));
-    }
+    setCollections(next);
+    setSelectedLinkIndex(Math.max(0, Math.min(linkIndex, (next[collectionIndex]?.links.length ?? 0) - 1)));
   };
 
-  const removeCollection = async (collectionIndex: number) => {
+  const removeCollection = (collectionIndex: number) => {
     if (!window.confirm("Delete this collection and all of its links?")) return;
     const next = collections.filter((_, i) => i !== collectionIndex);
-    if (await publish("links", next)) {
-      setCollections(next);
-      setSelectedIndex(Math.max(0, Math.min(collectionIndex, next.length - 1)));
-      setSelectedLinkIndex(0);
-    }
+    setCollections(next);
+    setSelectedIndex(Math.max(0, Math.min(collectionIndex, next.length - 1)));
+    setSelectedLinkIndex(0);
   };
 
   const suggestLink = async (collectionIndex: number, linkIndex: number) => {
@@ -1099,7 +1177,7 @@ function LinksTab({
           : collection
       ));
     }
-    setImportMessage("Added to your draft. Open the collection and choose Save & publish when you're ready.");
+    setImportMessage("Added to your draft. Press SAVE ALL CHANGES when you're ready to publish.");
     setImportDraft(null);
     setImportUrls("");
   };
@@ -1144,8 +1222,6 @@ function LinksTab({
         <EntryCard
           title={collection.title || "Untitled collection"}
           meta={`${collection.links.length} links · ${collection.createdAt}`}
-          busy={busy}
-          onSave={() => void publish("links", collections)}
           onDelete={() => removeCollection(collectionIndex)}
         >
           <FieldGrid
@@ -1157,66 +1233,31 @@ function LinksTab({
           <div className="space-y-3 border-t border-border-surface pt-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="font-inter text-[9px] font-bold uppercase tracking-eyebrow text-muted">Collection links · {collection.links.length}</h3>
-              <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Drag to reorder · select to edit</span>
+              <span className="font-mono text-[9px] uppercase tracking-wider text-muted">Drag to reorder · saves on SAVE ALL CHANGES</span>
             </div>
             <div className="grid gap-3 lg:grid-cols-[190px_minmax(0,1fr)]">
               <aside className="max-h-[65vh] space-y-2 overflow-y-auto overscroll-contain rounded-md border border-border-surface bg-bg/35 p-2">
-                {collection.links.map((link, linkIndex) => {
-                  const isDragging = draggingLink === linkIndex;
-                  const isOver = overLink === linkIndex && draggingLink !== null && draggingLink !== linkIndex;
-                  return (
-                  <div
-                    key={link.id}
-                    draggable
-                    onDragStart={(event) => {
-                      setDraggingLink(linkIndex);
-                      event.dataTransfer.effectAllowed = "move";
-                      event.dataTransfer.setData("text/plain", String(linkIndex));
-                    }}
-                    onDragOver={(event) => {
-                      if (draggingLink === null || draggingLink === linkIndex) return;
-                      event.preventDefault();
-                      event.dataTransfer.dropEffect = "move";
-                      if (overLink !== linkIndex) setOverLink(linkIndex);
-                    }}
-                    onDrop={(event) => {
-                      event.preventDefault();
-                      const raw = draggingLink ?? Number(event.dataTransfer.getData("text/plain"));
-                      setDraggingLink(null);
-                      setOverLink(null);
-                      if (Number.isInteger(raw) && raw !== linkIndex) {
-                        void reorderLinks(collectionIndex, raw, linkIndex);
-                      }
-                    }}
-                    onDragEnd={() => {
-                      setDraggingLink(null);
-                      setOverLink(null);
-                    }}
-                    className={`group flex items-stretch rounded-md border transition-colors ${
-                      selectedLinkIndex === linkIndex
-                        ? "border-accent/50 bg-accent/10"
-                        : "border-transparent hover:border-border-surface hover:bg-surface"
-                    } ${isDragging ? "opacity-40" : ""} ${isOver ? "border-accent ring-1 ring-accent/40" : ""}`}
+                <DndContext
+                  sensors={linkSensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={(event) => handleLinkDragEnd(collectionIndex, event)}
+                >
+                  <SortableContext
+                    items={collection.links.map((_, index) => index)}
+                    strategy={verticalListSortingStrategy}
                   >
-                    <span
-                      aria-hidden="true"
-                      title="Drag to reorder"
-                      className="flex shrink-0 cursor-grab items-center pl-1 text-muted/50 group-hover:text-muted active:cursor-grabbing"
-                    >
-                      <DotsSixVertical size={12} weight="bold" />
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedLinkIndex(linkIndex)}
-                      aria-pressed={selectedLinkIndex === linkIndex}
-                      className="min-w-0 flex-1 px-1.5 py-2 text-left"
-                    >
-                      <span className="block truncate font-inter text-[11px] font-semibold text-ink">{link.title || "Untitled link"}</span>
-                      <span className="mt-0.5 block truncate font-mono text-[9px] text-muted">{link.url || "URL missing"}</span>
-                    </button>
-                  </div>
-                  );
-                })}
+                    {collection.links.map((link, linkIndex) => (
+                      <SortableLinkRow
+                        key={link.id}
+                        linkIndex={linkIndex}
+                        link={link}
+                        selected={selectedLinkIndex === linkIndex}
+                        disabled={busy}
+                        onSelect={() => setSelectedLinkIndex(linkIndex)}
+                      />
+                    ))}
+                  </SortableContext>
+                </DndContext>
                 <button type="button" onClick={() => addLink(collectionIndex)} disabled={busy} className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border-surface px-2 py-2 font-inter text-[9px] font-bold uppercase tracking-wider text-muted hover:border-accent hover:text-ink disabled:opacity-50"><Plus size={11} weight="bold" />ADD LINK</button>
               </aside>
               {collection.links[selectedLinkIndex] ? (() => {
@@ -1224,7 +1265,7 @@ function LinksTab({
                 return <div className="space-y-3 rounded-md border border-border-surface bg-bg/30 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-inter text-[10px] text-muted">Edit fields here. AI suggestions remain available per link.</p><button type="button" onClick={() => void suggestLink(collectionIndex, selectedLinkIndex)} disabled={busy || suggesting !== null || !link.url.trim()} className="btn-secondary text-[9px] disabled:opacity-50"><span>{suggesting === `${collectionIndex}:${selectedLinkIndex}` ? "THINKING…" : "SUGGEST WITH AI"}</span></button></div>
                   <FieldGrid value={link} fields={LINK_FIELDS} onChange={(patch) => updateLink(collectionIndex, selectedLinkIndex, patch)} />
-                  <button type="button" onClick={() => void removeLink(collectionIndex, selectedLinkIndex)} disabled={busy} className="font-inter text-[9px] font-bold uppercase tracking-wider text-accent hover:underline">DELETE LINK</button>
+                  <button type="button" onClick={() => removeLink(collectionIndex, selectedLinkIndex)} disabled={busy} className="font-inter text-[9px] font-bold uppercase tracking-wider text-accent hover:underline">DELETE LINK</button>
                 </div>;
               })() : <div className="flex min-h-[180px] items-center justify-center rounded-md border border-dashed border-border-surface font-inter text-xs text-muted">No links in this collection yet.</div>}
             </div>
@@ -1245,8 +1286,7 @@ function newBuildEvent(order: number): BuildEvent {
     category: "",
     tags: [],
     date: today(),
-    linkUrl: "",
-    linkLabel: "",
+    embedUrl: "",
     order,
   };
 }
@@ -1254,13 +1294,9 @@ function newBuildEvent(order: number): BuildEvent {
 function BuildInPublicTab({
   items,
   setItems,
-  busy,
-  publish,
 }: {
   items: BuildEvent[];
   setItems: React.Dispatch<React.SetStateAction<BuildEvent[]>>;
-  busy: boolean;
-  publish: (section: ContentSection, data: unknown) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
@@ -1268,27 +1304,23 @@ function BuildInPublicTab({
     setItems([...items, newBuildEvent(items.length + 1)]);
   };
 
-  const remove = async (index: number) => {
+  const remove = (index: number) => {
     if (!window.confirm("Delete this build-in-public entry?")) return;
     const next = items.filter((_, i) => i !== index);
-    if (await publish("buildInPublic", next)) {
-      setItems(next);
-      setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
-    }
+    setItems(next);
+    setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
   };
 
-  const reorder = async (from: number, to: number) => {
+  const reorder = (from: number, to: number) => {
     if (from === to || to < 0 || to >= items.length) return;
     const selectedId = items[selectedIndex]?.id;
     const next = [...items];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
-    if (await publish("buildInPublic", ordered)) {
-      setItems(ordered);
-      const nextSelected = ordered.findIndex((item) => item.id === selectedId);
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setItems(ordered);
+    const nextSelected = ordered.findIndex((item) => item.id === selectedId);
+    if (nextSelected >= 0) setSelectedIndex(nextSelected);
   };
 
   const selectedItem = items[selectedIndex];
@@ -1311,8 +1343,6 @@ function BuildInPublicTab({
         <EntryCard
           title={selectedItem.title || "Untitled event"}
           meta={`${formatBuildEventDate(selectedItem.date)} · ${selectedItem.category || "Uncategorized"}`}
-          busy={busy}
-          onSave={() => void publish("buildInPublic", items)}
           onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
@@ -1321,13 +1351,22 @@ function BuildInPublicTab({
             onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
           />
 
+          {selectedItem.embedUrl && isLinkedInEmbedUrl(selectedItem.embedUrl) ? (
+            <iframe
+              title="LinkedIn embed preview"
+              src={selectedItem.embedUrl}
+              width="504"
+              height="400"
+              loading="lazy"
+              className="max-w-full rounded-md border border-border-surface bg-bg"
+            />
+          ) : null}
+
           <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
-            Dates are entered as a calendar date and shown on the site as
-            DD-MM-YYYY. Tags appear as chips on each entry. Drag entries in the
-            list (or use the arrows) to set the order shown on{" "}
-            <code>/build-in-public</code>; changes publish automatically. The
-            read-more link accepts an external URL or an internal path such as{" "}
-            <code>/projects/skillbridge</code>.
+            Paste the LinkedIn embed iframe or post URL — it is saved as a safe
+            embed URL. The short caption is shown beside the embedded post on{" "}
+            <code>/build-in-public</code>. Drag entries in the list (or use the
+            arrows) to set the order; press SAVE ALL CHANGES to publish.
           </p>
         </EntryCard>
       ) : (
@@ -1348,17 +1387,9 @@ function BuildInPublicTab({
 function BlogsTab({
   posts,
   setPosts,
-  busy,
-  savePost,
-  deletePost,
-  reorderPosts,
 }: {
   posts: AdminPost[];
   setPosts: React.Dispatch<React.SetStateAction<AdminPost[]>>;
-  busy: boolean;
-  savePost: (post: BlogPostInput, originalSlug?: string) => Promise<boolean>;
-  deletePost: (slug: string) => Promise<boolean>;
-  reorderPosts: (slugs: string[]) => Promise<boolean>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const add = () => {
@@ -1382,61 +1413,25 @@ function BlogsTab({
     ]);
   };
 
-  const save = async (index: number) => {
-    const post = posts[index];
-    const ok = await savePost({
-      slug: post.slug,
-      title: post.title,
-      subtitle: post.subtitle,
-      publishedAt: post.publishedAt,
-      category: post.category,
-      excerpt: post.excerpt,
-      tags: post.tags,
-      content: post.content,
-      coverImage: post.coverImage,
-      order: post.order,
-    }, post.isNew ? undefined : post.slug);
-
-    if (ok) {
-      setPosts((current) =>
-        current.map((item, i) => (i === index ? { ...item, isNew: false } : item))
-      );
-    }
-  };
-
-  const remove = async (index: number) => {
+  const remove = (index: number) => {
     const post = posts[index];
     if (!window.confirm(`Delete “${post.title || post.slug}”?`)) return;
-
-    if (await deletePost(post.slug)) {
-      setPosts((current) => current.filter((_, i) => i !== index));
-      setSelectedIndex(Math.max(0, Math.min(index, posts.length - 2)));
-    }
+    setPosts((current) => current.filter((_, i) => i !== index));
+    setSelectedIndex(Math.max(0, Math.min(index, posts.length - 2)));
   };
 
-  const reorder = async (from: number, to: number) => {
+  const reorder = (from: number, to: number) => {
     if (from === to || to < 0 || to >= posts.length) return;
-    const selectedSlug = posts[selectedIndex]?.isNew
-      ? null
-      : posts[selectedIndex]?.slug;
     const next = [...posts];
     const [moved] = next.splice(from, 1);
     next.splice(to, 0, moved);
     const ordered = next.map((post, index) => ({ ...post, order: index + 1 }));
-    const publishedSlugs = ordered
-      .filter((post) => !post.isNew && post.slug)
-      .map((post) => post.slug);
-    if (publishedSlugs.length === 0) {
-      setPosts(ordered);
-      return;
-    }
-    if (await reorderPosts(publishedSlugs)) {
-      setPosts(ordered);
-      const nextSelected = selectedSlug
-        ? ordered.findIndex((post) => post.slug === selectedSlug)
-        : to;
-      if (nextSelected >= 0) setSelectedIndex(nextSelected);
-    }
+    setPosts(ordered);
+    let nextSelected = selectedIndex;
+    if (selectedIndex === from) nextSelected = to;
+    else if (from < selectedIndex && selectedIndex <= to) nextSelected = selectedIndex - 1;
+    else if (to <= selectedIndex && selectedIndex < from) nextSelected = selectedIndex + 1;
+    setSelectedIndex(nextSelected);
   };
 
   const selectedPost = posts[selectedIndex];
@@ -1457,9 +1452,7 @@ function BlogsTab({
         <EntryCard
           title={selectedPost.title || "Untitled post"}
           meta={selectedPost.isNew ? "NEW · NOT PUBLISHED" : selectedPost.slug}
-          busy={busy}
-          onSave={() => void save(selectedIndex)}
-          onDelete={() => void remove(selectedIndex)}
+          onDelete={() => remove(selectedIndex)}
         >
           <FieldGrid
             value={selectedPost}
@@ -1494,6 +1487,21 @@ function BlogsTab({
   );
 }
 
+function blogPayload(post: AdminPost): BlogPostInput {
+  return {
+    slug: post.slug,
+    title: post.title,
+    subtitle: post.subtitle,
+    publishedAt: post.publishedAt,
+    category: post.category,
+    excerpt: post.excerpt,
+    tags: post.tags,
+    content: post.content,
+    coverImage: post.coverImage,
+    order: post.order,
+  };
+}
+
 const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "trajectory", label: "Trajectory" },
   { id: "blogs", label: "Blogs" },
@@ -1525,6 +1533,16 @@ export function AdminPanel({
   );
   const [certifications, setCertifications] = React.useState(initialCertifications);
   const [buildInPublic, setBuildInPublic] = React.useState(initialBuildInPublic);
+  const savedContent = React.useRef<Record<ContentSection, string>>({
+    trajectory: JSON.stringify(initialTrajectory),
+    projects: JSON.stringify(initialProjects),
+    links: JSON.stringify(initialLinks),
+    certifications: JSON.stringify(initialCertifications),
+    buildInPublic: JSON.stringify(initialBuildInPublic),
+  });
+  const savedPosts = React.useRef(
+    new Map(initialPosts.map((post) => [post.slug, JSON.stringify(blogPayload(post))]))
+  );
 
   const send = React.useCallback(
     async (url: string, body: unknown): Promise<boolean> => {
@@ -1589,41 +1607,51 @@ export function AdminPanel({
     [send]
   );
 
-  const reorderPosts = React.useCallback(
-    (slugs: string[]) => send("/api/admin/blog", { action: "reorder", slugs }),
-    [send]
-  );
-
   const saveAll = async () => {
-    if (tab === "trajectory") return void (await publish("trajectory", trajectory));
-    if (tab === "projects") return void (await publish("projects", projects));
-    if (tab === "links") return void (await publish("links", collections));
-    if (tab === "buildInPublic")
-      return void (await publish("buildInPublic", buildInPublic));
-    if (tab === "certifications")
-      return void (await publish("certifications", certifications));
+    let savedAnything = false;
+    const sections: { section: ContentSection; data: unknown }[] = [
+      { section: "trajectory", data: trajectory },
+      { section: "projects", data: projects },
+      { section: "buildInPublic", data: buildInPublic },
+      { section: "links", data: collections },
+      { section: "certifications", data: certifications },
+    ];
+
+    for (const { section, data } of sections) {
+      const serialized = JSON.stringify(data);
+      if (serialized === savedContent.current[section]) continue;
+      if (!(await publish(section, data))) return;
+      savedContent.current[section] = serialized;
+      savedAnything = true;
+    }
+
+    const currentSlugs = new Set(posts.map((post) => post.slug).filter(Boolean));
+    for (const slug of [...savedPosts.current.keys()]) {
+      if (currentSlugs.has(slug)) continue;
+      if (!(await deletePost(slug))) return;
+      savedPosts.current.delete(slug);
+      savedAnything = true;
+    }
 
     for (let index = 0; index < posts.length; index += 1) {
       const post = posts[index];
-      const ok = await savePost({
-        slug: post.slug,
-        title: post.title,
-        subtitle: post.subtitle,
-        publishedAt: post.publishedAt,
-        category: post.category,
-        excerpt: post.excerpt,
-        tags: post.tags,
-        content: post.content,
-        coverImage: post.coverImage,
-        order: post.order,
-      }, post.isNew ? undefined : post.slug);
-      if (!ok) return;
-      setPosts((current) => current.map((item, currentIndex) =>
-        currentIndex === index ? { ...item, isNew: false } : item
-      ));
+      const payload = blogPayload(post);
+      const serialized = JSON.stringify(payload);
+      if (!post.isNew && savedPosts.current.get(post.slug) === serialized) {
+        continue;
+      }
+      if (!(await savePost(payload, post.isNew ? undefined : post.slug))) return;
+      savedPosts.current.set(post.slug, serialized);
+      savedAnything = true;
+      setPosts((current) =>
+        current.map((item, currentIndex) =>
+          currentIndex === index ? { ...item, isNew: false } : item
+        )
+      );
     }
-    if (posts.length === 0) {
-      setNotice({ kind: "ok", message: "There are no blog posts to save." });
+
+    if (!savedAnything) {
+      setNotice({ kind: "ok", message: "No changes to save." });
     }
   };
 
@@ -1711,7 +1739,7 @@ export function AdminPanel({
               aria-pressed={tab === item.id}
               className={`rounded-md px-3 py-1.5 font-inter text-[9px] font-bold uppercase tracking-eyebrow transition-colors ${
                 tab === item.id
-                  ? "bg-accent text-bg"
+                  ? "bg-accent text-accent-ink"
                   : "border border-border-surface bg-surface text-muted hover:text-ink"
               }`}
             >
@@ -1722,38 +1750,14 @@ export function AdminPanel({
 
         <main>
           {tab === "trajectory" && (
-            <TrajectoryTab
-              items={trajectory}
-              setItems={setTrajectory}
-              busy={busy}
-              publish={publish}
-            />
+            <TrajectoryTab items={trajectory} setItems={setTrajectory} />
           )}
-          {tab === "blogs" && (
-            <BlogsTab
-              posts={posts}
-              setPosts={setPosts}
-              busy={busy}
-              savePost={savePost}
-              deletePost={deletePost}
-              reorderPosts={reorderPosts}
-            />
-          )}
+          {tab === "blogs" && <BlogsTab posts={posts} setPosts={setPosts} />}
           {tab === "projects" && (
-            <ProjectsTab
-              items={projects}
-              setItems={setProjects}
-              busy={busy}
-              publish={publish}
-            />
+            <ProjectsTab items={projects} setItems={setProjects} />
           )}
           {tab === "buildInPublic" && (
-            <BuildInPublicTab
-              items={buildInPublic}
-              setItems={setBuildInPublic}
-              busy={busy}
-              publish={publish}
-            />
+            <BuildInPublicTab items={buildInPublic} setItems={setBuildInPublic} />
           )}
           {tab === "links" && (
             <LinksTab
@@ -1761,7 +1765,6 @@ export function AdminPanel({
               setCollections={setCollections}
               busy={busy}
               csrf={csrf}
-              publish={publish}
             />
           )}
           {tab === "certifications" && (
@@ -1770,7 +1773,6 @@ export function AdminPanel({
               setItems={setCertifications}
               busy={busy}
               csrf={csrf}
-              publish={publish}
             />
           )}
         </main>

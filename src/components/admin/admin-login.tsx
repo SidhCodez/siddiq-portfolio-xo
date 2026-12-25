@@ -43,7 +43,7 @@ export function AdminLogin() {
 
       <form
         onSubmit={submit}
-        className="relative w-full max-w-sm space-y-6 rounded-[3px] border border-border-surface bg-surface p-8"
+        className="relative w-full max-w-sm space-y-6 rounded-[19px] border border-border-surface bg-surface p-8"
       >
         <div className="space-y-2">
           <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-accent">
@@ -66,7 +66,7 @@ export function AdminLogin() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-[2px] border border-border-surface bg-bg px-3 py-2.5 font-inter text-sm text-ink outline-none focus:border-accent"
+            className="w-full rounded-[8px] border border-border-surface bg-bg px-3 py-2.5 font-inter text-sm text-ink outline-none focus:border-accent"
           />
         </div>
 
@@ -84,7 +84,7 @@ export function AdminLogin() {
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-[2px] border border-border-surface bg-bg px-3 py-2.5 font-inter text-sm text-ink outline-none focus:border-accent"
+            className="w-full rounded-[8px] border border-border-surface bg-bg px-3 py-2.5 font-inter text-sm text-ink outline-none focus:border-accent"
           />
         </div>
 

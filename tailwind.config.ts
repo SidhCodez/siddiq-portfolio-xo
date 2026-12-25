@@ -6,31 +6,35 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: ["class", '[data-theme="light"]'],
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        // Design System Palette Tokens
+        // Design System Palette Tokens (extracted from guiferreira.com)
         bg: "var(--bg)",
+        paper: "var(--paper)",
+        night: "var(--night)",
         surface: "var(--surface)",
+        "surface-strong": "var(--surface-strong)",
         ink: "var(--ink)",
         accent: "var(--accent)",
         "accent-strong": "var(--accent-strong)",
+        "accent-ink": "var(--accent-ink)",
         secondary: "var(--secondary)",
         muted: "var(--muted)",
+        "muted-soft": "var(--muted-soft)",
         success: "var(--success)",
         warning: "var(--warning)",
 
-        // Specific named hex codes for reference
-        charcoal: "#0B0A07",
-        bone: "#FAF5EA",
-        saffron: {
-          dark: "#E0A24A",
-          light: "#A45E10",
-        },
-        sage: {
-          dark: "#8EA582",
-          light: "#4F6B52",
+        // Reference hex codes
+        charcoal: "#16141b",
+        "deep-night": "#0e0d12",
+        bone: "#f2ede4",
+        vermilion: "#ff4f2b",
+        mist: "#aaa49d",
+        bust: {
+          a: "#d8cdc0",
+          b: "#b3a596",
         },
 
         // Borders
@@ -39,17 +43,22 @@ const config: Config = {
         "border-strong": "var(--border-strong)",
       },
       fontFamily: {
-        fraunces: ["var(--font-cabinet)", "sans-serif"],
-        inter: ["var(--font-cabinet)", "sans-serif"],
+        // Grotesque utility/display (Bricolage Grotesque variable)
+        bricolage: ["var(--font-bricolage)", "sans-serif"],
+        inter: ["var(--font-bricolage)", "sans-serif"],
+        display: ["var(--font-bricolage)", "sans-serif"],
+        // Serif editorial display (Fraunces variable, light + italic)
+        fraunces: ["var(--font-fraunces)", "Georgia", "serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       letterSpacing: {
-        eyebrow: "0.18em",
-        button: "0.14em",
-        display: "-0.02em",
+        eyebrow: "0.16em",
+        button: "0.1em",
+        display: "-0.035em",
       },
       borderRadius: {
-        btn: "2px",
-        card: "3px",
+        btn: "10px",
+        card: "19.2px",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.16, 1, 0.3, 1)",

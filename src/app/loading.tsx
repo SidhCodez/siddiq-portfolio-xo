@@ -26,7 +26,7 @@ export default function Loading() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="rounded-[3px] border border-border-surface bg-surface p-7 space-y-5"
+              className="rounded-[19px] border border-border-surface bg-surface p-7 space-y-5"
             >
               <div className="flex items-center justify-between">
                 <div className="h-3 w-24 rounded-[1px] bg-bg animate-pulse" />

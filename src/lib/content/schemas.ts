@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isLinkedInEmbedUrl } from "@/lib/build-in-public";
 
 /** Only http(s) URLs are allowed in content — never javascript: or data: URIs. */
 const httpUrl = z
@@ -173,6 +174,18 @@ export const buildEventSchema = z.object({
   category: safeText(100),
   tags: stringList,
   date: calendarDate,
+  embedUrl: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z
+      .string()
+      .trim()
+      .max(500)
+      .refine(
+        isLinkedInEmbedUrl,
+        "Use a LinkedIn embed URL, e.g. https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:123."
+      )
+      .optional()
+  ),
   linkUrl: optionalSiteOrHttpUrl,
   linkLabel: optionalText(80),
   order: orderNumber,

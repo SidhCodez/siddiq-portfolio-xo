@@ -9,7 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const COMPACT_BUTTON =
-  "flex items-center gap-2 px-3.5 py-2 rounded-[2px] border border-border-surface bg-surface hover:border-muted text-ink text-xs transition-all active:scale-95";
+  "flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-border-surface bg-surface hover:border-muted text-ink text-xs transition-all active:scale-95";
 
 /**
  * Shows an "Install app" action once the browser confirms the PWA is
@@ -118,13 +118,13 @@ export function InstallPrompt() {
             aria-modal="true"
             aria-labelledby="ios-install-title"
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-sm rounded-[2px] border border-border-surface bg-surface p-6 shadow-2xl"
+            className="relative w-full max-w-sm rounded-[8px] border border-border-surface bg-surface p-6 shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setShowIOSHelp(false)}
               aria-label="Close install instructions"
-              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[2px] border border-border-surface text-muted transition-colors hover:text-ink"
+              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[8px] border border-border-surface text-muted transition-colors hover:text-ink"
             >
               <X size={14} />
             </button>
@@ -141,7 +141,7 @@ export function InstallPrompt() {
 
             <ol className="mt-5 space-y-4 font-inter text-xs leading-relaxed text-muted">
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
                   1
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -155,7 +155,7 @@ export function InstallPrompt() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
                   2
                 </span>
                 <span>
@@ -167,7 +167,7 @@ export function InstallPrompt() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-border-surface bg-bg font-mono text-[10px] text-accent">
                   3
                 </span>
                 <span>

@@ -85,9 +85,9 @@ export function LinksDirectory({ collections: propCollections }: LinksDirectoryP
               </span>
             </div>
 
-            <h1 className="font-fraunces text-4xl sm:text-5xl md:text-6xl text-ink font-semibold leading-[1.06]">
-              Links worth <br />
-              <span className="italic text-accent">passing on.</span>
+            <h1 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
+              Links worth{" "}
+              <span className="serif-accent normal-case">passing on.</span>
             </h1>
 
             <p className="font-inter text-base sm:text-lg text-muted max-w-[54ch] leading-relaxed">
@@ -103,13 +103,13 @@ export function LinksDirectory({ collections: propCollections }: LinksDirectoryP
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="group flex w-full items-center gap-3 rounded-[3px] border border-border-surface bg-surface p-4 text-left transition-colors hover:border-accent/60"
+            className="group flex w-full items-center gap-3 rounded-[19px] border border-border-surface bg-surface p-4 text-left transition-colors hover:border-accent/60"
           >
             <MagnifyingGlass size={18} className="text-muted" aria-hidden="true" />
             <span className="font-inter text-sm text-muted">
               Search by keyword, title, description or collection…
             </span>
-            <kbd className="ml-auto hidden sm:inline-flex shrink-0 items-center rounded-[2px] border border-border-surface bg-bg px-2 py-1 font-mono text-[10px] text-muted">
+            <kbd className="ml-auto hidden sm:inline-flex shrink-0 items-center rounded-[8px] border border-border-surface bg-bg px-2 py-1 font-mono text-[10px] text-muted">
               /
             </kbd>
           </button>
@@ -125,7 +125,7 @@ export function LinksDirectory({ collections: propCollections }: LinksDirectoryP
           </div>
 
           {collections.length === 0 ? (
-            <p className="rounded-[3px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
+            <p className="rounded-[19px] border border-border-surface bg-surface p-8 font-inter text-sm text-muted">
               No link collections have been published yet.
             </p>
           ) : (
@@ -166,7 +166,7 @@ export function LinksDirectory({ collections: propCollections }: LinksDirectoryP
         label="Search the link catalogue"
         shouldFilter={false}
         overlayClassName="fixed inset-0 z-[100] bg-bg/85 backdrop-blur-sm"
-        contentClassName="fixed left-1/2 top-[10vh] z-[101] w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 rounded-[3px] border border-border-surface bg-surface shadow-2xl overflow-hidden"
+        contentClassName="fixed left-1/2 top-[10vh] z-[101] w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 rounded-[19px] border border-border-surface bg-surface shadow-2xl overflow-hidden"
       >
         <div className="flex items-center gap-3 px-4 border-b border-border-surface">
           <MagnifyingGlass
@@ -180,7 +180,7 @@ export function LinksDirectory({ collections: propCollections }: LinksDirectoryP
             placeholder="Search links, keywords, collections…"
             className="flex-1 bg-transparent py-4 font-inter text-sm text-ink outline-none placeholder:text-muted/60"
           />
-          <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-[2px] border border-border-surface bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
+          <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-[8px] border border-border-surface bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
             ESC
           </kbd>
         </div>

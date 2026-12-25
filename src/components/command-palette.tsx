@@ -104,7 +104,7 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
       onOpenChange={setOpen}
       label="Global site search"
       overlayClassName="fixed inset-0 z-[100] bg-bg/85 backdrop-blur-sm"
-      contentClassName="fixed left-1/2 top-[10vh] z-[101] w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 rounded-[3px] border border-border-surface bg-surface shadow-2xl overflow-hidden"
+      contentClassName="fixed left-1/2 top-[10vh] z-[101] w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 rounded-[19px] border border-border-surface bg-surface shadow-2xl overflow-hidden"
     >
       <div className="flex items-center gap-3 px-4 border-b border-border-surface">
         <MagnifyingGlass size={18} className="text-muted shrink-0" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
           placeholder="Search pages, projects, resources, actions…"
           className="flex-1 bg-transparent py-4 font-inter text-sm text-ink outline-none placeholder:text-muted/60"
         />
-        <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-[2px] border border-border-surface bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
+        <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-[8px] border border-border-surface bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
           ESC
         </kbd>
       </div>

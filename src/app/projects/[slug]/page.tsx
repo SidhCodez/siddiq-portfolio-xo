@@ -122,12 +122,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Hero Header */}
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-surface border border-border-surface text-[11px] font-inter font-bold tracking-eyebrow uppercase text-accent">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-surface border border-border-surface text-[11px] font-inter font-bold tracking-eyebrow uppercase text-accent">
             <Sparkle size={13} weight="fill" />
             <span>{project.category}</span>
           </div>
 
-          <h1 className="font-fraunces text-4xl sm:text-5xl md:text-6xl text-ink font-semibold leading-[1.08]">
+          <h1 className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
             {project.title}
           </h1>
 
@@ -162,7 +162,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
 
         {/* Specifications Meta Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-[3px] border border-border-surface bg-surface">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-[19px] border border-border-surface bg-surface">
           <div>
             <span className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
               ROLE
@@ -199,7 +199,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Narrative & Problem Space */}
         <div className="space-y-6 pt-4">
-          <h2 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
             System Overview & Mandate
           </h2>
           <p className="font-inter text-base sm:text-lg text-ink/90 leading-relaxed">
@@ -209,14 +209,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Architectural Notes */}
         <div className="space-y-6 pt-4 border-t border-border-surface">
-          <h2 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
             Engineering & Technical Architecture
           </h2>
           <div className="space-y-4">
             {project.architectureNotes.map((note, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-[2px] border border-border-surface bg-surface flex items-start gap-4"
+                className="p-5 rounded-[8px] border border-border-surface bg-surface flex items-start gap-4"
               >
                 <span className="font-mono text-xs text-accent mt-0.5 font-bold">
                   0{idx + 1}
@@ -231,14 +231,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Key Outcomes */}
         <div className="space-y-6 pt-4 border-t border-border-surface">
-          <h2 className="font-fraunces text-2xl sm:text-3xl text-ink font-semibold">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
             Impact & Measured Outcomes
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {project.keyOutcomes.map((outcome, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-[2px] border border-border-surface bg-surface space-y-2"
+                className="p-5 rounded-[8px] border border-border-surface bg-surface space-y-2"
               >
                 <CheckCircle size={18} weight="fill" className="text-accent" />
                 <p className="font-inter text-sm text-ink leading-relaxed">
@@ -258,7 +258,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 rounded-[2px] text-xs font-mono bg-surface text-ink border border-border-surface"
+                className="px-3 py-1 rounded-[8px] text-xs font-mono bg-surface text-ink border border-border-surface"
               >
                 {tag}
               </span>
@@ -270,24 +270,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="pt-12 border-t border-border-surface grid grid-cols-1 sm:grid-cols-2 gap-6">
           <Link
             href={`/projects/${prevProject.slug}`}
-            className="p-6 rounded-[2px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2"
+            className="p-6 rounded-[8px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2"
           >
             <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
               PREVIOUS CASE STUDY
             </span>
-            <h4 className="font-fraunces text-xl text-ink font-semibold group-hover:text-accent transition-colors">
+            <h4 className="font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
               {prevProject.title}
             </h4>
           </Link>
 
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="p-6 rounded-[2px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2 text-right"
+            className="p-6 rounded-[8px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2 text-right"
           >
             <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
               NEXT CASE STUDY
             </span>
-            <h4 className="font-fraunces text-xl text-ink font-semibold group-hover:text-accent transition-colors">
+            <h4 className="font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
               {nextProject.title}
             </h4>
           </Link>

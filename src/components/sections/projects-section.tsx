@@ -6,6 +6,7 @@ import { ALL_PROJECTS, FEATURED_PROJECTS } from "@/data/projects";
 import GitHubActivity from "@/components/ui/github-activity";
 import { AUTHOR, GITHUB_USERNAME } from "@/lib/site";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SectionHeading } from "@/components/section-heading";
 import {
   ArrowUpRight,
   GithubLogo,
@@ -36,21 +37,16 @@ export function ProjectsSection() {
       <div className="max-w-[1360px] mx-auto space-y-16">
         {/* Section Header with Scroll Reveal */}
         <ScrollReveal yOffset={16}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-                02 — SELECTED WORKS
-              </div>
-              <h2 className="font-fraunces text-3xl sm:text-4xl text-ink font-semibold">
-                Proven engineering.
-              </h2>
-              <p className="font-inter text-sm sm:text-base text-muted leading-relaxed">
-                Verified skill platforms, AI forensics pipelines, offline-first products, and
-                docs-as-code systems — each one documented like a case study.
-              </p>
-            </div>
+          <div className="flex flex-col items-center gap-8 text-center">
+            <SectionHeading
+              align="center"
+              eyebrow="02 — Selected works"
+              title="Proven"
+              accent="engineering."
+              description="Verified skill platforms, AI forensics pipelines, offline-first products, and docs-as-code systems — each one documented like a case study."
+            />
 
-            <Link href="/projects" className="btn-secondary self-start md:self-auto text-[11px]">
+            <Link href="/projects" className="btn-secondary text-[11px]">
               <span>VIEW ALL {ALL_PROJECTS.length} PROJECTS</span>
               <ArrowUpRight size={13} weight="bold" />
             </Link>
@@ -59,13 +55,13 @@ export function ProjectsSection() {
 
         {/* Featured Project: Wide Spotlight Bento with Scroll Reveal */}
         <ScrollReveal delay={0.1} yOffset={24} duration={0.7}>
-          <div className="rounded-[3px] border border-border-surface bg-surface overflow-hidden">
+          <div className="rounded-[19px] border border-border-surface bg-surface overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Content Column */}
               <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-8">
                 <div className="space-y-6">
                   <div className="flex items-center gap-3">
-                    <span className="p-2 rounded-[2px] bg-bg text-accent border border-border-surface">
+                    <span className="p-2 rounded-[8px] bg-bg text-accent border border-border-surface">
                       <FeaturedIcon size={18} />
                     </span>
                     <span className="font-inter text-[11px] font-bold tracking-eyebrow uppercase text-accent">
@@ -76,7 +72,7 @@ export function ProjectsSection() {
                   <div className="space-y-1">
                     <Link
                       href={`/projects/${featuredProject.slug}`}
-                      className="font-fraunces text-3xl sm:text-4xl text-ink font-semibold hover:text-accent transition-colors block"
+                      className="block font-display text-3xl font-bold tracking-[-0.03em] text-ink transition-colors hover:text-accent sm:text-4xl"
                     >
                       {featuredProject.title}
                     </Link>
@@ -94,7 +90,7 @@ export function ProjectsSection() {
                     {featuredProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-[2px] text-xs font-mono bg-bg text-ink border border-border-surface"
+                        className="px-2.5 py-1 rounded-[8px] text-xs font-mono bg-bg text-ink border border-border-surface"
                       >
                         {tag}
                       </span>
@@ -114,7 +110,7 @@ export function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${featuredProject.title} source code on GitHub`}
-                      className="p-2.5 rounded-[2px] border border-border-surface bg-bg text-ink hover:text-accent transition-colors"
+                      className="p-2.5 rounded-[8px] border border-border-surface bg-bg text-ink hover:text-accent transition-colors"
                     >
                       <GithubLogo size={18} />
                     </a>
@@ -143,7 +139,7 @@ export function ProjectsSection() {
 
               {/* Right Architectural Visual Preview */}
               <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full bg-bg border-t lg:border-t-0 lg:border-l border-border-surface flex items-center justify-center p-8">
-                <div className="w-full h-full min-h-[220px] rounded-[2px] border border-border-surface bg-surface/50 p-6 flex flex-col justify-between space-y-6">
+                <div className="w-full h-full min-h-[220px] rounded-[8px] border border-border-surface bg-surface/50 p-6 flex flex-col justify-between space-y-6">
                   <div className="flex items-center justify-between text-muted font-mono text-xs">
                     <span>SKILL_VERIFICATION_ENGINE v1.0</span>
                     <span className="text-accent font-bold">MENTOR-GATED</span>
@@ -177,10 +173,10 @@ export function ProjectsSection() {
             const Icon = PROJECT_ICONS[project.slug] || Sparkle;
             return (
               <ScrollReveal key={project.slug} delay={0.15 + idx * 0.08} yOffset={20}>
-                <div className="group h-full rounded-[3px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 flex flex-col justify-between p-6 sm:p-8 space-y-6">
+                <div className="group h-full rounded-[19px] border border-border-surface bg-surface hover:border-accent transition-all duration-300 flex flex-col justify-between p-6 sm:p-8 space-y-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="p-2 rounded-[2px] bg-bg text-accent border border-border-surface">
+                      <span className="p-2 rounded-[8px] bg-bg text-accent border border-border-surface">
                         <Icon size={18} />
                       </span>
                       <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
@@ -191,7 +187,7 @@ export function ProjectsSection() {
                     <div className="space-y-1">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="font-fraunces text-2xl text-ink font-semibold group-hover:text-accent transition-colors block"
+                        className="block font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent"
                       >
                         {project.title}
                       </Link>
@@ -211,7 +207,7 @@ export function ProjectsSection() {
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded-[2px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
+                          className="px-2 py-0.5 rounded-[8px] text-[11px] font-mono bg-bg text-muted border border-border-surface"
                         >
                           {tag}
                         </span>

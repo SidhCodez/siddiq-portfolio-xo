@@ -9,6 +9,8 @@ export interface BuildEvent {
   tags: string[];
   /** ISO calendar date, e.g. "2026-12-14". Shown on the site as DD-MM-YYYY. */
   date: string;
+  /** Canonical LinkedIn embed URL rendered inline as an iframe. */
+  embedUrl?: string;
   /** Optional http(s) URL or site path opened by the card's read-more link. */
   linkUrl?: string;
   /** Optional label for the read-more link; defaults to "Read more". */

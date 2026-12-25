@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             </span>
           </div>
 
-          <h1 className="font-fraunces text-3xl sm:text-4xl md:text-5xl text-ink font-semibold leading-[1.12]">
+          <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-ink sm:text-4xl md:text-5xl">
             {post.title}
           </h1>
 
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
         {post.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element -- CMS cover URLs are validated as http(s)
-          <img src={post.coverImage} alt={post.title} className="max-h-[480px] w-full rounded-[3px] border border-border-surface object-cover" />
+          <img src={post.coverImage} alt={post.title} className="max-h-[480px] w-full rounded-[19px] border border-border-surface object-cover" />
         ) : null}
 
         {/* Article Body */}
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-[2px] text-xs font-mono bg-surface text-ink border border-border-surface"
+              className="px-3 py-1 rounded-[8px] text-xs font-mono bg-surface text-ink border border-border-surface"
             >
               #{tag}
             </span>
@@ -173,12 +173,12 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         </div>
 
         {/* Author Monograph Card */}
-        <div className="p-7 rounded-[3px] border border-border-surface bg-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="p-7 rounded-[19px] border border-border-surface bg-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1">
             <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
               WRITTEN BY SIDDIQ
             </div>
-            <div className="font-fraunces text-xl text-ink font-semibold">
+            <div className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
               Developer & UI Architect
             </div>
             <p className="font-inter text-xs text-muted max-w-[44ch] leading-relaxed">
@@ -197,12 +197,12 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="p-6 rounded-[2px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2"
+                className="p-6 rounded-[8px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2"
               >
                 <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
                   PREVIOUS RESOURCE
                 </span>
-                <h2 className="font-fraunces text-lg text-ink font-semibold group-hover:text-accent transition-colors line-clamp-2">
+                <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent line-clamp-2">
                   {previous.title}
                 </h2>
               </Link>
@@ -213,12 +213,12 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             {next ? (
               <Link
                 href={`/blog/${next.slug}`}
-                className="p-6 rounded-[2px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2 text-right"
+                className="p-6 rounded-[8px] border border-border-surface bg-surface hover:border-accent transition-colors group space-y-2 text-right"
               >
                 <span className="font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
                   NEXT RESOURCE
                 </span>
-                <h2 className="font-fraunces text-lg text-ink font-semibold group-hover:text-accent transition-colors line-clamp-2">
+                <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent line-clamp-2">
                   {next.title}
                 </h2>
               </Link>

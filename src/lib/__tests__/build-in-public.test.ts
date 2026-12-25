@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import {
+  getLinkedInPostUrl,
+  isLinkedInEmbedUrl,
+  toLinkedInEmbedUrl,
+} from "@/lib/build-in-public";
+
+const EXAMPLE_IFRAME =
+  '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1" height="708" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>';
+const EXAMPLE_EMBED =
+  "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1";
+const EXAMPLE_POST =
+  "https://www.linkedin.com/feed/update/urn:li:ugcPost:7500228269515051009/";
+
+describe("LinkedIn build-in-public helpers", () => {
+  it("extracts a safe embed URL from a pasted LinkedIn iframe", () => {
+    expect(toLinkedInEmbedUrl(EXAMPLE_IFRAME)).toBe(EXAMPLE_EMBED);
+  });
+
+  it("normalizes LinkedIn feed and embed URLs", () => {
+    expect(toLinkedInEmbedUrl(EXAMPLE_EMBED)).toBe(EXAMPLE_EMBED);
+    expect(toLinkedInEmbedUrl(EXAMPLE_POST)).toBe(EXAMPLE_EMBED);
+    expect(
+      toLinkedInEmbedUrl(
+        "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009"
+      )
+    ).toBe(EXAMPLE_EMBED);
+  });
+
+  it("rejects iframes and URLs that are not LinkedIn embeds", () => {
+    expect(
+      toLinkedInEmbedUrl('<iframe src="https://evil.example/embed"></iframe>')
+    ).toBeNull();
+    expect(toLinkedInEmbedUrl("javascript:alert(1)")).toBeNull();
+    expect(toLinkedInEmbedUrl("")).toBeNull();
+  });
+
+  it("only treats canonical LinkedIn embed URLs as embeddable", () => {
+    expect(isLinkedInEmbedUrl(EXAMPLE_EMBED)).toBe(true);
+    expect(isLinkedInEmbedUrl(EXAMPLE_POST)).toBe(false);
+    expect(isLinkedInEmbedUrl("https://evil.example/embed")).toBe(false);
+  });
+
+  it("returns a public LinkedIn link from an embed URL", () => {
+    expect(getLinkedInPostUrl(EXAMPLE_EMBED)).toBe(EXAMPLE_POST);
+    expect(getLinkedInPostUrl("https://evil.example/embed")).toBeUndefined();
+  });
+});

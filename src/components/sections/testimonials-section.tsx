@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SectionHeading } from "@/components/section-heading";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
 
 export function TestimonialsSection() {
@@ -11,22 +12,17 @@ export function TestimonialsSection() {
     >
       <div className="max-w-[1360px] mx-auto space-y-16">
         <ScrollReveal yOffset={16}>
-          <div className="space-y-4 max-w-2xl">
-            <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-              08 — TESTIMONIALS
-            </div>
-            <h2 className="font-fraunces text-3xl sm:text-4xl text-ink font-semibold">
-              Kind words.
-            </h2>
-            <p className="font-inter text-sm sm:text-base text-muted leading-relaxed">
-              Notes from the people I have built with — founders, engineers, and
-              designers who care about the details as much as the outcome.
-            </p>
-          </div>
+          <SectionHeading
+            align="center"
+            eyebrow="08 — Testimonials"
+            title="Kind"
+            accent="words."
+            description="Notes from the people I have built with — founders, engineers, and designers who care about the details as much as the outcome."
+          />
         </ScrollReveal>
 
         <ScrollReveal delay={0.1} yOffset={24} duration={0.7}>
-          <div className="rounded-[3px] border border-border-surface bg-surface/40 overflow-hidden">
+          <div className="rounded-[19px] border border-border-surface bg-surface/40 overflow-hidden">
             <StaggerTestimonials />
           </div>
         </ScrollReveal>

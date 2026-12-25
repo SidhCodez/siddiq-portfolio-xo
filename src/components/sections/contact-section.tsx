@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
 } from "@phosphor-icons/react";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SectionHeading } from "@/components/section-heading";
 
 export function ContactSection() {
   const [formData, setFormData] = React.useState({
@@ -90,23 +91,18 @@ export function ContactSection() {
       <div className="max-w-[1360px] mx-auto space-y-16">
         {/* Section Header with Scroll Reveal */}
         <ScrollReveal yOffset={16}>
-          <div className="space-y-4 max-w-3xl">
-            <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-              09 — INITIATE CONTACT
-            </div>
-            <h2 className="font-fraunces text-3xl sm:text-4xl text-ink font-semibold">
-              Start a conversation.
-            </h2>
-            <p className="font-inter text-sm sm:text-base text-muted leading-relaxed">
-              Whether inquiring regarding full-time engineering opportunities, design systems
-              architecture, or contract product execution, drop a note below.
-            </p>
-          </div>
+          <SectionHeading
+            align="center"
+            eyebrow="09 — Initiate contact"
+            title="Start a"
+            accent="conversation."
+            description="Whether inquiring regarding full-time engineering opportunities, design systems architecture, or contract product execution, drop a note below."
+          />
         </ScrollReveal>
 
         {/* Contact Enclosure with Scroll Reveal */}
         <ScrollReveal delay={0.1} yOffset={22}>
-          <div className="rounded-[3px] border border-border-surface bg-surface overflow-hidden">
+          <div className="rounded-[19px] border border-border-surface bg-surface overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column: Direct Inquiries Context */}
               <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-border-surface">
@@ -116,7 +112,7 @@ export function ContactSection() {
                   </span>
 
                   <div className="space-y-2">
-                    <h3 className="font-fraunces text-2xl text-ink font-semibold">
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
                       Calm & deliberate.
                     </h3>
                     <p className="font-inter text-sm text-muted leading-relaxed">
@@ -125,7 +121,7 @@ export function ContactSection() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[2px] border border-border-surface bg-bg space-y-2">
+                  <div className="p-4 rounded-[8px] border border-border-surface bg-bg space-y-2">
                     <span className="font-inter text-xs text-muted block">DIRECT EMAIL:</span>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-sm text-ink select-all">
@@ -135,7 +131,7 @@ export function ContactSection() {
                         type="button"
                         onClick={handleCopy}
                         aria-label="Copy direct email address"
-                        className="p-1.5 rounded-[2px] border border-border-surface bg-surface text-ink hover:text-accent transition-colors"
+                        className="p-1.5 rounded-[8px] border border-border-surface bg-surface text-ink hover:text-accent transition-colors"
                       >
                         {copied ? (
                           <Check size={14} className="text-accent" />
@@ -148,7 +144,7 @@ export function ContactSection() {
                 </div>
 
                 {/* Availability Notice */}
-                <div className="p-4 rounded-[2px] bg-bg border border-border-surface flex items-center gap-3">
+                <div className="p-4 rounded-[8px] bg-bg border border-border-surface flex items-center gap-3">
                   <span className="w-2 h-2 rounded-[1px] bg-accent" />
                   <span className="font-inter text-xs text-ink font-medium">
                     CURRENT CAPACITY: OPEN FOR FULL-TIME APPOINTMENTS
@@ -193,7 +189,7 @@ export function ContactSection() {
                       value={formData.name}
                       onChange={(e) => updateField("name", e.target.value)}
                       placeholder="e.g. Eleanor Vance"
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[2px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[8px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent"
                     />
                   </div>
 
@@ -212,7 +208,7 @@ export function ContactSection() {
                       value={formData.email}
                       onChange={(e) => updateField("email", e.target.value)}
                       placeholder="e.g. eleanor@vance-holdings.com"
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[2px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[8px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent"
                     />
                   </div>
 
@@ -231,20 +227,20 @@ export function ContactSection() {
                       value={formData.message}
                       onChange={(e) => updateField("message", e.target.value)}
                       placeholder="Describe your timeline, scope, or position specifications..."
-                      className="w-full px-4 py-3 rounded-[2px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent resize-none"
+                      className="w-full px-4 py-3 rounded-[8px] border border-border-surface bg-bg text-ink placeholder:text-muted/60 font-inter text-sm transition-all focus:outline-none focus:border-accent resize-none"
                     />
                   </div>
 
                   {/* Status Alerts */}
                   {status === "success" && (
-                    <div className="p-4 rounded-[2px] bg-surface border border-accent text-accent flex items-center gap-3 font-inter text-xs">
+                    <div className="p-4 rounded-[8px] bg-surface border border-accent text-accent flex items-center gap-3 font-inter text-xs">
                       <CheckCircle size={18} weight="fill" />
                       <span>Inquiry transmitted successfully. Siddiq will be in touch shortly.</span>
                     </div>
                   )}
 
                   {status === "error" && (
-                    <div className="p-4 rounded-[2px] bg-surface border border-red-500/40 text-red-400 flex items-center gap-3 font-inter text-xs">
+                    <div className="p-4 rounded-[8px] bg-surface border border-red-500/40 text-red-400 flex items-center gap-3 font-inter text-xs">
                       <WarningCircle size={18} weight="fill" />
                       <span>
                         {errorMessage ||

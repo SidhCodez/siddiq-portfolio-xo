@@ -81,7 +81,7 @@ function TestimonialCard({
         "absolute left-1/2 top-1/2 select-none border-2 p-6 sm:p-8 motion-reduce:transition-none",
         "cursor-pointer transition-all duration-500 ease-out",
         isCenter
-          ? "z-10 border-accent bg-accent text-bg"
+          ? "z-10 border-accent bg-accent text-accent-ink"
           : "z-0 border-border-surface bg-surface text-ink hover:border-accent/50"
       )}
       style={{
@@ -124,7 +124,7 @@ function TestimonialCard({
       <blockquote
         className={cn(
           "font-inter text-sm font-medium leading-snug sm:text-xl",
-          isCenter ? "text-bg" : "text-ink"
+          isCenter ? "text-accent-ink" : "text-ink"
         )}
       >
         &ldquo;{testimonial.quote}&rdquo;
@@ -133,7 +133,7 @@ function TestimonialCard({
       <p
         className={cn(
           "absolute bottom-6 left-6 right-6 font-inter text-xs italic sm:bottom-8 sm:left-8 sm:right-8 sm:text-sm",
-          isCenter ? "text-bg/80" : "text-muted"
+          isCenter ? "text-accent-ink/80" : "text-muted"
         )}
       >
         — {testimonial.author}, {testimonial.role}
@@ -202,7 +202,7 @@ export function StaggerTestimonials() {
           type="button"
           onClick={() => handleMove(-1)}
           aria-label="Previous testimonial"
-          className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-surface bg-bg text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-border-surface bg-bg text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <CaretLeft size={18} weight="bold" />
         </button>
@@ -210,7 +210,7 @@ export function StaggerTestimonials() {
           type="button"
           onClick={() => handleMove(1)}
           aria-label="Next testimonial"
-          className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-surface bg-bg text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-border-surface bg-bg text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <CaretRight size={18} weight="bold" />
         </button>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, LinkSimple } from "@phosphor-icons/react/dist/ssr";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SectionHeading } from "@/components/section-heading";
 import { getLinkCount, getSortedCollections } from "@/data/links";
 
 const VISIBLE_COLLECTIONS = 5;
@@ -21,24 +22,16 @@ export function LinksSection() {
     >
       <div className="mx-auto max-w-[1360px] space-y-12">
         <ScrollReveal yOffset={16}>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-4">
-              <div className="font-inter text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-                07 — LINK CATALOGUE
-              </div>
-              <h2 className="font-fraunces text-3xl font-semibold text-ink sm:text-4xl">
-                A catalogue, not a feed.
-              </h2>
-              <p className="font-inter text-sm leading-relaxed text-muted sm:text-base">
-                Talks, tools and references worth keeping — filed by collection,
-                searchable by keyword, and cleared of SEO filler.
-              </p>
-            </div>
+          <div className="flex flex-col items-center gap-8 text-center">
+            <SectionHeading
+              align="center"
+              eyebrow="07 — Link catalogue"
+              title="A catalogue,"
+              accent="not a feed."
+              description="Talks, tools and references worth keeping — filed by collection, searchable by keyword, and cleared of SEO filler."
+            />
 
-            <Link
-              href="/links"
-              className="btn-secondary self-start text-[11px] md:self-auto"
-            >
+            <Link href="/links" className="btn-secondary text-[11px]">
               <span>BROWSE ALL {totalLinks} LINKS</span>
               <ArrowUpRight size={13} weight="bold" />
             </Link>
@@ -48,9 +41,9 @@ export function LinksSection() {
         <ScrollReveal delay={0.1} yOffset={24}>
           <div className="grid gap-6 lg:grid-cols-12">
             {/* The count, treated as the section's anchor object */}
-            <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[3px] border border-border-surface bg-surface p-8 sm:p-10 lg:col-span-5">
+            <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[19px] border border-border-surface bg-surface p-8 sm:p-10 lg:col-span-5">
               <div className="relative flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-border-surface bg-bg text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-border-surface bg-bg text-accent">
                   <LinkSimple size={17} weight="fill" aria-hidden="true" />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
@@ -59,7 +52,7 @@ export function LinksSection() {
               </div>
 
               <div className="relative mt-10 space-y-2">
-                <div className="font-fraunces text-7xl font-semibold leading-none tabular-nums text-ink sm:text-[88px]">
+                <div className="font-fraunces text-7xl font-light leading-none tabular-nums text-accent sm:text-[88px]">
                   {totalLinks}
                 </div>
                 <p className="max-w-[24ch] font-inter text-sm leading-relaxed text-muted">
@@ -74,7 +67,7 @@ export function LinksSection() {
             </div>
 
             {/* Collection index */}
-            <div className="overflow-hidden rounded-[3px] border border-border-surface bg-surface lg:col-span-7">
+            <div className="overflow-hidden rounded-[19px] border border-border-surface bg-surface lg:col-span-7">
               <div className="flex items-center justify-between border-b border-border-surface px-6 py-4 font-mono text-[10px] uppercase tracking-wider text-muted">
                 <span>Collections</span>
                 <span>{String(collections.length).padStart(2, "0")}</span>
