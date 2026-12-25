@@ -41,6 +41,19 @@ describe("LinkedIn build-in-public helpers", () => {
     expect(isLinkedInEmbedUrl("https://evil.example/embed")).toBe(false);
   });
 
+  it("normalizes LinkedIn posts activity URLs", () => {
+    const embed =
+      "https://www.linkedin.com/embed/feed/update/urn:li:activity:7500228269515051009?collapsed=1";
+    expect(
+      toLinkedInEmbedUrl(
+        "https://www.linkedin.com/posts/siddiq_build-log-activity-7500228269515051009-abc/?utm_source=share"
+      )
+    ).toBe(embed);
+    expect(getLinkedInPostUrl(embed)).toBe(
+      "https://www.linkedin.com/feed/update/urn:li:activity:7500228269515051009/"
+    );
+  });
+
   it("returns a public LinkedIn link from an embed URL", () => {
     expect(getLinkedInPostUrl(EXAMPLE_EMBED)).toBe(EXAMPLE_POST);
     expect(getLinkedInPostUrl("https://evil.example/embed")).toBeUndefined();

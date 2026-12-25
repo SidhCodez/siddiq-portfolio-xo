@@ -1,5 +1,15 @@
-const LINKEDIN_EMBED_PATH = /^\/embed\/feed\/update\/urn:li:(ugcPost|activity):(\d+)\/?$/;
-const LINKEDIN_POST_PATH = /^\/feed\/update\/urn:li:(ugcPost|activity):(\d+)\/?$/;
+const LINKEDIN_URN_TYPE = "(ugcPost|activity|share)";
+const LINKEDIN_EMBED_PATH = new RegExp(
+  `^/embed/feed/update/urn:li:${LINKEDIN_URN_TYPE}:(\\d+)/?$`
+);
+const LINKEDIN_POST_PATH = new RegExp(
+  `^/feed/update/urn:li:${LINKEDIN_URN_TYPE}:(\\d+)/?$`
+);
+const LINKEDIN_ACTIVITY_POST_PATH = /-activity-(\d+)(?:-|$)/;
+
+function embedUrlFor(urnType: string, id: string): string {
+  return `https://www.linkedin.com/embed/feed/update/urn:li:${urnType}:${id}?collapsed=1`;
+}
 
 function parseLinkedInUrl(raw: string): URL | null {
   try {
@@ -32,12 +42,19 @@ export function toLinkedInEmbedUrl(input: string): string | null {
 
   const embed = LINKEDIN_EMBED_PATH.exec(url.pathname);
   if (embed) {
-    return `https://www.linkedin.com/embed/feed/update/urn:li:${embed[1]}:${embed[2]}?collapsed=1`;
+    return embedUrlFor(embed[1], embed[2]);
   }
 
   const post = LINKEDIN_POST_PATH.exec(url.pathname);
   if (post) {
-    return `https://www.linkedin.com/embed/feed/update/urn:li:${post[1]}:${post[2]}?collapsed=1`;
+    return embedUrlFor(post[1], post[2]);
+  }
+
+  const activityPost = url.pathname.startsWith("/posts/")
+    ? LINKEDIN_ACTIVITY_POST_PATH.exec(url.pathname)
+    : null;
+  if (activityPost) {
+    return embedUrlFor("activity", activityPost[1]);
   }
 
   return null;
