@@ -97,7 +97,7 @@ describe("AdminPanel build-in-public ordering", () => {
     ]);
   });
 
-  it("extracts the LinkedIn embed URL from pasted iframe code and saves it", async () => {
+  it("turns a pasted LinkedIn embed iframe into an embed-only entry and saves it", async () => {
     const fetchMock = vi.fn(async () => ({
       ok: true,
       json: async () => ({ ok: true }),
@@ -107,16 +107,17 @@ describe("AdminPanel build-in-public ordering", () => {
     renderPanel();
 
     await user.click(screen.getByRole("button", { name: /build in public/i }));
-    const embedInput = screen.getByLabelText(/linkedin embed/i);
+    const embedInput = screen.getByLabelText(/paste linkedin post link/i);
     await user.click(embedInput);
     await user.paste(
       '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1" height="708" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>'
     );
 
-    expect(embedInput).toHaveValue(
+    expect(embedInput).toHaveValue("");
+    expect(screen.getByTitle("LinkedIn embed preview")).toHaveAttribute(
+      "src",
       "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1"
     );
-    expect(screen.getByTitle("LinkedIn embed preview")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /save all changes/i }));
 
@@ -131,8 +132,66 @@ describe("AdminPanel build-in-public ordering", () => {
     };
 
     expect(body.section).toBe("buildInPublic");
-    expect(body.data[0].embedUrl).toBe(
-      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1"
+    expect(body.data).toHaveLength(3);
+    expect(body.data[2]).toMatchObject({
+      title: "",
+      description: "",
+      category: "",
+      embedUrl:
+        "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1",
+      order: 3,
+    });
+  });
+
+  it("resolves pasted lnkd.in short links into embed entries", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === "/api/admin/linkedin") {
+        return {
+          ok: true,
+          json: async () => ({
+            ok: true,
+            embedUrl:
+              "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1",
+          }),
+        };
+      }
+      return { ok: true, json: async () => ({ ok: true }) };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderPanel();
+
+    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    const embedInput = screen.getByLabelText(/paste linkedin post link/i);
+    await user.click(embedInput);
+    await user.paste("https://lnkd.in/p/gKtWAXfU");
+
+    await waitFor(() =>
+      expect(screen.getByTitle("LinkedIn embed preview")).toHaveAttribute(
+        "src",
+        "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1"
+      )
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/admin/linkedin",
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("turns a pasted LinkedIn post URL into an embed entry", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+
+    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    const embedInput = screen.getByLabelText(/paste linkedin post link/i);
+    await user.click(embedInput);
+    await user.paste(
+      "https://www.linkedin.com/posts/siddiq-dev_friendsofscreatelabs-momswatching-buildinpublic-share-7539975899526656000-S_jH/?utm_source=share"
+    );
+
+    expect(screen.getByTitle("LinkedIn embed preview")).toHaveAttribute(
+      "src",
+      "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1"
     );
   });
 });

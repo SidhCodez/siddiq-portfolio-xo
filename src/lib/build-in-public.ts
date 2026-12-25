@@ -5,7 +5,7 @@ const LINKEDIN_EMBED_PATH = new RegExp(
 const LINKEDIN_POST_PATH = new RegExp(
   `^/feed/update/urn:li:${LINKEDIN_URN_TYPE}:(\\d+)/?$`
 );
-const LINKEDIN_ACTIVITY_POST_PATH = /-activity-(\d+)(?:-|$)/;
+const LINKEDIN_POST_ID_PATH = /-(activity|share|ugcPost)-(\d+)(?:-|$)/;
 
 function embedUrlFor(urnType: string, id: string): string {
   return `https://www.linkedin.com/embed/feed/update/urn:li:${urnType}:${id}?collapsed=1`;
@@ -50,11 +50,11 @@ export function toLinkedInEmbedUrl(input: string): string | null {
     return embedUrlFor(post[1], post[2]);
   }
 
-  const activityPost = url.pathname.startsWith("/posts/")
-    ? LINKEDIN_ACTIVITY_POST_PATH.exec(url.pathname)
+  const postMatch = url.pathname.startsWith("/posts/")
+    ? LINKEDIN_POST_ID_PATH.exec(url.pathname)
     : null;
-  if (activityPost) {
-    return embedUrlFor("activity", activityPost[1]);
+  if (postMatch) {
+    return embedUrlFor(postMatch[1], postMatch[2]);
   }
 
   return null;
@@ -66,6 +66,22 @@ export function isLinkedInEmbedUrl(value: string): boolean {
   if (!url) return false;
   if (!LINKEDIN_EMBED_PATH.test(url.pathname)) return false;
   return url.search === "" || url.search === "?collapsed=1";
+}
+
+/** True for LinkedIn's lnkd.in short links, which resolve to a post URL. */
+export function isLinkedInShortUrl(value: string): boolean {
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password || url.port) {
+      return false;
+    }
+    return (
+      (url.hostname === "lnkd.in" || url.hostname === "www.lnkd.in") &&
+      url.pathname.length > 1
+    );
+  } catch {
+    return false;
+  }
 }
 
 /** Public LinkedIn post URL for an embed URL, if it is a LinkedIn embed. */

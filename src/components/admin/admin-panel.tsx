@@ -35,7 +35,10 @@ import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
 import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
 import type { BlogPost } from "@/lib/blog";
-import { isLinkedInEmbedUrl, toLinkedInEmbedUrl } from "@/lib/build-in-public";
+import {
+  isLinkedInShortUrl,
+  toLinkedInEmbedUrl,
+} from "@/lib/build-in-public";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
 type AdminPost = BlogPost & { isNew?: boolean };
@@ -149,29 +152,6 @@ const CERTIFICATION_FIELDS: FieldDef[] = [
   { key: "verifyUrl", label: "Verify URL (optional)", full: true },
   { key: "program", label: "Program / course", type: "textarea", full: true },
   { key: "description", label: "Description", type: "textarea", full: true },
-];
-
-const BUILD_EVENT_FIELDS: FieldDef[] = [
-  { key: "title", label: "Event title" },
-  { key: "id", label: "ID (lowercase, hyphens)" },
-  { key: "category", label: "Category" },
-  { key: "date", label: "Date (shown as DD-MM-YYYY)", type: "date" },
-  { key: "order", label: "Order", type: "number" },
-  {
-    key: "tags",
-    label: "Tags (one per line)",
-    type: "list",
-    full: true,
-  },
-  {
-    key: "embedUrl",
-    label: "LinkedIn embed (iframe or post URL)",
-    type: "textarea",
-    rows: 3,
-    full: true,
-    normalize: (value) => toLinkedInEmbedUrl(value) ?? value,
-  },
-  { key: "description", label: "Short caption", type: "textarea", full: true },
 ];
 
 const BLOG_FIELDS: FieldDef[] = [
@@ -1278,15 +1258,26 @@ function LinksTab({
   );
 }
 
-function newBuildEvent(order: number): BuildEvent {
+function newEmbedEvent(embedUrl: string, items: BuildEvent[]): BuildEvent {
+  const match = /urn:li:[a-zA-Z]+:(\d+)/.exec(embedUrl);
+  const base = `linkedin-${match?.[1] ?? Date.now().toString(36)}`.toLowerCase();
+  const taken = new Set(items.map((item) => item.id));
+  let id = base;
+  let suffix = 2;
+  while (taken.has(id)) {
+    id = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  const order =
+    items.reduce((highest, item) => Math.max(highest, item.order), 0) + 1;
   return {
-    id: `event-${Date.now()}`,
+    id: id.slice(0, 100),
     title: "",
     description: "",
     category: "",
     tags: [],
     date: today(),
-    embedUrl: "",
+    embedUrl,
     order,
   };
 }
@@ -1294,14 +1285,67 @@ function newBuildEvent(order: number): BuildEvent {
 function BuildInPublicTab({
   items,
   setItems,
+  csrf,
 }: {
   items: BuildEvent[];
   setItems: React.Dispatch<React.SetStateAction<BuildEvent[]>>;
+  csrf: string;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const add = () => {
+  const [embedInput, setEmbedInput] = React.useState("");
+  const [embedError, setEmbedError] = React.useState("");
+  const [resolving, setResolving] = React.useState(false);
+  const pasteRef = React.useRef<HTMLTextAreaElement>(null);
+
+  const addEmbed = (raw: string) => {
+    const embedUrl = toLinkedInEmbedUrl(raw);
+    if (!embedUrl) {
+      setEmbedError("Paste a LinkedIn post link or embed iframe.");
+      return;
+    }
+    setItems([...items, newEmbedEvent(embedUrl, items)]);
     setSelectedIndex(items.length);
-    setItems([...items, newBuildEvent(items.length + 1)]);
+    setEmbedInput("");
+    setEmbedError("");
+  };
+
+  const resolveShortLink = async (url: string) => {
+    setResolving(true);
+    setEmbedError("");
+    try {
+      const response = await fetch("/api/admin/linkedin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-csrf": csrf,
+        },
+        body: JSON.stringify({ url }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        embedUrl?: string;
+        error?: string;
+      } | null;
+      if (!response.ok || !data?.embedUrl) {
+        setEmbedError(data?.error ?? "Could not resolve that LinkedIn link.");
+        return;
+      }
+      addEmbed(data.embedUrl);
+    } catch {
+      setEmbedError("Could not resolve that LinkedIn link.");
+    } finally {
+      setResolving(false);
+    }
+  };
+
+  const handleEmbedInput = (value: string) => {
+    setEmbedInput(value);
+    if (toLinkedInEmbedUrl(value)) {
+      addEmbed(value);
+    } else if (isLinkedInShortUrl(value)) {
+      void resolveShortLink(value);
+    } else {
+      setEmbedError("");
+    }
   };
 
   const remove = (index: number) => {
@@ -1328,58 +1372,109 @@ function BuildInPublicTab({
   return (
     <EntryWorkspace
       title="Build in Public"
-      description="Events and hackathons shown on /build-in-public, in this order."
+      description="LinkedIn embed posts shown on /build-in-public, in this order."
       entries={items.map((item) => ({
-        title: item.title || "Untitled event",
-        meta: `${formatBuildEventDate(item.date)} · ${item.category || "Uncategorized"}`,
+        title: item.title || "LinkedIn post",
+        meta: `${formatBuildEventDate(item.date)}${
+          item.category ? ` · ${item.category}` : ""
+        }`,
       }))}
       selectedIndex={selectedIndex}
       onSelect={setSelectedIndex}
-      onAdd={add}
+      onAdd={() => pasteRef.current?.focus()}
       onReorder={reorder}
-      addLabel="ADD EVENT"
+      addLabel="PASTE LINK"
     >
-      {selectedItem ? (
-        <EntryCard
-          title={selectedItem.title || "Untitled event"}
-          meta={`${formatBuildEventDate(selectedItem.date)} · ${selectedItem.category || "Uncategorized"}`}
-          onDelete={() => remove(selectedIndex)}
-        >
-          <FieldGrid
-            value={selectedItem}
-            fields={BUILD_EVENT_FIELDS}
-            onChange={(patch) => setItems(updateAt(items, selectedIndex, patch))}
+      <div className="space-y-4">
+        <div className="rounded-md border border-border-surface bg-bg/30 p-3 sm:p-4">
+          <label
+            htmlFor="build-embed-input"
+            className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
+          >
+            Paste LinkedIn post link or embed iframe
+          </label>
+          <textarea
+            id="build-embed-input"
+            ref={pasteRef}
+            value={embedInput}
+            rows={2}
+            disabled={resolving}
+            onChange={(event) => handleEmbedInput(event.target.value)}
+            placeholder='https://www.linkedin.com/posts/... or <iframe src="https://www.linkedin.com/embed/..."></iframe>'
+            className={`${INPUT_CLASS} mt-1.5 font-mono text-xs`}
           />
-
-          {selectedItem.embedUrl && isLinkedInEmbedUrl(selectedItem.embedUrl) ? (
-            <iframe
-              title="LinkedIn embed preview"
-              src={selectedItem.embedUrl}
-              width="504"
-              height="400"
-              loading="lazy"
-              className="max-w-full rounded-md border border-border-surface bg-bg"
-            />
-          ) : null}
-
-          <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
-            Paste the LinkedIn embed iframe or post URL — it is saved as a safe
-            embed URL. The short caption is shown beside the embedded post on{" "}
-            <code>/build-in-public</code>. Drag entries in the list (or use the
-            arrows) to set the order; press SAVE ALL CHANGES to publish.
-          </p>
-        </EntryCard>
-      ) : (
-        <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center">
-          <p className="font-inter text-sm text-muted">
-            No build-in-public entries yet.
-          </p>
-          <button type="button" onClick={add} className="btn-secondary text-[10px]">
-            <Plus size={12} weight="bold" />
-            ADD EVENT
-          </button>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <p
+              role={embedError ? "alert" : undefined}
+              className={`font-inter text-[10px] leading-4 ${
+                embedError ? "text-accent" : "text-muted"
+              }`}
+            >
+              {embedError ||
+                "Paste a link or iframe — the embed post is added to your draft automatically. Press SAVE ALL CHANGES to publish."}
+            </p>
+            {embedInput.trim() ? (
+              <button
+                type="button"
+                onClick={() => addEmbed(embedInput)}
+                disabled={resolving}
+                className="btn-secondary shrink-0 text-[10px] disabled:opacity-50"
+              >
+                {resolving ? "RESOLVING…" : "ADD EMBED"}
+              </button>
+            ) : null}
+          </div>
         </div>
-      )}
+
+        {selectedItem ? (
+          <EntryCard
+            title={selectedItem.title || "LinkedIn post"}
+            meta={`${formatBuildEventDate(selectedItem.date)}${
+              selectedItem.category ? ` · ${selectedItem.category}` : ""
+            }`}
+            onDelete={() => remove(selectedIndex)}
+          >
+            {selectedItem.embedUrl && toLinkedInEmbedUrl(selectedItem.embedUrl) ? (
+              <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
+                <iframe
+                  title="LinkedIn embed preview"
+                  src={toLinkedInEmbedUrl(selectedItem.embedUrl) ?? undefined}
+                  width="504"
+                  height="540"
+                  frameBorder={0}
+                  allowFullScreen
+                  loading="lazy"
+                  className="block h-[540px] w-full"
+                />
+              </div>
+            ) : (
+              <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-xs text-muted">
+                This entry has no LinkedIn embed yet. Paste its link or iframe
+                above to create an embed post.
+              </p>
+            )}
+
+            <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
+              Drag entries in the list (or use the arrows) to set the order.
+              Edits stay in your draft until you press SAVE ALL CHANGES.
+            </p>
+          </EntryCard>
+        ) : (
+          <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center">
+            <p className="font-inter text-sm text-muted">
+              No build-in-public entries yet.
+            </p>
+            <button
+              type="button"
+              onClick={() => pasteRef.current?.focus()}
+              className="btn-secondary text-[10px]"
+            >
+              <Plus size={12} weight="bold" />
+              PASTE LINK
+            </button>
+          </div>
+        )}
+      </div>
     </EntryWorkspace>
   );
 }
@@ -1757,7 +1852,11 @@ export function AdminPanel({
             <ProjectsTab items={projects} setItems={setProjects} />
           )}
           {tab === "buildInPublic" && (
-            <BuildInPublicTab items={buildInPublic} setItems={setBuildInPublic} />
+            <BuildInPublicTab
+              items={buildInPublic}
+              setItems={setBuildInPublic}
+              csrf={csrf}
+            />
           )}
           {tab === "links" && (
             <LinksTab

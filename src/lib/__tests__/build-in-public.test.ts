@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getLinkedInPostUrl,
   isLinkedInEmbedUrl,
+  isLinkedInShortUrl,
   toLinkedInEmbedUrl,
 } from "@/lib/build-in-public";
 
@@ -41,7 +42,7 @@ describe("LinkedIn build-in-public helpers", () => {
     expect(isLinkedInEmbedUrl("https://evil.example/embed")).toBe(false);
   });
 
-  it("normalizes LinkedIn posts activity URLs", () => {
+  it("normalizes LinkedIn posts activity, share and ugcPost URLs", () => {
     const embed =
       "https://www.linkedin.com/embed/feed/update/urn:li:activity:7500228269515051009?collapsed=1";
     expect(
@@ -51,6 +52,22 @@ describe("LinkedIn build-in-public helpers", () => {
     ).toBe(embed);
     expect(getLinkedInPostUrl(embed)).toBe(
       "https://www.linkedin.com/feed/update/urn:li:activity:7500228269515051009/"
+    );
+
+    expect(
+      toLinkedInEmbedUrl(
+        "https://www.linkedin.com/posts/siddiq-dev_friendsofscreatelabs-momswatching-buildinpublic-share-7539975899526656000-S_jH/?utm_source=share&utm_medium=member_desktop"
+      )
+    ).toBe(
+      "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1"
+    );
+
+    expect(
+      toLinkedInEmbedUrl(
+        "https://www.linkedin.com/posts/siddiq_build-ugcPost-7500228269515051009-xyz"
+      )
+    ).toBe(
+      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1"
     );
   });
 
@@ -65,6 +82,13 @@ describe("LinkedIn build-in-public helpers", () => {
     expect(getLinkedInPostUrl(shareEmbed)).toBe(
       "https://www.linkedin.com/feed/update/urn:li:share:7539975899526656000/"
     );
+  });
+
+  it("identifies lnkd.in short links without accepting other hosts", () => {
+    expect(isLinkedInShortUrl("https://lnkd.in/p/gKtWAXfU")).toBe(true);
+    expect(isLinkedInShortUrl("https://www.lnkd.in/p/gKtWAXfU")).toBe(true);
+    expect(isLinkedInShortUrl("https://evil.example/p/gKtWAXfU")).toBe(false);
+    expect(isLinkedInShortUrl("http://lnkd.in/p/gKtWAXfU")).toBe(false);
   });
 
   it("returns a public LinkedIn link from an embed URL", () => {

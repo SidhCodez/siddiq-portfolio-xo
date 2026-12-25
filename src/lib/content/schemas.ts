@@ -172,9 +172,10 @@ const calendarDate = z
 
 export const buildEventSchema = z.object({
   id: idSchema,
-  title: safeText(200),
-  description: safeText(2000),
-  category: safeText(100),
+  // Paste-only entries start without text; the embedded post carries the content.
+  title: z.string().trim().max(200),
+  description: z.string().trim().max(2000),
+  category: z.string().trim().max(100),
   tags: stringList,
   date: calendarDate,
   embedUrl: z.preprocess(

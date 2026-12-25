@@ -38,12 +38,34 @@ describe("BuildInPublicTimeline", () => {
 
     const iframe = screen.getByTitle("LinkedIn post: Alpha");
     expect(iframe).toHaveAttribute("src", EMBED_URL);
-    expect(iframe).toHaveAttribute("height", "708");
+    expect(iframe).toHaveAttribute("height", "540");
     expect(
       screen.getByRole("link", { name: /open on linkedin/i })
     ).toHaveAttribute("href", POST_URL);
 
     expect(screen.getByText("A short caption for the first entry.")).toBeInTheDocument();
+  });
+
+  it("normalizes a raw iframe from content at render time", () => {
+    render(
+      <BuildInPublicTimeline
+        events={[
+          {
+            ...events[0],
+            id: "raw",
+            title: "",
+            description: "",
+            embedUrl:
+              '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1" height="540" width="504"></iframe>',
+          },
+        ]}
+      />
+    );
+
+    expect(screen.getByTitle("LinkedIn post: Entry 1")).toHaveAttribute(
+      "src",
+      "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1"
+    );
   });
 
   it("keeps entries without an embed readable as fallback cards", () => {

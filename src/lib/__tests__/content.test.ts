@@ -46,6 +46,25 @@ describe("published content files", () => {
     }
   });
 
+  it("accepts paste-only entries with an embed and no text fields", () => {
+    const parsed = CONTENT_SCHEMAS.buildInPublic.safeParse([
+      {
+        id: "linkedin-7539975899526656000",
+        title: "",
+        description: "",
+        category: "",
+        tags: [],
+        date: "2026-12-25",
+        embedUrl:
+          "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1",
+        order: 1,
+      },
+    ]);
+
+    expect(parsed.error?.issues ?? []).toEqual([]);
+    expect(parsed.success).toBe(true);
+  });
+
   it("uses unique project slugs and collection ids", () => {
     const projects = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), FILES.projects), "utf8")

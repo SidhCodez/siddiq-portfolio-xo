@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,6 +20,7 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 import { POST as publishContent } from "@/app/api/admin/content/route";
 import { POST as publishBlog } from "@/app/api/admin/blog/route";
+import { POST as resolveLinkedIn } from "@/app/api/admin/linkedin/route";
 
 function request(url: string, body: unknown) {
   return new NextRequest(url, {
@@ -30,6 +31,10 @@ function request(url: string, body: unknown) {
 }
 
 describe("admin publish routes", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     authMocks.getRequestSession.mockResolvedValue({
@@ -91,6 +96,35 @@ describe("admin publish routes", () => {
     const published = JSON.parse(storeMocks.writeContentFile.mock.calls[0][1]);
     expect(published.map((item: { id: string }) => item.id)).toEqual(
       reordered.map((item) => item.id)
+    );
+  });
+
+  it("resolves lnkd.in short links to canonical LinkedIn embeds", async () => {
+    const fetchMock = vi.fn(async () => ({
+      headers: new Map([
+        [
+          "location",
+          "https://www.linkedin.com/posts/siddiq-dev_friendsofscreatelabs-momswatching-buildinpublic-share-7539975899526656000-S_jH/?utm_source=share",
+        ],
+      ]),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await resolveLinkedIn(
+      request("http://localhost/api/admin/linkedin", {
+        url: "https://lnkd.in/p/gKtWAXfU",
+      })
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      ok: true,
+      embedUrl:
+        "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1",
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://lnkd.in/p/gKtWAXfU",
+      expect.objectContaining({ method: "HEAD", redirect: "manual" })
     );
   });
 
