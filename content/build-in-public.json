@@ -78,5 +78,21 @@
     "linkUrl": "https://lnkd.in/p/g29A24s8",
     "linkLabel": "Read more",
     "order": 5
+  },
+  {
+    "id": "college-hackathon",
+    "title": "Phonix-hackathon",
+    "description": "We secured 1st place at Phoenix 2026, a hackathon organized by the Department of MCA at St. Claret College, Autonomous Bengaluru - my own college! 🏆\nOur team Debojit Guchhait & Chandan K, Team 404 Not Found, worked on the Co-Lab problem statement,",
+    "category": "Hackathon",
+    "tags": [
+      "builds",
+      "skill",
+      "empower",
+      "victory"
+    ],
+    "date": "2026-08-27",
+    "linkUrl": "https://lnkd.in/p/gs6TJMZM",
+    "linkLabel": "Read more",
+    "order": 6
   }
 ]
