@@ -210,9 +210,5 @@ export const CONTENT_SCHEMAS = {
 } as const;
 
 export type ContentSection = keyof typeof CONTENT_SCHEMAS;
-export type TrajectoryItemInput = z.infer<typeof trajectoryItemSchema>;
-export type ProjectInput = z.infer<typeof projectSchema>;
 export type LinkCollectionInput = z.infer<typeof linkCollectionSchema>;
-export type CertificationInput = z.infer<typeof certificationSchema>;
-export type BuildEventInput = z.infer<typeof buildEventSchema>;
 export type BlogPostInput = z.infer<typeof blogPostInputSchema>;

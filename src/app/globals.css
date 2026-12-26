@@ -97,44 +97,6 @@ body {
                     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
 }
 
-/* Kinetic hero canvas — fades the grid into the page edges */
-.kinetic-grid-canvas {
-  -webkit-mask-image: radial-gradient(125% 105% at 50% 38%, #000 42%, transparent 100%);
-  mask-image: radial-gradient(125% 105% at 50% 38%, #000 42%, transparent 100%);
-}
-
-/* Hero entrance — CSS-driven, so the copy is readable even if the JS never
-   hydrates (the server renders the resting state, not a hidden one). */
-@keyframes hero-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(var(--hero-enter-x, 0px), var(--hero-enter-y, 16px), 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.hero-enter {
-  animation: hero-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-enter--up {
-  --hero-enter-y: -8px;
-}
-
-.hero-enter--right {
-  --hero-enter-x: 18px;
-  --hero-enter-y: 0px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-enter {
-    animation: none;
-  }
-}
-
 /* First-load brand intro */
 .site-intro {
   opacity: 1;
@@ -359,24 +321,6 @@ body {
 
 .cmdk-item[data-disabled="true"] {
   opacity: 0.5;
-}
-
-/* Talk/Resources topic marquee */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 32s linear infinite;
-}
-
-.marquee-viewport:hover .marquee-track {
-  animation-play-state: paused;
 }
 
 /* Fan Deck (src/components/ui/fan-deck-card.tsx) */
