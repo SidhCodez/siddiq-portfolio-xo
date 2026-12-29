@@ -129,18 +129,18 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
   return (
     <section
       aria-labelledby="build-log-heading"
-      className="relative min-h-screen px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative min-h-screen px-4 py-8 sm:px-6 md:py-10 lg:px-8"
     >
       <div
         aria-hidden="true"
         className="editorial-grid-lines pointer-events-none absolute inset-0 opacity-30"
       />
 
-      <div className="relative mx-auto max-w-[1360px] space-y-10 md:space-y-12">
+      <div className="relative mx-auto max-w-[1360px] space-y-6 md:space-y-8">
         <ScrollReveal yOffset={10}>
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 font-inter text-xs font-semibold tracking-wider text-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-10 items-center gap-2 font-inter text-xs font-semibold tracking-wider text-muted transition-colors hover:text-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             <span>RETURN TO OVERVIEW</span>
@@ -148,8 +148,8 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
         </ScrollReveal>
 
         {/* Editorial Masthead */}
-        <header className="border-b border-border-surface pb-10 md:pb-12">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <header className="border-b border-border-surface pb-6 md:pb-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="flex items-center gap-3 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent md:text-[11px]">
                 <span aria-hidden="true" className="h-px w-7 bg-accent" />
@@ -157,18 +157,18 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
               </p>
               <h2
                 id="build-log-heading"
-                className="mt-4 text-balance font-fraunces text-[clamp(38px,5.6vw,72px)] font-semibold leading-[0.96] tracking-[-0.045em] text-ink"
+                className="mt-3 text-balance font-fraunces text-[clamp(36px,5vw,64px)] font-semibold leading-[0.96] tracking-[-0.045em] text-ink"
               >
                 Build in public.
               </h2>
-              <p className="mt-4 max-w-[54ch] font-inter text-sm leading-relaxed text-muted md:text-base">
+              <p className="mt-3 max-w-[54ch] font-inter text-sm leading-relaxed text-muted md:text-base">
                 A dated field log of hackathons, community meet-ups, and shipped
                 experiments — notes from the room and posts straight from
                 LinkedIn.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-border-surface pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div className="grid grid-cols-3 gap-4 border-t border-border-surface pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-eyebrow text-muted">
                   Entries
@@ -242,159 +242,27 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
           </div>
         ) : null}
 
-        {/* Desktop Folio Grid: Sticky Index Rail + Entry Stream */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          <aside
-            aria-label="Entry index"
-            className="hidden lg:col-span-3 lg:block"
-          >
-            <div className="sticky top-28 rounded-[3px] border border-border-surface bg-surface p-4">
-              <p className="border-b border-border-surface pb-3 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent">
-                Index · {pad(filteredEvents.length)}{" "}
-                {filteredEvents.length === 1 ? "Entry" : "Entries"}
-              </p>
-              <nav aria-label="Jump to build log entry" className="mt-3">
-                <ol className="space-y-1.5">
-                  {filteredEvents.map((event, index) => (
-                    <li key={event.id}>
-                      <a
-                        href={`#${event.id}`}
-                        className="group/nav flex items-start gap-3 rounded-[2px] px-2 py-2 transition-colors hover:bg-bg/70"
-                      >
-                        <span className="mt-0.5 font-mono text-[10px] text-accent">
-                          {pad(index + 1)}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-inter text-xs font-medium text-ink transition-colors group-hover/nav:text-accent-strong">
-                            {event.title || `Entry ${pad(index + 1)}`}
-                          </span>
-                          <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-eyebrow text-muted">
-                            {formatBuildEventDate(event.date)}
-                          </span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </div>
-          </aside>
+        {/* Horizontal Folio Cards */}
+        <div className="space-y-5">
+          {filteredEvents.map((event, index) => {
+            // Normalize at render time so raw iframe snippets or post URLs
+            // already committed to content still render as embeds.
+            const embedUrl = event.embedUrl
+              ? toLinkedInEmbedUrl(event.embedUrl)
+              : null;
+            const postUrl = embedUrl
+              ? getLinkedInPostUrl(embedUrl)
+              : undefined;
+            const linkHref = event.linkUrl || postUrl;
+            const linkLabel = event.linkUrl
+              ? event.linkLabel
+              : "Open on LinkedIn";
+            const paragraphs = event.description
+              .split(/\n+/)
+              .map((paragraph) => paragraph.trim())
+              .filter(Boolean);
 
-          <div className="space-y-6 lg:col-span-9">
-            {filteredEvents.map((event, index) => {
-              // Normalize at render time so raw iframe snippets or post URLs
-              // already committed to content still render as embeds.
-              const embedUrl = event.embedUrl
-                ? toLinkedInEmbedUrl(event.embedUrl)
-                : null;
-              const postUrl = embedUrl
-                ? getLinkedInPostUrl(embedUrl)
-                : undefined;
-              const linkHref = event.linkUrl || postUrl;
-              const linkLabel = event.linkUrl
-                ? event.linkLabel
-                : "Open on LinkedIn";
-              const paragraphs = event.description
-                .split(/\n+/)
-                .map((paragraph) => paragraph.trim())
-                .filter(Boolean);
-
-              if (embedUrl) {
-                return (
-                  <ScrollReveal
-                    key={event.id}
-                    yOffset={14}
-                    duration={0.5}
-                    className="w-full"
-                  >
-                    <article
-                      id={event.id}
-                      className="group/card scroll-mt-28 overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors duration-300 hover:border-border-strong md:scroll-mt-32"
-                    >
-                      <div className="border-b border-border-surface p-5 sm:p-6">
-                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
-                            <span className="text-accent">
-                              Entry {pad(index + 1)}
-                            </span>
-                            <span
-                              aria-hidden="true"
-                              className="h-3 w-px bg-border-surface"
-                            />
-                            <time dateTime={event.date}>
-                              {formatBuildEventDate(event.date)}
-                            </time>
-                            {event.category ? (
-                              <>
-                                <span
-                                  aria-hidden="true"
-                                  className="h-3 w-px bg-border-surface"
-                                />
-                                <span>
-                                  {formatCategoryLabel(event.category)}
-                                </span>
-                              </>
-                            ) : null}
-                          </div>
-
-                          {linkHref ? (
-                            <ReadMoreLink href={linkHref} label={linkLabel} />
-                          ) : null}
-                        </div>
-
-                        {event.title ? (
-                          <h3 className="mt-3 text-balance font-fraunces text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
-                            {event.title}
-                          </h3>
-                        ) : null}
-
-                        {event.tags.length > 0 ? (
-                          <div className="mt-3.5">
-                            <TagList tags={event.tags} limit={5} />
-                          </div>
-                        ) : null}
-                      </div>
-
-                      <div className="bg-bg/35 p-4 sm:p-6">
-                        <div className="relative mx-auto min-h-[140px] w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
-                          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                            <p className="max-w-[36ch] font-inter text-xs leading-relaxed text-muted">
-                              LinkedIn embed hidden by browser privacy shields
-                              (such as Brave Shields).
-                            </p>
-                            {linkHref ? (
-                              <a
-                                href={linkHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-9 items-center gap-1.5 rounded-[2px] border border-accent/40 bg-surface px-3 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent transition-colors hover:border-accent hover:text-accent-strong"
-                              >
-                                <span>{linkLabel || "Open on LinkedIn"}</span>
-                                <ArrowUpRight
-                                  className="size-3.5 shrink-0"
-                                  aria-hidden="true"
-                                />
-                              </a>
-                            ) : null}
-                          </div>
-                          <iframe
-                            title={`LinkedIn post: ${
-                              event.title || `Entry ${index + 1}`
-                            }`}
-                            src={embedUrl}
-                            width="504"
-                            height="540"
-                            frameBorder={0}
-                            allowFullScreen
-                            className="relative z-10 block h-[540px] w-full"
-                          />
-                        </div>
-                      </div>
-                    </article>
-                  </ScrollReveal>
-                );
-              }
-
+            if (embedUrl) {
               return (
                 <ScrollReveal
                   key={event.id}
@@ -404,67 +272,157 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                 >
                   <article
                     id={event.id}
-                    className="group/card scroll-mt-28 overflow-hidden rounded-[3px] border border-border-surface bg-surface p-5 transition-colors duration-300 hover:border-border-strong sm:p-6 md:scroll-mt-32 lg:p-7"
+                    className="group/card flex scroll-mt-28 flex-col overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors duration-300 hover:border-border-strong md:scroll-mt-32 lg:flex-row"
                   >
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
-                      <div className="flex flex-col justify-between gap-4 border-b border-border-surface pb-4 md:col-span-4 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-                        <div className="space-y-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
-                          <span className="block text-accent">
-                            Entry {pad(index + 1)}
-                          </span>
-                          <time dateTime={event.date} className="block text-ink">
-                            {formatBuildEventDate(event.date)}
-                          </time>
-                          {event.category ? (
-                            <span className="inline-block rounded-[2px] border border-border-surface bg-bg/60 px-2 py-1 text-[9px] text-muted">
-                              {formatCategoryLabel(event.category)}
-                            </span>
-                          ) : null}
-                        </div>
-
-                        {event.tags.length > 0 ? (
-                          <TagList tags={event.tags} limit={5} />
+                    <div className="flex flex-1 flex-col justify-center gap-4 p-5 sm:p-6 lg:p-8">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
+                        <span className="text-accent">
+                          Entry {pad(index + 1)}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="h-3 w-px bg-border-surface"
+                        />
+                        <time dateTime={event.date}>
+                          {formatBuildEventDate(event.date)}
+                        </time>
+                        {event.category ? (
+                          <>
+                            <span
+                              aria-hidden="true"
+                              className="h-3 w-px bg-border-surface"
+                            />
+                            <span>{formatCategoryLabel(event.category)}</span>
+                          </>
                         ) : null}
                       </div>
 
-                      <div className="flex flex-col justify-between md:col-span-8">
-                        <div>
-                          {event.title ? (
-                            <h3 className="text-balance font-fraunces text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
-                              {event.title}
-                            </h3>
-                          ) : null}
+                      {event.title ? (
+                        <h3 className="max-w-[26ch] text-balance font-fraunces text-[clamp(24px,2.5vw,34px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
+                          {event.title}
+                        </h3>
+                      ) : null}
 
-                          {paragraphs.length > 0 ? (
-                            <div
-                              className={`max-w-[62ch] space-y-2.5 ${
-                                event.title ? "mt-3" : ""
-                              }`}
+                      {event.tags.length > 0 ? (
+                        <TagList tags={event.tags} limit={6} />
+                      ) : null}
+
+                      {linkHref ? (
+                        <div className="pt-1">
+                          <ReadMoreLink href={linkHref} label={linkLabel} />
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div className="border-t border-border-surface bg-bg/35 p-4 sm:p-5 lg:w-[544px] lg:shrink-0 lg:border-l lg:border-t-0">
+                      <div className="relative mx-auto min-h-[140px] w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
+                        <div className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+                          <p className="max-w-[36ch] font-inter text-xs leading-relaxed text-muted">
+                            LinkedIn embed hidden by browser privacy shields
+                            (such as Brave Shields).
+                          </p>
+                          {linkHref ? (
+                            <a
+                              href={linkHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-9 items-center gap-1.5 rounded-[2px] border border-accent/40 bg-surface px-3 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent transition-colors hover:border-accent hover:text-accent-strong"
                             >
-                              {paragraphs.map((paragraph, paragraphIndex) => (
-                                <p
-                                  key={paragraphIndex}
-                                  className="font-inter text-sm leading-relaxed text-muted"
-                                >
-                                  {paragraph}
-                                </p>
-                              ))}
-                            </div>
+                              <span>{linkLabel || "Open on LinkedIn"}</span>
+                              <ArrowUpRight
+                                className="size-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                            </a>
                           ) : null}
                         </div>
-
-                        {linkHref ? (
-                          <div className="mt-5 pt-1">
-                            <ReadMoreLink href={linkHref} label={linkLabel} />
-                          </div>
-                        ) : null}
+                        <iframe
+                          title={`LinkedIn post: ${
+                            event.title || `Entry ${index + 1}`
+                          }`}
+                          src={embedUrl}
+                          width="504"
+                          height="540"
+                          frameBorder={0}
+                          allowFullScreen
+                          className="relative z-10 block h-[540px] w-full"
+                        />
                       </div>
                     </div>
                   </article>
                 </ScrollReveal>
               );
-            })}
-          </div>
+            }
+
+            return (
+              <ScrollReveal
+                key={event.id}
+                yOffset={14}
+                duration={0.5}
+                className="w-full"
+              >
+                <article
+                  id={event.id}
+                  className="group/card scroll-mt-28 overflow-hidden rounded-[3px] border border-border-surface bg-surface p-5 transition-colors duration-300 hover:border-border-strong sm:p-6 md:scroll-mt-32 lg:p-7"
+                >
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-8">
+                    <div className="flex flex-col justify-between gap-4 border-b border-border-surface pb-4 md:col-span-4 md:border-b-0 md:border-r md:pb-0 md:pr-6">
+                      <div className="space-y-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
+                        <span className="block text-accent">
+                          Entry {pad(index + 1)}
+                        </span>
+                        <time dateTime={event.date} className="block text-ink">
+                          {formatBuildEventDate(event.date)}
+                        </time>
+                        {event.category ? (
+                          <span className="inline-block rounded-[2px] border border-border-surface bg-bg/60 px-2 py-1 text-[9px] text-muted">
+                            {formatCategoryLabel(event.category)}
+                          </span>
+                        ) : null}
+                      </div>
+
+                      {event.tags.length > 0 ? (
+                        <TagList tags={event.tags} limit={5} />
+                      ) : null}
+                    </div>
+
+                    <div className="flex flex-col justify-between md:col-span-8">
+                      <div>
+                        {event.title ? (
+                          <h3 className="text-balance font-fraunces text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
+                            {event.title}
+                          </h3>
+                        ) : null}
+
+                        {paragraphs.length > 0 ? (
+                          <div
+                            className={`max-w-[62ch] space-y-2.5 ${
+                              event.title ? "mt-3" : ""
+                            }`}
+                          >
+                            {paragraphs.map((paragraph, paragraphIndex) => (
+                              <p
+                                key={paragraphIndex}
+                                className="font-inter text-sm leading-relaxed text-muted"
+                              >
+                                {paragraph}
+                              </p>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+
+                      {linkHref ? (
+                        <div className="mt-5 pt-1">
+                          <ReadMoreLink href={linkHref} label={linkLabel} />
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>
