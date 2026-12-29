@@ -45,24 +45,46 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const response = await fetch(body.url.trim(), {
-      method: "HEAD",
-      redirect: "manual",
-      cache: "no-store",
-    });
-    const location = response.headers.get("location");
-    const embedUrl = location ? toLinkedInEmbedUrl(location) : null;
+    let currentUrl = body.url.trim();
+    for (let hop = 0; hop < 5; hop += 1) {
+      let response = await fetch(currentUrl, {
+        method: "HEAD",
+        redirect: "manual",
+        cache: "no-store",
+      });
+      let location = response.headers.get("location");
 
-    if (!embedUrl) {
-      return NextResponse.json(
-        { ok: false, error: "Could not resolve that short link to a LinkedIn post." },
-        { status: 422 }
-      );
+      if (!location && response.status >= 400) {
+        response = await fetch(currentUrl, {
+          method: "GET",
+          redirect: "manual",
+          cache: "no-store",
+        });
+        location = response.headers.get("location");
+      }
+
+      if (!location) {
+        break;
+      }
+
+      const nextUrl = new URL(location, currentUrl).toString();
+      const embedUrl = toLinkedInEmbedUrl(nextUrl);
+      if (embedUrl) {
+        return NextResponse.json(
+          { ok: true, embedUrl },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+
+      if (!isLinkedInShortUrl(nextUrl)) {
+        break;
+      }
+      currentUrl = nextUrl;
     }
 
     return NextResponse.json(
-      { ok: true, embedUrl },
-      { headers: { "Cache-Control": "no-store" } }
+      { ok: false, error: "Could not resolve that short link to a LinkedIn post." },
+      { status: 422 }
     );
   } catch {
     return NextResponse.json(

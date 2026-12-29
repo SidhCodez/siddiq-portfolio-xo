@@ -16,7 +16,10 @@ function parseLinkedInUrl(raw: string): URL | null {
     const url = new URL(raw.trim());
     if (url.protocol !== "https:") return null;
     if (url.username || url.password || url.port) return null;
-    if (url.hostname !== "www.linkedin.com" && url.hostname !== "linkedin.com") {
+    if (
+      url.hostname !== "linkedin.com" &&
+      !url.hostname.endsWith(".linkedin.com")
+    ) {
       return null;
     }
     return url;

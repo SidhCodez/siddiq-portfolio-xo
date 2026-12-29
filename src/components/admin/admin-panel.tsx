@@ -1309,7 +1309,7 @@ function BuildInPublicTab({
     setEmbedError("");
   };
 
-  const resolveShortLink = async (url: string) => {
+  const resolveShortLink = async (url: string, targetIndex?: number) => {
     setResolving(true);
     setEmbedError("");
     try {
@@ -1329,7 +1329,15 @@ function BuildInPublicTab({
         setEmbedError(data?.error ?? "Could not resolve that LinkedIn link.");
         return;
       }
-      addEmbed(data.embedUrl);
+      if (typeof targetIndex === "number") {
+        setItems((prev) =>
+          prev.map((item, i) =>
+            i === targetIndex ? { ...item, embedUrl: data.embedUrl } : item
+          )
+        );
+      } else {
+        addEmbed(data.embedUrl);
+      }
     } catch {
       setEmbedError("Could not resolve that LinkedIn link.");
     } finally {
@@ -1337,15 +1345,38 @@ function BuildInPublicTab({
     }
   };
 
+  const submitEmbed = (raw: string) => {
+    if (toLinkedInEmbedUrl(raw)) {
+      addEmbed(raw);
+    } else if (isLinkedInShortUrl(raw)) {
+      void resolveShortLink(raw);
+    } else {
+      setEmbedError("Paste a LinkedIn post link or embed iframe.");
+    }
+  };
+
   const handleEmbedInput = (value: string) => {
     setEmbedInput(value);
     if (toLinkedInEmbedUrl(value)) {
       addEmbed(value);
-    } else if (isLinkedInShortUrl(value)) {
-      void resolveShortLink(value);
     } else {
       setEmbedError("");
     }
+  };
+
+  const handleEmbedPaste = (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const pasted = event.clipboardData.getData("text");
+    if (isLinkedInShortUrl(pasted)) {
+      event.preventDefault();
+      setEmbedInput(pasted);
+      void resolveShortLink(pasted);
+    }
+  };
+
+  const updateSelected = (patch: Partial<BuildEvent>) => {
+    setItems(
+      items.map((item, i) => (i === selectedIndex ? { ...item, ...patch } : item))
+    );
   };
 
   const remove = (index: number) => {
@@ -1400,6 +1431,7 @@ function BuildInPublicTab({
             rows={2}
             disabled={resolving}
             onChange={(event) => handleEmbedInput(event.target.value)}
+            onPaste={handleEmbedPaste}
             placeholder='https://www.linkedin.com/posts/... or <iframe src="https://www.linkedin.com/embed/..."></iframe>'
             className={`${INPUT_CLASS} mt-1.5 font-mono text-xs`}
           />
@@ -1416,7 +1448,7 @@ function BuildInPublicTab({
             {embedInput.trim() ? (
               <button
                 type="button"
-                onClick={() => addEmbed(embedInput)}
+                onClick={() => submitEmbed(embedInput)}
                 disabled={resolving}
                 className="btn-secondary shrink-0 text-[10px] disabled:opacity-50"
               >
@@ -1434,6 +1466,78 @@ function BuildInPublicTab({
             }`}
             onDelete={() => remove(selectedIndex)}
           >
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="space-y-1">
+                <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                  Title
+                </label>
+                <input
+                  value={selectedItem.title}
+                  onChange={(event) =>
+                    updateSelected({ title: event.target.value })
+                  }
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                  Category
+                </label>
+                <input
+                  value={selectedItem.category}
+                  onChange={(event) =>
+                    updateSelected({ category: event.target.value })
+                  }
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                  Date (YYYY-MM-DD)
+                </label>
+                <input
+                  value={selectedItem.date}
+                  onChange={(event) =>
+                    updateSelected({ date: event.target.value })
+                  }
+                  className={INPUT_CLASS}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                Tags (comma-separated)
+              </label>
+              <input
+                value={selectedItem.tags.join(", ")}
+                onChange={(event) =>
+                  updateSelected({
+                    tags: event.target.value
+                      .split(",")
+                      .map((t) => t.trim())
+                      .filter(Boolean),
+                  })
+                }
+                className={INPUT_CLASS}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                LinkedIn Embed URL or iframe
+              </label>
+              <input
+                value={selectedItem.embedUrl ?? ""}
+                onChange={(event) => {
+                  const v = event.target.value;
+                  const normalized = toLinkedInEmbedUrl(v);
+                  updateSelected({ embedUrl: normalized ?? v });
+                }}
+                className={`${INPUT_CLASS} font-mono text-xs`}
+              />
+            </div>
+
             {selectedItem.embedUrl && toLinkedInEmbedUrl(selectedItem.embedUrl) ? (
               <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
                 <iframe
@@ -1449,8 +1553,9 @@ function BuildInPublicTab({
               </div>
             ) : (
               <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-xs text-muted">
-                This entry has no LinkedIn embed yet. Paste its link or iframe
-                above to create an embed post.
+                This entry has no valid LinkedIn embed yet. Paste a LinkedIn
+                post URL or iframe into the field above (or use the box at the
+                top to create a new entry).
               </p>
             )}
 
