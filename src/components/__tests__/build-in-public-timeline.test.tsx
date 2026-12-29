@@ -40,9 +40,11 @@ describe("BuildInPublicTimeline", () => {
     expect(iframe).toHaveAttribute("src", EMBED_URL);
     expect(iframe).toHaveAttribute("height", "540");
     expect(screen.getByRole("heading", { name: "Alpha" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /open on linkedin/i })
-    ).toHaveAttribute("href", POST_URL);
+    const links = screen.getAllByRole("link", { name: /open on linkedin/i });
+    expect(links.length).toBeGreaterThanOrEqual(1);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", POST_URL);
+    }
     expect(
       screen.queryByText("A short caption for the first entry.")
     ).not.toBeInTheDocument();

@@ -356,16 +356,25 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                       </div>
 
                       <div className="bg-bg/35 p-4 sm:p-6">
-                        <div className="relative mx-auto w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
-                          <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
-                            <p className="font-inter text-xs text-muted">
-                              Embedded LinkedIn post unavailable (often blocked by
-                              browser privacy shields).
+                        <div className="relative mx-auto min-h-[140px] w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
+                          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+                            <p className="max-w-[36ch] font-inter text-xs leading-relaxed text-muted">
+                              LinkedIn embed hidden by browser privacy shields
+                              (such as Brave Shields).
                             </p>
-                            {postUrl ? (
-                              <span className="font-mono text-[10px] uppercase tracking-eyebrow text-accent">
-                                Use &ldquo;{linkLabel}&rdquo; above to view
-                              </span>
+                            {linkHref ? (
+                              <a
+                                href={linkHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-9 items-center gap-1.5 rounded-[2px] border border-accent/40 bg-surface px-3 py-1.5 font-inter text-[10px] font-bold uppercase tracking-eyebrow text-accent transition-colors hover:border-accent hover:text-accent-strong"
+                              >
+                                <span>{linkLabel || "Open on LinkedIn"}</span>
+                                <ArrowUpRight
+                                  className="size-3.5 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              </a>
                             ) : null}
                           </div>
                           <iframe
