@@ -300,7 +300,6 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                 .filter(Boolean);
 
               if (embedUrl) {
-                const hasLeftMeta = Boolean(event.title || event.tags.length > 0);
                 return (
                   <ScrollReveal
                     key={event.id}
@@ -312,85 +311,74 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
                       id={event.id}
                       className="group/card scroll-mt-28 overflow-hidden rounded-[3px] border border-border-surface bg-surface transition-colors duration-300 hover:border-border-strong md:scroll-mt-32"
                     >
-                      <div className="grid grid-cols-1 xl:grid-cols-12">
-                        {hasLeftMeta ? (
-                          <div className="flex flex-col justify-between p-5 sm:p-6 xl:col-span-5 xl:p-7">
-                            <div>
-                              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
-                                <span className="text-accent">
-                                  Entry {pad(index + 1)}
-                                </span>
+                      <div className="border-b border-border-surface p-5 sm:p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
+                            <span className="text-accent">
+                              Entry {pad(index + 1)}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="h-3 w-px bg-border-surface"
+                            />
+                            <time dateTime={event.date}>
+                              {formatBuildEventDate(event.date)}
+                            </time>
+                            {event.category ? (
+                              <>
                                 <span
                                   aria-hidden="true"
                                   className="h-3 w-px bg-border-surface"
                                 />
-                                <time dateTime={event.date}>
-                                  {formatBuildEventDate(event.date)}
-                                </time>
-                                {event.category ? (
-                                  <>
-                                    <span
-                                      aria-hidden="true"
-                                      className="h-3 w-px bg-border-surface"
-                                    />
-                                    <span>
-                                      {formatCategoryLabel(event.category)}
-                                    </span>
-                                  </>
-                                ) : null}
-                              </div>
-
-                              {event.title ? (
-                                <h3 className="mt-4 text-balance font-fraunces text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
-                                  {event.title}
-                                </h3>
-                              ) : null}
-                            </div>
-
-                            {event.tags.length > 0 ? (
-                              <div className="mt-6 border-t border-border-surface pt-5">
-                                <TagList tags={event.tags} limit={5} />
-                              </div>
+                                <span>
+                                  {formatCategoryLabel(event.category)}
+                                </span>
+                              </>
                             ) : null}
                           </div>
-                        ) : (
-                          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-surface px-5 py-4 xl:col-span-12">
-                            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-eyebrow text-muted">
-                              <span className="text-accent">
-                                Entry {pad(index + 1)}
-                              </span>
-                              <span
-                                aria-hidden="true"
-                                className="h-3 w-px bg-border-surface"
-                              />
-                              <time dateTime={event.date}>
-                                {formatBuildEventDate(event.date)}
-                              </time>
-                            </div>
-                          </div>
-                        )}
 
-                        <div
-                          className={`bg-bg/35 p-4 sm:p-5 ${
-                            hasLeftMeta
-                              ? "border-t border-border-surface xl:col-span-7 xl:border-l xl:border-t-0"
-                              : "xl:col-span-12"
-                          }`}
-                        >
-                          <div className="mx-auto w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
-                            <iframe
-                              title={`LinkedIn post: ${
-                                event.title || `Entry ${index + 1}`
-                              }`}
-                              src={embedUrl}
-                              width="504"
-                              height="540"
-                              frameBorder={0}
-                              allowFullScreen
-                              loading="lazy"
-                              className="block h-[540px] w-full"
-                            />
+                          {linkHref ? (
+                            <ReadMoreLink href={linkHref} label={linkLabel} />
+                          ) : null}
+                        </div>
+
+                        {event.title ? (
+                          <h3 className="mt-3 text-balance font-fraunces text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover/card:text-accent-strong">
+                            {event.title}
+                          </h3>
+                        ) : null}
+
+                        {event.tags.length > 0 ? (
+                          <div className="mt-3.5">
+                            <TagList tags={event.tags} limit={5} />
                           </div>
+                        ) : null}
+                      </div>
+
+                      <div className="bg-bg/35 p-4 sm:p-6">
+                        <div className="relative mx-auto w-full max-w-[504px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
+                          <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
+                            <p className="font-inter text-xs text-muted">
+                              Embedded LinkedIn post unavailable (often blocked by
+                              browser privacy shields).
+                            </p>
+                            {postUrl ? (
+                              <span className="font-mono text-[10px] uppercase tracking-eyebrow text-accent">
+                                Use &ldquo;{linkLabel}&rdquo; above to view
+                              </span>
+                            ) : null}
+                          </div>
+                          <iframe
+                            title={`LinkedIn post: ${
+                              event.title || `Entry ${index + 1}`
+                            }`}
+                            src={embedUrl}
+                            width="504"
+                            height="540"
+                            frameBorder={0}
+                            allowFullScreen
+                            className="relative z-10 block h-[540px] w-full"
+                          />
                         </div>
                       </div>
                     </article>

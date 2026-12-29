@@ -5,6 +5,8 @@ import type { BuildEvent } from "@/data/build-in-public";
 
 const EMBED_URL =
   "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1";
+const POST_URL =
+  "https://www.linkedin.com/feed/update/urn:li:ugcPost:7500228269515051009/";
 
 const events: BuildEvent[] = [
   {
@@ -31,7 +33,7 @@ const events: BuildEvent[] = [
 ];
 
 describe("BuildInPublicTimeline", () => {
-  it("embeds LinkedIn posts with title and tags without redundant description or read-more link", () => {
+  it("embeds LinkedIn posts with title, tags, and external link without redundant description", () => {
     render(<BuildInPublicTimeline events={events} />);
 
     const iframe = screen.getByTitle("LinkedIn post: Alpha");
@@ -39,10 +41,10 @@ describe("BuildInPublicTimeline", () => {
     expect(iframe).toHaveAttribute("height", "540");
     expect(screen.getByRole("heading", { name: "Alpha" })).toBeInTheDocument();
     expect(
-      screen.queryByText("A short caption for the first entry.")
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: /open on linkedin/i })
+    ).toHaveAttribute("href", POST_URL);
     expect(
-      screen.queryByRole("link", { name: /open on linkedin/i })
+      screen.queryByText("A short caption for the first entry.")
     ).not.toBeInTheDocument();
   });
 
