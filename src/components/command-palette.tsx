@@ -44,7 +44,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "/", icon: House, keywords: "overview landing index" },
   { label: "All Projects", href: "/projects", icon: Briefcase, keywords: "work archive portfolio" },
   { label: "Blogs", href: "/blog", icon: BookOpen, keywords: "writing talk resources blog monographs articles" },
-  { label: "Build in Public", href: "/build-in-public", icon: Rocket, keywords: "build log hackathon events journey timeline milestones" },
+  { label: "Community notes", href: "/community-notes", icon: Rocket, keywords: "community notes hackathon events journey timeline milestones" },
   { label: "Links", href: "/links", icon: LinkSimple, keywords: "link catalogue directory bookmarks curated" },
   { label: "Certifications", href: "/certifications", icon: Certificate, keywords: "credentials certificates awards verified proof" },
   { label: "About", href: "/#about", icon: User, keywords: "bio philosophy ethos" },

@@ -2,7 +2,7 @@ import { z } from "zod";
 import {
   isLinkedInEmbedUrl,
   toLinkedInEmbedUrl,
-} from "@/lib/build-in-public";
+} from "@/lib/community-notes";
 
 /** Only http(s) URLs are allowed in content — never javascript: or data: URIs. */
 const httpUrl = z
@@ -170,7 +170,7 @@ const calendarDate = z
     );
   }, "date must be a real calendar date");
 
-export const buildEventSchema = z.object({
+export const communityNoteSchema = z.object({
   id: idSchema,
   // Paste-only entries start without text; the embedded post carries the content.
   title: z.string().trim().max(200),
@@ -206,7 +206,7 @@ export const CONTENT_SCHEMAS = {
   projects: z.array(projectSchema).max(500),
   links: z.array(linkCollectionSchema).max(100),
   certifications: z.array(certificationSchema).max(500),
-  buildInPublic: z.array(buildEventSchema).max(500),
+  communityNotes: z.array(communityNoteSchema).max(500),
 } as const;
 
 export type ContentSection = keyof typeof CONTENT_SCHEMAS;

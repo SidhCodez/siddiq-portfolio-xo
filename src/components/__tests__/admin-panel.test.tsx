@@ -3,15 +3,15 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AdminPanel } from "@/components/admin/admin-panel";
 import {
-  getBuildEventsOrdered,
-  type BuildEvent,
-} from "@/data/build-in-public";
+  getCommunityNotesOrdered,
+  type CommunityNote,
+} from "@/data/community-notes";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn() }),
 }));
 
-const buildEvents: BuildEvent[] = [
+const communityNotes: CommunityNote[] = [
   {
     id: "alpha",
     title: "Alpha",
@@ -41,12 +41,12 @@ function renderPanel() {
       links={[]}
       posts={[]}
       certifications={[]}
-      buildInPublic={buildEvents}
+      communityNotes={communityNotes}
     />
   );
 }
 
-describe("AdminPanel build-in-public ordering", () => {
+describe("AdminPanel community notes ordering", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -60,7 +60,7 @@ describe("AdminPanel build-in-public ordering", () => {
     const user = userEvent.setup();
     renderPanel();
 
-    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    await user.click(screen.getByRole("button", { name: /community notes/i }));
     await user.click(screen.getByRole("button", { name: "Move Alpha down" }));
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -82,16 +82,16 @@ describe("AdminPanel build-in-public ordering", () => {
     ];
     const body = JSON.parse(String(init.body)) as {
       section: string;
-      data: BuildEvent[];
+      data: CommunityNote[];
     };
 
     expect(url).toBe("/api/admin/content");
-    expect(body.section).toBe("buildInPublic");
+    expect(body.section).toBe("communityNotes");
     expect(body.data.map((event) => [event.id, event.order])).toEqual([
       ["beta", 1],
       ["alpha", 2],
     ]);
-    expect(getBuildEventsOrdered(body.data).map((event) => event.id)).toEqual([
+    expect(getCommunityNotesOrdered(body.data).map((event) => event.id)).toEqual([
       "beta",
       "alpha",
     ]);
@@ -106,7 +106,7 @@ describe("AdminPanel build-in-public ordering", () => {
     const user = userEvent.setup();
     renderPanel();
 
-    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    await user.click(screen.getByRole("button", { name: /community notes/i }));
     const embedInput = screen.getByLabelText(/paste linkedin post link/i);
     await user.click(embedInput);
     await user.paste(
@@ -128,10 +128,10 @@ describe("AdminPanel build-in-public ordering", () => {
     ];
     const body = JSON.parse(String(init.body)) as {
       section: string;
-      data: BuildEvent[];
+      data: CommunityNote[];
     };
 
-    expect(body.section).toBe("buildInPublic");
+    expect(body.section).toBe("communityNotes");
     expect(body.data).toHaveLength(3);
     expect(body.data[2]).toMatchObject({
       title: "",
@@ -161,7 +161,7 @@ describe("AdminPanel build-in-public ordering", () => {
     const user = userEvent.setup();
     renderPanel();
 
-    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    await user.click(screen.getByRole("button", { name: /community notes/i }));
     const embedInput = screen.getByLabelText(/paste linkedin post link/i);
     await user.click(embedInput);
     await user.paste("https://lnkd.in/p/gKtWAXfU");
@@ -182,7 +182,7 @@ describe("AdminPanel build-in-public ordering", () => {
     const user = userEvent.setup();
     renderPanel();
 
-    await user.click(screen.getByRole("button", { name: /build in public/i }));
+    await user.click(screen.getByRole("button", { name: /community notes/i }));
     const embedInput = screen.getByLabelText(/paste linkedin post link/i);
     await user.click(embedInput);
     await user.paste(

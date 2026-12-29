@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { BuildInPublicTimeline } from "@/components/build-in-public-timeline";
-import type { BuildEvent } from "@/data/build-in-public";
+import { CommunityNotesTimeline } from "@/components/community-notes-timeline";
+import type { CommunityNote } from "@/data/community-notes";
 
 const EMBED_URL =
   "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1";
 const POST_URL =
   "https://www.linkedin.com/feed/update/urn:li:ugcPost:7500228269515051009/";
 
-const events: BuildEvent[] = [
+const events: CommunityNote[] = [
   {
     id: "alpha",
     title: "Alpha",
@@ -34,12 +34,12 @@ const events: BuildEvent[] = [
   },
 ];
 
-describe("BuildInPublicTimeline", () => {
+describe("CommunityNotesTimeline", () => {
   it("shows each event in the original stepper style with its date, description, and link", () => {
-    render(<BuildInPublicTimeline events={events} />);
+    render(<CommunityNotesTimeline events={events} />);
 
     expect(
-      screen.getByRole("heading", { name: /build in public/i })
+      screen.getByRole("heading", { name: /community notes/i })
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Alpha" })).toBeInTheDocument();
     expect(screen.getByText("A short caption for the first entry.")).toBeInTheDocument();
@@ -52,13 +52,13 @@ describe("BuildInPublicTimeline", () => {
   });
 
   it("includes each event as a step", () => {
-    render(<BuildInPublicTimeline events={events} />);
+    render(<CommunityNotesTimeline events={events} />);
 
     expect(screen.getByRole("button", { name: "Step 2: Beta" })).toBeInTheDocument();
   });
 
   it("shows an empty state when there are no events", () => {
-    render(<BuildInPublicTimeline events={[]} />);
+    render(<CommunityNotesTimeline events={[]} />);
 
     expect(
       screen.getByRole("heading", { name: "The next entry is still being built." })

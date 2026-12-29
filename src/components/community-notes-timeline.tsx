@@ -3,15 +3,15 @@ import {
   type ProcessStep,
 } from "@/components/ui/process-stepper-line-art";
 import {
-  formatBuildEventDate,
-  type BuildEvent,
-} from "@/data/build-in-public";
+  formatCommunityNoteDate,
+  type CommunityNote,
+} from "@/data/community-notes";
 
-function toProcessStep(event: BuildEvent): ProcessStep {
+function toProcessStep(event: CommunityNote): ProcessStep {
   return {
     title: event.title,
     description: event.description,
-    meta: [event.category, formatBuildEventDate(event.date)]
+    meta: [event.category, formatCommunityNoteDate(event.date)]
       .filter(Boolean)
       .join(" · "),
     linkUrl: event.linkUrl,
@@ -20,10 +20,10 @@ function toProcessStep(event: BuildEvent): ProcessStep {
 }
 
 /**
- * Every build-log event in one scroll-driven stepper. The line-art drawings
+ * Every community note in one scroll-driven stepper. The line-art drawings
  * repeat by position when the admin adds more than five entries.
  */
-export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
+export function CommunityNotesTimeline({ events }: { events: CommunityNote[] }) {
   if (events.length === 0) {
     return (
       <section className="grid min-h-[60svh] place-items-center px-5 py-24 text-center">
@@ -42,11 +42,11 @@ export function BuildInPublicTimeline({ events }: { events: BuildEvent[] }) {
   return (
     <div className="w-full -mt-20 md:-mt-24">
       <ProcessStepper
-        heading="Build in public"
+        heading="Community notes"
         headingMuted="from the first hackathon to what's next"
-        eyebrow="Build log"
+        eyebrow="Community notes"
         steps={events.map(toProcessStep)}
-        ariaLabel="Build in public journey"
+        ariaLabel="Community notes journey"
         stepLength={60}
       />
     </div>

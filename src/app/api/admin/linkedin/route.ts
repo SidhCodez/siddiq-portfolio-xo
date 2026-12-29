@@ -8,7 +8,7 @@ import {
 import {
   isLinkedInShortUrl,
   toLinkedInEmbedUrl,
-} from "@/lib/build-in-public";
+} from "@/lib/community-notes";
 
 export const runtime = "nodejs";
 

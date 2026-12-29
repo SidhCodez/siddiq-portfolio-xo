@@ -1,6 +1,6 @@
-import buildEventsData from "../../content/build-in-public.json";
+import communityNotesData from "../../content/community-notes.json";
 
-export interface BuildEvent {
+export interface CommunityNote {
   id: string;
   title: string;
   description: string;
@@ -20,29 +20,29 @@ export interface BuildEvent {
 }
 
 /** Convert an ISO date (YYYY-MM-DD) to the site's DD-MM-YYYY display format. */
-export function formatBuildEventDate(date: string): string {
+export function formatCommunityNoteDate(date: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   return match ? `${match[3]}-${match[2]}-${match[1]}` : date;
 }
 
 /** Explicit order first; dates break ties. Drag reordering in admin updates `order`. */
-export function getBuildEventsOrdered(
-  events: BuildEvent[] = BUILD_EVENTS
-): BuildEvent[] {
+export function getCommunityNotesOrdered(
+  events: CommunityNote[] = COMMUNITY_NOTES
+): CommunityNote[] {
   return [...events].sort(
     (a, b) => a.order - b.order || a.date.localeCompare(b.date)
   );
 }
 
 /**
- * Content lives in content/build-in-public.json so the hidden admin panel can
- * publish through Git. Importing the JSON keeps /build-in-public static.
+ * Content lives in content/community-notes.json so the hidden admin panel can
+ * publish through Git. Importing the JSON keeps /community-notes static.
  */
-export const BUILD_EVENTS: BuildEvent[] = buildEventsData as BuildEvent[];
+export const COMMUNITY_NOTES: CommunityNote[] = communityNotesData as CommunityNote[];
 
-/** Order used on /build-in-public and in Content Studio. */
-export const BUILD_EVENTS_BY_ORDER: BuildEvent[] = getBuildEventsOrdered(BUILD_EVENTS);
+/** Order used on /community-notes and in Content Studio. */
+export const COMMUNITY_NOTES_BY_ORDER: CommunityNote[] = getCommunityNotesOrdered(COMMUNITY_NOTES);
 
-export function getBuildEventCount(events: BuildEvent[] = BUILD_EVENTS): number {
+export function getCommunityNoteCount(events: CommunityNote[] = COMMUNITY_NOTES): number {
   return events.length;
 }

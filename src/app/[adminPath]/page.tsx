@@ -9,7 +9,7 @@ import {
 } from "@/lib/admin/auth";
 import { getLiveLinkCollections } from "@/lib/links/store";
 import { CERTIFICATIONS_BY_ORDER } from "@/data/certifications";
-import { BUILD_EVENTS_BY_ORDER } from "@/data/build-in-public";
+import { COMMUNITY_NOTES_BY_ORDER } from "@/data/community-notes";
 import { PROJECTS_BY_ORDER } from "@/data/projects";
 import { TRAJECTORY_BY_ORDER } from "@/data/trajectory";
 import { getAllPosts } from "@/lib/blog";
@@ -81,7 +81,7 @@ ADMIN_SESSION_SECRET=<random 32+ chars>`}
       links={liveLinks}
       posts={getAllPosts()}
       certifications={CERTIFICATIONS_BY_ORDER}
-      buildInPublic={BUILD_EVENTS_BY_ORDER}
+      communityNotes={COMMUNITY_NOTES_BY_ORDER}
     />
   );
 }

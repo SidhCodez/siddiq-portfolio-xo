@@ -4,7 +4,7 @@ import {
   isLinkedInEmbedUrl,
   isLinkedInShortUrl,
   toLinkedInEmbedUrl,
-} from "@/lib/build-in-public";
+} from "@/lib/community-notes";
 
 const EXAMPLE_IFRAME =
   '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7500228269515051009?collapsed=1" height="708" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>';
@@ -13,7 +13,7 @@ const EXAMPLE_EMBED =
 const EXAMPLE_POST =
   "https://www.linkedin.com/feed/update/urn:li:ugcPost:7500228269515051009/";
 
-describe("LinkedIn build-in-public helpers", () => {
+describe("LinkedIn community notes helpers", () => {
   it("extracts a safe embed URL from a pasted LinkedIn iframe", () => {
     expect(toLinkedInEmbedUrl(EXAMPLE_IFRAME)).toBe(EXAMPLE_EMBED);
   });

@@ -8,7 +8,7 @@ const FILES: Record<ContentSection, string> = {
   projects: "content/projects.json",
   links: "content/links.json",
   certifications: "content/certifications.json",
-  buildInPublic: "content/build-in-public.json",
+  communityNotes: "content/community-notes.json",
 };
 
 const sections = Object.keys(FILES) as ContentSection[];
@@ -23,7 +23,7 @@ describe("published content files", () => {
   });
 
   it("normalizes LinkedIn embed iframes on the server schema", () => {
-    const parsed = CONTENT_SCHEMAS.buildInPublic.safeParse([
+    const parsed = CONTENT_SCHEMAS.communityNotes.safeParse([
       {
         id: "share-test",
         title: "Share test",
@@ -47,7 +47,7 @@ describe("published content files", () => {
   });
 
   it("accepts paste-only entries with an embed and no text fields", () => {
-    const parsed = CONTENT_SCHEMAS.buildInPublic.safeParse([
+    const parsed = CONTENT_SCHEMAS.communityNotes.safeParse([
       {
         id: "linkedin-7539975899526656000",
         title: "",

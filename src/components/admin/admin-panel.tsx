@@ -33,12 +33,12 @@ import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
-import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
+import { formatCommunityNoteDate, type CommunityNote } from "@/data/community-notes";
 import type { BlogPost } from "@/lib/blog";
 import {
   isLinkedInShortUrl,
   toLinkedInEmbedUrl,
-} from "@/lib/build-in-public";
+} from "@/lib/community-notes";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
 type AdminPost = BlogPost & { isNew?: boolean };
@@ -50,7 +50,7 @@ interface AdminPanelProps {
   links: LinkCollection[];
   posts: BlogPost[];
   certifications: Certification[];
-  buildInPublic: BuildEvent[];
+  communityNotes: CommunityNote[];
 }
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
@@ -1258,7 +1258,7 @@ function LinksTab({
   );
 }
 
-function newEmbedEvent(embedUrl: string, items: BuildEvent[]): BuildEvent {
+function newEmbedNote(embedUrl: string, items: CommunityNote[]): CommunityNote {
   const match = /urn:li:[a-zA-Z]+:(\d+)/.exec(embedUrl);
   const base = `linkedin-${match?.[1] ?? Date.now().toString(36)}`.toLowerCase();
   const taken = new Set(items.map((item) => item.id));
@@ -1282,13 +1282,13 @@ function newEmbedEvent(embedUrl: string, items: BuildEvent[]): BuildEvent {
   };
 }
 
-function BuildInPublicTab({
+function CommunityNotesTab({
   items,
   setItems,
   csrf,
 }: {
-  items: BuildEvent[];
-  setItems: React.Dispatch<React.SetStateAction<BuildEvent[]>>;
+  items: CommunityNote[];
+  setItems: React.Dispatch<React.SetStateAction<CommunityNote[]>>;
   csrf: string;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -1303,7 +1303,7 @@ function BuildInPublicTab({
       setEmbedError("Paste a LinkedIn post link or embed iframe.");
       return;
     }
-    setItems([...items, newEmbedEvent(embedUrl, items)]);
+    setItems([...items, newEmbedNote(embedUrl, items)]);
     setSelectedIndex(items.length);
     setEmbedInput("");
     setEmbedError("");
@@ -1373,14 +1373,14 @@ function BuildInPublicTab({
     }
   };
 
-  const updateSelected = (patch: Partial<BuildEvent>) => {
+  const updateSelected = (patch: Partial<CommunityNote>) => {
     setItems(
       items.map((item, i) => (i === selectedIndex ? { ...item, ...patch } : item))
     );
   };
 
   const remove = (index: number) => {
-    if (!window.confirm("Delete this build-in-public entry?")) return;
+    if (!window.confirm("Delete this community notes entry?")) return;
     const next = items.filter((_, i) => i !== index);
     setItems(next);
     setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
@@ -1402,11 +1402,11 @@ function BuildInPublicTab({
 
   return (
     <EntryWorkspace
-      title="Build in Public"
-      description="LinkedIn embed posts shown on /build-in-public, in this order."
+      title="Community notes"
+      description="LinkedIn embed posts shown on /community-notes, in this order."
       entries={items.map((item) => ({
         title: item.title || "LinkedIn post",
-        meta: `${formatBuildEventDate(item.date)}${
+        meta: `${formatCommunityNoteDate(item.date)}${
           item.category ? ` · ${item.category}` : ""
         }`,
       }))}
@@ -1419,13 +1419,13 @@ function BuildInPublicTab({
       <div className="space-y-4">
         <div className="rounded-md border border-border-surface bg-bg/30 p-3 sm:p-4">
           <label
-            htmlFor="build-embed-input"
+            htmlFor="community-notes-embed-input"
             className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
           >
             Paste LinkedIn post link or embed iframe
           </label>
           <textarea
-            id="build-embed-input"
+            id="community-notes-embed-input"
             ref={pasteRef}
             value={embedInput}
             rows={2}
@@ -1461,7 +1461,7 @@ function BuildInPublicTab({
         {selectedItem ? (
           <EntryCard
             title={selectedItem.title || "LinkedIn post"}
-            meta={`${formatBuildEventDate(selectedItem.date)}${
+            meta={`${formatCommunityNoteDate(selectedItem.date)}${
               selectedItem.category ? ` · ${selectedItem.category}` : ""
             }`}
             onDelete={() => remove(selectedIndex)}
@@ -1567,7 +1567,7 @@ function BuildInPublicTab({
         ) : (
           <div className="flex min-h-[400px] flex-col items-center justify-center gap-3 text-center">
             <p className="font-inter text-sm text-muted">
-              No build-in-public entries yet.
+              No community notes yet.
             </p>
             <button
               type="button"
@@ -1706,7 +1706,7 @@ const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "trajectory", label: "Trajectory" },
   { id: "blogs", label: "Blogs" },
   { id: "projects", label: "Projects" },
-  { id: "buildInPublic", label: "Build in Public" },
+  { id: "communityNotes", label: "Community notes" },
   { id: "links", label: "Links" },
   { id: "certifications", label: "Certifications" },
 ];
@@ -1718,7 +1718,7 @@ export function AdminPanel({
   links: initialLinks,
   posts: initialPosts,
   certifications: initialCertifications,
-  buildInPublic: initialBuildInPublic,
+  communityNotes: initialCommunityNotes,
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
@@ -1732,13 +1732,13 @@ export function AdminPanel({
     initialPosts.map((post) => ({ ...post }))
   );
   const [certifications, setCertifications] = React.useState(initialCertifications);
-  const [buildInPublic, setBuildInPublic] = React.useState(initialBuildInPublic);
+  const [communityNotes, setCommunityNotes] = React.useState(initialCommunityNotes);
   const savedContent = React.useRef<Record<ContentSection, string>>({
     trajectory: JSON.stringify(initialTrajectory),
     projects: JSON.stringify(initialProjects),
     links: JSON.stringify(initialLinks),
     certifications: JSON.stringify(initialCertifications),
-    buildInPublic: JSON.stringify(initialBuildInPublic),
+    communityNotes: JSON.stringify(initialCommunityNotes),
   });
   const savedPosts = React.useRef(
     new Map(initialPosts.map((post) => [post.slug, JSON.stringify(blogPayload(post))]))
@@ -1812,7 +1812,7 @@ export function AdminPanel({
     const sections: { section: ContentSection; data: unknown }[] = [
       { section: "trajectory", data: trajectory },
       { section: "projects", data: projects },
-      { section: "buildInPublic", data: buildInPublic },
+      { section: "communityNotes", data: communityNotes },
       { section: "links", data: collections },
       { section: "certifications", data: certifications },
     ];
@@ -1956,10 +1956,10 @@ export function AdminPanel({
           {tab === "projects" && (
             <ProjectsTab items={projects} setItems={setProjects} />
           )}
-          {tab === "buildInPublic" && (
-            <BuildInPublicTab
-              items={buildInPublic}
-              setItems={setBuildInPublic}
+          {tab === "communityNotes" && (
+            <CommunityNotesTab
+              items={communityNotes}
+              setItems={setCommunityNotes}
               csrf={csrf}
             />
           )}
