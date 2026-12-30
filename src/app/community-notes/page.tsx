@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BuildInPublicTimeline } from "@/components/build-in-public-timeline";
-import { BUILD_EVENTS_BY_ORDER, getBuildEventCount } from "@/data/build-in-public";
+import { COMMUNITY_NOTES_BY_ORDER, getBuildEventCount } from "@/data/community-notes";
 
 const eventCount = getBuildEventCount();
 const description = `A dated field log of ${eventCount} community events, meet-ups, and hackathons.`;
@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function CommunityNotesPage() {
-  return <><h1 className="sr-only">Community Notes — events, meet-ups, and hackathons</h1><BuildInPublicTimeline events={BUILD_EVENTS_BY_ORDER} /></>;
+  return <><h1 className="sr-only">Community Notes — events, meet-ups, and hackathons</h1><BuildInPublicTimeline events={COMMUNITY_NOTES_BY_ORDER} /></>;
 }

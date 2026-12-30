@@ -33,7 +33,7 @@ import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
-import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
+import { formatBuildEventDate, type BuildEvent } from "@/data/community-notes";
 import type { BlogPost } from "@/lib/blog";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
@@ -46,7 +46,7 @@ interface AdminPanelProps {
   links: LinkCollection[];
   posts: BlogPost[];
   certifications: Certification[];
-  buildInPublic: BuildEvent[];
+  communityNotes: BuildEvent[];
 }
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
@@ -1563,7 +1563,7 @@ const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "trajectory", label: "Trajectory" },
   { id: "blogs", label: "Blogs" },
   { id: "projects", label: "Projects" },
-  { id: "buildInPublic", label: "Community Notes" },
+  { id: "communityNotes", label: "Community Notes" },
   { id: "links", label: "Links" },
   { id: "certifications", label: "Certifications" },
 ];
@@ -1575,7 +1575,7 @@ export function AdminPanel({
   links: initialLinks,
   posts: initialPosts,
   certifications: initialCertifications,
-  buildInPublic: initialBuildInPublic,
+  communityNotes: initialCommunityNotes,
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
@@ -1589,13 +1589,13 @@ export function AdminPanel({
     initialPosts.map((post) => ({ ...post }))
   );
   const [certifications, setCertifications] = React.useState(initialCertifications);
-  const [buildInPublic, setBuildInPublic] = React.useState(initialBuildInPublic);
+  const [communityNotes, setCommunityNotes] = React.useState(initialCommunityNotes);
   const savedContent = React.useRef<Record<ContentSection, string>>({
     trajectory: JSON.stringify(initialTrajectory),
     projects: JSON.stringify(initialProjects),
     links: JSON.stringify(initialLinks),
     certifications: JSON.stringify(initialCertifications),
-    buildInPublic: JSON.stringify(initialBuildInPublic),
+    communityNotes: JSON.stringify(initialCommunityNotes),
   });
   const savedPosts = React.useRef(
     new Map(initialPosts.map((post) => [post.slug, JSON.stringify(blogPayload(post))]))
@@ -1669,7 +1669,7 @@ export function AdminPanel({
     const sections: { section: ContentSection; data: unknown }[] = [
       { section: "trajectory", data: trajectory },
       { section: "projects", data: projects },
-      { section: "buildInPublic", data: buildInPublic },
+      { section: "communityNotes", data: communityNotes },
       { section: "links", data: collections },
       { section: "certifications", data: certifications },
     ];
@@ -1813,10 +1813,10 @@ export function AdminPanel({
           {tab === "projects" && (
             <ProjectsTab items={projects} setItems={setProjects} />
           )}
-          {tab === "buildInPublic" && (
+          {tab === "communityNotes" && (
             <BuildInPublicTab
-              items={buildInPublic}
-              setItems={setBuildInPublic}
+              items={communityNotes}
+              setItems={setCommunityNotes}
             />
           )}
           {tab === "links" && (

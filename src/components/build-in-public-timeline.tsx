@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import TimelineComponent05, { type Release } from "@/components/ui/shadcn-studio-timeline-component-05";
-import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
+import { formatBuildEventDate, type BuildEvent } from "@/data/community-notes";
 
 const normalizeCategory = (value: string) => value.trim().toLowerCase().replace(/[-_]+/g, " ");
 const labelCategory = (value: string) => value.trim().replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
