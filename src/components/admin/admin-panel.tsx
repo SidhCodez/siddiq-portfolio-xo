@@ -122,7 +122,7 @@ const PROJECT_FIELDS: FieldDef[] = [
 
 const COLLECTION_FIELDS: FieldDef[] = [
   { key: "title", label: "Title" },
-  { key: "createdAt", label: "Created (YYYY-MM-DD)" },
+  { key: "createdAt", label: "Created date" , type: "date" },
   { key: "order", label: "Order", type: "number" },
   { key: "description", label: "Description", type: "textarea", full: true },
 ];
@@ -154,9 +154,9 @@ const BLOG_FIELDS: FieldDef[] = [
   { key: "title", label: "Title" },
   { key: "slug", label: "Slug" },
   { key: "subtitle", label: "Subtitle", full: true },
-  { key: "publishedAt", label: "Published (YYYY-MM-DD)" },
+  { key: "publishedAt", label: "Published date", type: "date" },
   { key: "category", label: "Category" },
-  { key: "tags", label: "Tags (one per line)", type: "list", full: true },
+  { key: "tags", label: "Tags (comma-separated)", type: "list", full: true },
   { key: "excerpt", label: "Excerpt", type: "textarea", full: true },
   { key: "coverImage", label: "Cover image URL (optional)", full: true },
 ];
@@ -209,7 +209,7 @@ function FieldGrid<T extends object>({
                 value={
                   field.type === "list"
                     ? Array.isArray(raw)
-                      ? (raw as string[]).join("\n")
+                      ? (raw as string[]).join(field.key === "tags" ? ", " : "\n")
                       : ""
                     : typeof raw === "string"
                       ? raw
@@ -218,7 +218,9 @@ function FieldGrid<T extends object>({
                 onChange={(event) => {
                   const value =
                     field.type === "list"
-                      ? event.target.value.split("\n")
+                      ? (field.key === "tags"
+                        ? event.target.value.split(",")
+                        : event.target.value.split("\n"))
                       : field.normalize
                         ? field.normalize(event.target.value)
                         : event.target.value;
