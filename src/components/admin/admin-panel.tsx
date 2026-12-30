@@ -1423,6 +1423,35 @@ function BuildInPublicTab({
               </p>
             </div>
 
+            <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+              <div className="space-y-1">
+                <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                  LinkedIn / read-more URL
+                </label>
+                <input
+                  type="url"
+                  value={selectedItem.linkUrl ?? ""}
+                  onChange={(event) => updateSelected({ linkUrl: event.target.value })}
+                  placeholder="https://www.linkedin.com/posts/..."
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
+                  Button label
+                </label>
+                <input
+                  value={selectedItem.linkLabel ?? ""}
+                  onChange={(event) => updateSelected({ linkLabel: event.target.value })}
+                  placeholder="Read more"
+                  className={INPUT_CLASS}
+                />
+              </div>
+            </div>
+            <p className="font-inter text-[10px] leading-4 text-muted">
+              The frontend shows this as a button below the event description and opens it in a new tab.
+            </p>
+
             <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
               Drag entries in the list (or use the arrows) to set the order.
               Edits stay in your draft until you press SAVE ALL CHANGES.
