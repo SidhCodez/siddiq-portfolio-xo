@@ -24,6 +24,7 @@ export type DeckCard = {
   blurb: string;
   art: ReactNode;
   tint: string;
+  href?: string;
 };
 type Props = {
   cards: DeckCard[];
@@ -138,13 +139,15 @@ export function FanDeckCard({
               style={{ ...style, ["--tint" as string]: c.tint }}
               onPointerEnter={() => setOver(c.id)}
               onPointerLeave={() => setOver((o) => (o === c.id ? null : o))}
-              onClick={() => toTop(c.id)}
+              onClick={() => {
+                if (c.href) {
+                  window.open(c.href, "_blank", "noopener,noreferrer");
+                  return;
+                }
+                toTop(c.id);
+              }}
               aria-current={top || undefined}
-              aria-label={
-                top
-                  ? `${c.title}, ${c.meta}. On top.`
-                  : `Bring ${c.title} to the top`
-              }
+              aria-label={c.href ? `View certificate: ${c.title}` : top ? `${c.title}, ${c.meta}. On top.` : `Bring ${c.title} to the top`}
               tabIndex={top ? 0 : -1}
             >
               <div className="fd__art" aria-hidden="true">
@@ -154,6 +157,7 @@ export function FanDeckCard({
                 <span className="fd__meta">{c.meta}</span>
                 <span className="fd__title">{c.title}</span>
                 <span className="fd__blurb">{c.blurb}</span>
+                {c.href ? <span className="fd__verify">View certificate ↗</span> : null}
               </div>
             </button>
           );

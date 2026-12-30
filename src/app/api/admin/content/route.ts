@@ -21,7 +21,7 @@ const CONTENT_FILES: Record<ContentSection, string> = {
   projects: "content/projects.json",
   links: "content/links.json",
   certifications: "content/certifications.json",
-  communityNotes: "content/community-notes.json",
+  buildInPublic: "content/build-in-public.json",
 };
 
 function isContentSection(value: unknown): value is ContentSection {
@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
       projects: ["/", "/projects", "/projects/[slug]", "/sitemap.xml"],
       links: ["/links", "/sitemap.xml"],
       certifications: ["/certifications", "/sitemap.xml"],
-      communityNotes: ["/community-notes", "/sitemap.xml"],
+      buildInPublic: ["/community-notes", "/sitemap.xml"],
     };
     for (const path of paths[body.section]) revalidatePath(path);
     return NextResponse.json(

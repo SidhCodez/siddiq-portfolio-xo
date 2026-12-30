@@ -33,12 +33,8 @@ import type { Project } from "@/data/projects";
 import type { LinkCollection, CuratedLink } from "@/data/links";
 import type { TrajectoryItem } from "@/data/trajectory";
 import type { Certification } from "@/data/certifications";
-import { formatCommunityNoteDate, type CommunityNote } from "@/data/community-notes";
+import { formatBuildEventDate, type BuildEvent } from "@/data/build-in-public";
 import type { BlogPost } from "@/lib/blog";
-import {
-  isLinkedInShortUrl,
-  toLinkedInEmbedUrl,
-} from "@/lib/community-notes";
 import type { BlogPostInput, ContentSection } from "@/lib/content/schemas";
 
 type AdminPost = BlogPost & { isNew?: boolean };
@@ -50,7 +46,7 @@ interface AdminPanelProps {
   links: LinkCollection[];
   posts: BlogPost[];
   certifications: Certification[];
-  communityNotes: CommunityNote[];
+  buildInPublic: BuildEvent[];
 }
 
 type Notice = { kind: "ok" | "error"; message: string } | null;
@@ -1258,129 +1254,52 @@ function LinksTab({
   );
 }
 
-function newEmbedNote(embedUrl: string, items: CommunityNote[]): CommunityNote {
-  const match = /urn:li:[a-zA-Z]+:(\d+)/.exec(embedUrl);
-  const base = `linkedin-${match?.[1] ?? Date.now().toString(36)}`.toLowerCase();
-  const taken = new Set(items.map((item) => item.id));
-  let id = base;
-  let suffix = 2;
-  while (taken.has(id)) {
-    id = `${base}-${suffix}`;
-    suffix += 1;
-  }
-  const order =
-    items.reduce((highest, item) => Math.max(highest, item.order), 0) + 1;
+function newCommunityNote(): BuildEvent {
+  const base = `community-note-${Date.now().toString(36)}`;
   return {
-    id: id.slice(0, 100),
+    id: base,
     title: "",
     description: "",
     category: "",
     tags: [],
     date: today(),
-    embedUrl,
-    order,
+    order: 1,
   };
 }
 
-function CommunityNotesTab({
+function BuildInPublicTab({
   items,
   setItems,
-  csrf,
 }: {
-  items: CommunityNote[];
-  setItems: React.Dispatch<React.SetStateAction<CommunityNote[]>>;
-  csrf: string;
+  items: BuildEvent[];
+  setItems: React.Dispatch<React.SetStateAction<BuildEvent[]>>;
 }) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [embedInput, setEmbedInput] = React.useState("");
-  const [embedError, setEmbedError] = React.useState("");
-  const [resolving, setResolving] = React.useState(false);
-  const pasteRef = React.useRef<HTMLTextAreaElement>(null);
+  const addEntry = () => {
+    const next = [newCommunityNote(), ...items]
+      .toSorted((a, b) => b.date.localeCompare(a.date))
+      .map((item, index) => ({
+      ...item,
+      order: index + 1,
+      }));
+    setItems(next);
+    setSelectedIndex(next.findIndex((item) => item.id.startsWith("community-note-")));
+  };
 
-  const addEmbed = (raw: string) => {
-    const embedUrl = toLinkedInEmbedUrl(raw);
-    if (!embedUrl) {
-      setEmbedError("Paste a LinkedIn post link or embed iframe.");
+  const updateSelected = (patch: Partial<BuildEvent>) => {
+    const selectedId = items[selectedIndex]?.id;
+    const next = items.map((item, i) => (i === selectedIndex ? { ...item, ...patch } : item));
+    if (patch.date) {
+      const sorted = next.toSorted((a, b) => b.date.localeCompare(a.date)).map((item, index) => ({ ...item, order: index + 1 }));
+      setItems(sorted);
+      setSelectedIndex(sorted.findIndex((item) => item.id === selectedId));
       return;
     }
-    setItems([...items, newEmbedNote(embedUrl, items)]);
-    setSelectedIndex(items.length);
-    setEmbedInput("");
-    setEmbedError("");
-  };
-
-  const resolveShortLink = async (url: string, targetIndex?: number) => {
-    setResolving(true);
-    setEmbedError("");
-    try {
-      const response = await fetch("/api/admin/linkedin", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-csrf": csrf,
-        },
-        body: JSON.stringify({ url }),
-      });
-      const data = (await response.json().catch(() => null)) as {
-        embedUrl?: string;
-        error?: string;
-      } | null;
-      if (!response.ok || !data?.embedUrl) {
-        setEmbedError(data?.error ?? "Could not resolve that LinkedIn link.");
-        return;
-      }
-      if (typeof targetIndex === "number") {
-        setItems((prev) =>
-          prev.map((item, i) =>
-            i === targetIndex ? { ...item, embedUrl: data.embedUrl } : item
-          )
-        );
-      } else {
-        addEmbed(data.embedUrl);
-      }
-    } catch {
-      setEmbedError("Could not resolve that LinkedIn link.");
-    } finally {
-      setResolving(false);
-    }
-  };
-
-  const submitEmbed = (raw: string) => {
-    if (toLinkedInEmbedUrl(raw)) {
-      addEmbed(raw);
-    } else if (isLinkedInShortUrl(raw)) {
-      void resolveShortLink(raw);
-    } else {
-      setEmbedError("Paste a LinkedIn post link or embed iframe.");
-    }
-  };
-
-  const handleEmbedInput = (value: string) => {
-    setEmbedInput(value);
-    if (toLinkedInEmbedUrl(value)) {
-      addEmbed(value);
-    } else {
-      setEmbedError("");
-    }
-  };
-
-  const handleEmbedPaste = (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
-    const pasted = event.clipboardData.getData("text");
-    if (isLinkedInShortUrl(pasted)) {
-      event.preventDefault();
-      setEmbedInput(pasted);
-      void resolveShortLink(pasted);
-    }
-  };
-
-  const updateSelected = (patch: Partial<CommunityNote>) => {
-    setItems(
-      items.map((item, i) => (i === selectedIndex ? { ...item, ...patch } : item))
-    );
+    setItems(next);
   };
 
   const remove = (index: number) => {
-    if (!window.confirm("Delete this community notes entry?")) return;
+    if (!window.confirm("Delete this build-in-public entry?")) return;
     const next = items.filter((_, i) => i !== index);
     setItems(next);
     setSelectedIndex(Math.max(0, Math.min(index, next.length - 1)));
@@ -1402,66 +1321,25 @@ function CommunityNotesTab({
 
   return (
     <EntryWorkspace
-      title="Community notes"
-      description="LinkedIn embed posts shown on /community-notes, in this order."
+      title="Community Notes"
+      description="Community event notes shown on /community-notes. New entries are placed first."
       entries={items.map((item) => ({
-        title: item.title || "LinkedIn post",
-        meta: `${formatCommunityNoteDate(item.date)}${
+        title: item.title || "Community note",
+        meta: `${formatBuildEventDate(item.date)}${
           item.category ? ` · ${item.category}` : ""
         }`,
       }))}
       selectedIndex={selectedIndex}
       onSelect={setSelectedIndex}
-      onAdd={() => pasteRef.current?.focus()}
+      onAdd={addEntry}
       onReorder={reorder}
-      addLabel="PASTE LINK"
+      addLabel="ADD NOTE"
     >
       <div className="space-y-4">
-        <div className="rounded-md border border-border-surface bg-bg/30 p-3 sm:p-4">
-          <label
-            htmlFor="community-notes-embed-input"
-            className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
-          >
-            Paste LinkedIn post link or embed iframe
-          </label>
-          <textarea
-            id="community-notes-embed-input"
-            ref={pasteRef}
-            value={embedInput}
-            rows={2}
-            disabled={resolving}
-            onChange={(event) => handleEmbedInput(event.target.value)}
-            onPaste={handleEmbedPaste}
-            placeholder='https://www.linkedin.com/posts/... or <iframe src="https://www.linkedin.com/embed/..."></iframe>'
-            className={`${INPUT_CLASS} mt-1.5 font-mono text-xs`}
-          />
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <p
-              role={embedError ? "alert" : undefined}
-              className={`font-inter text-[10px] leading-4 ${
-                embedError ? "text-accent" : "text-muted"
-              }`}
-            >
-              {embedError ||
-                "Paste a link or iframe — the embed post is added to your draft automatically. Press SAVE ALL CHANGES to publish."}
-            </p>
-            {embedInput.trim() ? (
-              <button
-                type="button"
-                onClick={() => submitEmbed(embedInput)}
-                disabled={resolving}
-                className="btn-secondary shrink-0 text-[10px] disabled:opacity-50"
-              >
-                {resolving ? "RESOLVING…" : "ADD EMBED"}
-              </button>
-            ) : null}
-          </div>
-        </div>
-
         {selectedItem ? (
           <EntryCard
-            title={selectedItem.title || "LinkedIn post"}
-            meta={`${formatCommunityNoteDate(selectedItem.date)}${
+          title={selectedItem.title || "Community note"}
+            meta={`${formatBuildEventDate(selectedItem.date)}${
               selectedItem.category ? ` · ${selectedItem.category}` : ""
             }`}
             onDelete={() => remove(selectedIndex)}
@@ -1524,40 +1402,26 @@ function CommunityNotesTab({
             </div>
 
             <div className="space-y-1">
-              <label className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted">
-                LinkedIn Embed URL or iframe
+              <label
+                htmlFor={`community-note-description-${selectedIndex}`}
+                className="block font-inter text-[10px] font-bold uppercase tracking-eyebrow text-muted"
+              >
+                Event description
               </label>
-              <input
-                value={selectedItem.embedUrl ?? ""}
-                onChange={(event) => {
-                  const v = event.target.value;
-                  const normalized = toLinkedInEmbedUrl(v);
-                  updateSelected({ embedUrl: normalized ?? v });
-                }}
-                className={`${INPUT_CLASS} font-mono text-xs`}
+              <textarea
+                id={`community-note-description-${selectedIndex}`}
+                rows={6}
+                value={selectedItem.description}
+                onChange={(event) =>
+                  updateSelected({ description: event.target.value })
+                }
+                placeholder="Write what happened, what you learned, and why this event mattered…"
+                className={`${INPUT_CLASS} resize-y leading-relaxed`}
               />
-            </div>
-
-            {selectedItem.embedUrl && toLinkedInEmbedUrl(selectedItem.embedUrl) ? (
-              <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-[3px] border border-border-surface bg-bg">
-                <iframe
-                  title="LinkedIn embed preview"
-                  src={toLinkedInEmbedUrl(selectedItem.embedUrl) ?? undefined}
-                  width="504"
-                  height="540"
-                  frameBorder={0}
-                  allowFullScreen
-                  loading="lazy"
-                  className="block h-[540px] w-full"
-                />
-              </div>
-            ) : (
-              <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-xs text-muted">
-                This entry has no valid LinkedIn embed yet. Paste a LinkedIn
-                post URL or iframe into the field above (or use the box at the
-                top to create a new entry).
+              <p className="font-inter text-[10px] leading-4 text-muted">
+                This description is shown directly in the Community Notes timeline.
               </p>
-            )}
+            </div>
 
             <p className="rounded-md border border-border-surface bg-bg/30 p-3 font-inter text-[10px] leading-4 text-muted">
               Drag entries in the list (or use the arrows) to set the order.
@@ -1569,14 +1433,7 @@ function CommunityNotesTab({
             <p className="font-inter text-sm text-muted">
               No community notes yet.
             </p>
-            <button
-              type="button"
-              onClick={() => pasteRef.current?.focus()}
-              className="btn-secondary text-[10px]"
-            >
-              <Plus size={12} weight="bold" />
-              PASTE LINK
-            </button>
+            <button type="button" onClick={addEntry} className="btn-secondary text-[10px]"><Plus size={12} weight="bold" />ADD NOTE</button>
           </div>
         )}
       </div>
@@ -1706,7 +1563,7 @@ const TABS: { id: ContentSection | "blogs"; label: string }[] = [
   { id: "trajectory", label: "Trajectory" },
   { id: "blogs", label: "Blogs" },
   { id: "projects", label: "Projects" },
-  { id: "communityNotes", label: "Community notes" },
+  { id: "buildInPublic", label: "Community Notes" },
   { id: "links", label: "Links" },
   { id: "certifications", label: "Certifications" },
 ];
@@ -1718,7 +1575,7 @@ export function AdminPanel({
   links: initialLinks,
   posts: initialPosts,
   certifications: initialCertifications,
-  communityNotes: initialCommunityNotes,
+  buildInPublic: initialBuildInPublic,
 }: AdminPanelProps) {
   const router = useRouter();
   const [tab, setTab] = React.useState<ContentSection | "blogs">("trajectory");
@@ -1732,13 +1589,13 @@ export function AdminPanel({
     initialPosts.map((post) => ({ ...post }))
   );
   const [certifications, setCertifications] = React.useState(initialCertifications);
-  const [communityNotes, setCommunityNotes] = React.useState(initialCommunityNotes);
+  const [buildInPublic, setBuildInPublic] = React.useState(initialBuildInPublic);
   const savedContent = React.useRef<Record<ContentSection, string>>({
     trajectory: JSON.stringify(initialTrajectory),
     projects: JSON.stringify(initialProjects),
     links: JSON.stringify(initialLinks),
     certifications: JSON.stringify(initialCertifications),
-    communityNotes: JSON.stringify(initialCommunityNotes),
+    buildInPublic: JSON.stringify(initialBuildInPublic),
   });
   const savedPosts = React.useRef(
     new Map(initialPosts.map((post) => [post.slug, JSON.stringify(blogPayload(post))]))
@@ -1812,7 +1669,7 @@ export function AdminPanel({
     const sections: { section: ContentSection; data: unknown }[] = [
       { section: "trajectory", data: trajectory },
       { section: "projects", data: projects },
-      { section: "communityNotes", data: communityNotes },
+      { section: "buildInPublic", data: buildInPublic },
       { section: "links", data: collections },
       { section: "certifications", data: certifications },
     ];
@@ -1956,11 +1813,10 @@ export function AdminPanel({
           {tab === "projects" && (
             <ProjectsTab items={projects} setItems={setProjects} />
           )}
-          {tab === "communityNotes" && (
-            <CommunityNotesTab
-              items={communityNotes}
-              setItems={setCommunityNotes}
-              csrf={csrf}
+          {tab === "buildInPublic" && (
+            <BuildInPublicTab
+              items={buildInPublic}
+              setItems={setBuildInPublic}
             />
           )}
           {tab === "links" && (

@@ -459,6 +459,20 @@ body {
   color: var(--fd-muted);
 }
 
+.fd__verify {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 5px;
+  border-bottom: 1px solid var(--tint);
+  color: var(--tint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .fd__ctl {
   display: flex;
   align-items: center;

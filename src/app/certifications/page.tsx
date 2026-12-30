@@ -39,6 +39,8 @@ const cards: DeckCard[] = CERTIFICATIONS_BY_ORDER.map((certification, index) => 
   meta: `${certification.issuer} · ${certification.issuedOn}`,
   blurb: certification.description,
   tint: TINTS[index % TINTS.length],
+  // The scan is the complete certificate when no separate issuer verification URL exists.
+  href: certification.verifyUrl || certification.image,
   art: (
     <Image
       src={certification.image}

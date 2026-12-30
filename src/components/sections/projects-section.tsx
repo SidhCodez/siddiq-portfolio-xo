@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ALL_PROJECTS, FEATURED_PROJECTS } from "@/data/projects";
-import GitHubActivity from "@/components/ui/github-activity";
+import ActivityHeatmap, { type ActivityDay } from "@/components/ui/activity-heatmap";
 import { AUTHOR, GITHUB_USERNAME } from "@/lib/site";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
@@ -30,6 +30,18 @@ const PROJECT_ICONS: Record<string, React.ElementType> = {
 export function ProjectsSection() {
   const [featuredProject, ...gridProjects] = FEATURED_PROJECTS;
   const FeaturedIcon = PROJECT_ICONS[featuredProject.slug] || Sparkle;
+  const [githubDays, setGithubDays] = React.useState<ActivityDay[]>([]);
+
+  React.useEffect(() => {
+    let active = true;
+    fetch(`/api/github-activity?username=${encodeURIComponent(GITHUB_USERNAME)}`, { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data: { contributions?: ActivityDay[] } | null) => {
+        if (active && Array.isArray(data?.contributions)) setGithubDays(data.contributions);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   return (
     <section id="projects" className="relative py-24 md:py-36 px-4 sm:px-6 lg:px-8 border-t border-border-surface">
@@ -252,7 +264,7 @@ export function ProjectsSection() {
                 Live GitHub activity · {GITHUB_USERNAME}
               </p>
               <p className="mt-2 font-inter text-xs text-muted">
-                Public contributions over the last 12 months · refreshes hourly
+                Public contributions over the last 12 months · updates from GitHub
               </p>
             </div>
             <a
@@ -264,12 +276,10 @@ export function ProjectsSection() {
               View GitHub profile <ArrowUpRight size={12} weight="bold" />
             </a>
           </div>
-          <GitHubActivity
-            username={GITHUB_USERNAME}
-            months={12}
-            showMonths
-            variant="saffron"
-            style={{ width: "100%" }}
+          <ActivityHeatmap
+            days={githubDays}
+            label={`GitHub contributions for ${GITHUB_USERNAME}`}
+            period="the last year"
             className="mx-auto max-w-[920px]"
           />
         </div>

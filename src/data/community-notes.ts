@@ -1,6 +1,6 @@
-import communityNotesData from "../../content/community-notes.json";
+import buildEventsData from "../../content/build-in-public.json";
 
-export interface CommunityNote {
+export interface BuildEvent {
   id: string;
   title: string;
   description: string;
@@ -20,29 +20,29 @@ export interface CommunityNote {
 }
 
 /** Convert an ISO date (YYYY-MM-DD) to the site's DD-MM-YYYY display format. */
-export function formatCommunityNoteDate(date: string): string {
+export function formatBuildEventDate(date: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   return match ? `${match[3]}-${match[2]}-${match[1]}` : date;
 }
 
 /** Explicit order first; dates break ties. Drag reordering in admin updates `order`. */
-export function getCommunityNotesOrdered(
-  events: CommunityNote[] = COMMUNITY_NOTES
-): CommunityNote[] {
+export function getBuildEventsOrdered(
+  events: BuildEvent[] = BUILD_EVENTS
+): BuildEvent[] {
   return [...events].sort(
     (a, b) => a.order - b.order || a.date.localeCompare(b.date)
   );
 }
 
 /**
- * Content lives in content/community-notes.json so the hidden admin panel can
+ * Content lives in content/build-in-public.json so the hidden admin panel can
  * publish through Git. Importing the JSON keeps /community-notes static.
  */
-export const COMMUNITY_NOTES: CommunityNote[] = communityNotesData as CommunityNote[];
+export const BUILD_EVENTS: BuildEvent[] = buildEventsData as BuildEvent[];
 
 /** Order used on /community-notes and in Content Studio. */
-export const COMMUNITY_NOTES_BY_ORDER: CommunityNote[] = getCommunityNotesOrdered(COMMUNITY_NOTES);
+export const BUILD_EVENTS_BY_ORDER: BuildEvent[] = getBuildEventsOrdered(BUILD_EVENTS);
 
-export function getCommunityNoteCount(events: CommunityNote[] = COMMUNITY_NOTES): number {
+export function getBuildEventCount(events: BuildEvent[] = BUILD_EVENTS): number {
   return events.length;
 }
