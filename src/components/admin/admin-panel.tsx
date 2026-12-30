@@ -1374,6 +1374,7 @@ function BuildInPublicTab({
                   Date (YYYY-MM-DD)
                 </label>
                 <input
+                  type="date"
                   value={selectedItem.date}
                   onChange={(event) =>
                     updateSelected({ date: event.target.value })
