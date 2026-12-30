@@ -1,37 +1,29 @@
 [
   {
-    "id": "moms-watching",
-    "title": "Mom's Watching by Friends of Screate Labs",
-    "description": "I worked on the documentation work for my project this time from TRD , PRD , AI GUARDRAILS & SYSTEM ARCH. As someone who's still in college, experimenting with projects, learning new things and trying to build something of my own, being around people with this kind of mindset is genuinely motivating.",
+    "id": "community-note-my9w2kki",
+    "title": "AWS Builders' Day Out",
+    "description": "Attended The Builders' Day Out, organised by AWS User Group Bangalore and JS Lovers Bangalore, and it was a refreshing change from the usual tech meetups.\nFrom creating vision boards and reflecting on goals to playing games, meeting new people, and having random conversations, the morning was all about connecting beyond technology.",
     "category": "meet-up",
     "tags": [
-      "meet-up",
-      "community",
-      "discussion's",
-      "labs"
+      "community"
     ],
-    "date": "2026-09-19",
-    "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1",
-    "linkUrl": "https://lnkd.in/p/gKtWAXfU",
-    "linkLabel": "Read More",
+    "date": "2026-12-26",
+    "linkUrl": "https://lnkd.in/p/g3DBduDD",
     "order": 1
   },
   {
-    "id": "aws-builder-center",
-    "title": "AWS Builder Center-Future Builders Connect 2026",
-    "description": "It's a student-first event, built around three words: Learn, Build, Connect.The Builder Zone had giant Jenga, a Tetris challenge, a Human Claw and a \"Build the Stack\" activity. There was also a live trivia round on cloud, AI prompting and developer knowledge: 1 question 6 contestants quick answer gets you goodies",
-    "category": "community-meet-up",
+    "id": "hackerrak-orchrestate",
+    "title": "Hackerrank-Holiday-Edition",
+    "description": "The challenge was to build an AI agent that helps marketing agencies make smarter advertising budget allocation decisions.\nWorking with data from 30 client campaigns, the goal was to analyze ad performance, evaluate campaign objectives, identify high-performing advertisements, and recommend how the remaining budget should be distributed.",
+    "category": "Hackathon",
     "tags": [
-      "builder zone",
-      "games",
-      "connect",
-      "developers",
-      "aws"
+      "Hackathon",
+      "AI",
+      "Marketing"
     ],
-    "date": "2026-10-16",
-    "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7517600929253097472?collapsed=1",
-    "linkUrl": "https://lnkd.in/p/g5CPdf5a",
-    "linkLabel": "Follow the build",
+    "date": "2026-12-14",
+    "linkUrl": "https://lnkd.in/p/gtq2q6_J",
+    "linkLabel": "Read",
     "order": 2
   },
   {
@@ -51,18 +43,21 @@
     "order": 3
   },
   {
-    "id": "hackerrak-orchrestate",
-    "title": "Hackerrank-Holiday-Edition",
-    "description": "The challenge was to build an AI agent that helps marketing agencies make smarter advertising budget allocation decisions.\nWorking with data from 30 client campaigns, the goal was to analyze ad performance, evaluate campaign objectives, identify high-performing advertisements, and recommend how the remaining budget should be distributed.",
-    "category": "Hackathon",
+    "id": "aws-builder-center",
+    "title": "AWS Builder Center-Future Builders Connect 2026",
+    "description": "It's a student-first event, built around three words: Learn, Build, Connect.The Builder Zone had giant Jenga, a Tetris challenge, a Human Claw and a \"Build the Stack\" activity. There was also a live trivia round on cloud, AI prompting and developer knowledge: 1 question 6 contestants quick answer gets you goodies",
+    "category": "community-meet-up",
     "tags": [
-      "Hackathon",
-      "AI",
-      "Marketing"
+      "builder zone",
+      "games",
+      "connect",
+      "developers",
+      "aws"
     ],
-    "date": "2026-12-14",
-    "linkUrl": "https://lnkd.in/p/gtq2q6_J",
-    "linkLabel": "Read",
+    "date": "2026-10-16",
+    "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7517600929253097472?collapsed=1",
+    "linkUrl": "https://lnkd.in/p/g5CPdf5a",
+    "linkLabel": "Follow the build",
     "order": 4
   },
   {
@@ -83,6 +78,23 @@
     "order": 5
   },
   {
+    "id": "moms-watching",
+    "title": "Mom's Watching by Friends of Screate Labs",
+    "description": "I worked on the documentation work for my project this time from TRD , PRD , AI GUARDRAILS & SYSTEM ARCH. As someone who's still in college, experimenting with projects, learning new things and trying to build something of my own, being around people with this kind of mindset is genuinely motivating.",
+    "category": "meet-up",
+    "tags": [
+      "meet-up",
+      "community",
+      "discussion's",
+      "labs"
+    ],
+    "date": "2026-09-19",
+    "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7539975899526656000?collapsed=1",
+    "linkUrl": "https://lnkd.in/p/gKtWAXfU",
+    "linkLabel": "Read More",
+    "order": 6
+  },
+  {
     "id": "college-hackathon",
     "title": "Phonix-hackathon",
     "description": "We secured 1st place at Phoenix 2026, a hackathon organized by the Department of MCA at St. Claret College, Autonomous Bengaluru - my own college! 🏆\nOur team Debojit Guchhait & Chandan K, Team 404 Not Found, worked on the Co-Lab problem statement,",
@@ -96,6 +108,18 @@
     "date": "2026-08-27",
     "linkUrl": "https://lnkd.in/p/gs6TJMZM",
     "linkLabel": "Read more",
-    "order": 6
+    "order": 7
+  },
+  {
+    "id": "community-note-my9w71b6",
+    "title": "INClusion-hackathon",
+    "description": "had the opportunity to participate in the INclusion Hackathon at CHRIST (Deemed to be University), Yeshwanthpur Campus, Bengaluru, along with my teammates Debojit Guchhait and Chandan K\nWe had 12 hours to solve a problem statement that asked:\n\n“If the next generation never asks about their roots, who will?”\nOur solution was Virasetu — a Progressive Web App designed to bridge the gap between people and their heritage.\n\nVirasat — Legacy\nSetu — Bridge\n\nWe focused on making heritage experiences more accessible for people who are blind, deaf, or color blind.\nFor blind users, we explored a Voice AI Agent that narrates heritage stories and information through audio.\nFor deaf users, we designed a Screen AI Agent that communicates through text, visuals, and interactive content.\nWe also considered color accessibility to make the experience easier to navigate for people with color vision deficiencies.",
+    "category": "hackathon",
+    "tags": [
+      "problemsolving"
+    ],
+    "date": "2026-08-18",
+    "linkUrl": "https://lnkd.in/p/gx9htPgd",
+    "order": 8
   }
 ]
