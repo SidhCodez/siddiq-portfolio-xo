@@ -260,6 +260,7 @@ function FieldGrid<T extends object>({
                       : "text"
                 }
                 readOnly={field.readOnly}
+                lang={field.type === "date" ? "en-GB" : undefined}
                 value={
                   field.type === "number"
                     ? typeof raw === "number"
@@ -1377,6 +1378,7 @@ function BuildInPublicTab({
                 </label>
                 <input
                   type="date"
+                  lang="en-GB"
                   value={selectedItem.date}
                   onChange={(event) =>
                     updateSelected({ date: event.target.value })
